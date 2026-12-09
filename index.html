@@ -7,9 +7,10 @@
 <link rel="artifact-thumbnail" href="og-image.png">
 <meta name="description" content="Alat bantu bendahara instansi pemerintah: tentukan PPh dan PPN atas sebuah belanja, lengkap dengan kode bukti potong dan petunjuk Coretax bergambar. Bukan aplikasi resmi DJP.">
 <link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="ikon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="ikon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-apple-180.png">
 <meta name="theme-color" content="#0E5E5A">
 <link rel="canonical" href="https://pemandu-pajak-belanja-instansi.netlify.app/">
 <meta property="og:type" content="website">
@@ -550,12 +551,19 @@ table.revit-tabel td{line-height:1.45}
 .rv-baris{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:start;font-size:.92rem;padding:5px 0;border-top:1px dashed var(--garis)}
 .rv-lbl{display:inline-block;text-align:center;font-size:.76rem;font-weight:700;color:#fff;background:var(--w);border-radius:999px;padding:2px 6px}
 @media(max-width:640px){.kt{grid-template-columns:minmax(0,1fr);justify-items:start}.kt-foto{width:120px;height:120px}}
+.kepala h1 a.merek{color:var(--tinta);font-weight:700;text-decoration:underline wavy var(--koral);text-decoration-thickness:2px;text-underline-offset:6px}
+.kepala h1 a.merek:hover{text-decoration-style:solid}
+.kepala-ket{max-width:70ch;margin:12px 0 0;color:var(--tinta);font-size:1.02rem}
+.kepala-batas{margin-top:6px;font-size:.95rem;color:var(--tinta-2)}
+@media(max-width:560px){.kepala-ket{font-size:.92rem;margin-top:8px}.kepala-batas{font-size:.86rem}}
 </style>
 </head>
 <body>
 <div class="pita"><div class="wrap"><span class="pjg">Alat bantu belajar, <b>bukan aplikasi resmi DJP</b>. Butuh penjelasan? Hubungi <b>Kring Pajak 1500200</b> atau KPP terdekat.</span><span class="pdk"><b>Bukan aplikasi resmi DJP</b>. Kring Pajak <b>1500200</b></span></div></div>
 <header class="wrap kepala">
-  <h1>Pemandu Pajak atas Belanja oleh Instansi Pemerintah <span>by taxyapper <b class="versi">Versi 2.0</b></span></h1>
+  <h1>Pemandu Pajak atas Belanja oleh Instansi Pemerintah <span>by <a class="merek" href="https://taxyapper.my.id" target="_blank" rel="noopener">taxyapper</a> <b class="versi">Versi 2.0</b></span></h1>
+  <p class="kepala-ket">Untuk bendahara instansi pemerintah (pusat, daerah, dan desa) serta sekolah negeri: belanja apa, dibayar ke siapa, lalu pemandu menunjukkan PPh dan PPN yang dipotong atau dipungut, tarif, DPP, kode objek pajak, bukti potong, dan langkah Coretax bergambar.</p>
+  <p class="kepala-ket kepala-batas"><b>Tidak termasuk:</b> gaji dan penghasilan rutin ASN (PNS dan PPPK). Pemotongannya memakai bukti potong bulanan pegawai, di luar panduan ini.</p>
 </header>
 <main class="wrap">
   <ul class="tab" role="tablist">
