@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#0F3B33">
+<meta name="theme-color" content="#0E5E5A">
 <link rel="canonical" href="https://pemandu-pajak-belanja-instansi.netlify.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="taxyapper">
@@ -30,16 +30,20 @@
 <meta name="twitter:image" content="https://pemandu-pajak-belanja-instansi.netlify.app/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================
    1. TOKEN DESAIN  (ubah warna & huruf di sini)
    ========================================================== */
 :root{
-  --kertas:#E9F0EC; --garis:#CFDDD6; --lembar:#FFFFFF;
-  --tinta:#0F3B33; --tinta-2:#3E5F58; --stempel:#3B3FA8; --stabilo:#FFD84A; --merah:#C4302B;
-  --c21:#B85300; --c22:#14609C; --c23:#A61E63; --c42:#5B3FA8; --cppn:#B3261E; --cnol:#5C6B66;
-  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  /* Brand taxyapper: teal #0E5E5A, koral #FF8A65, krem #FFF6EC */
+  --kertas:#FFF6EC; --garis:#F3E3D2; --lembar:#FFFFFF;
+  --tinta:#0E5E5A; --tinta-gelap:#0A4542; --tinta-2:#4F6E6B; --stempel:#0E5E5A; --stabilo:#FFC4AE; --koral:#FF8A65; --merah:#C8442F;
+  --teal-muda:#E2F1EF; --teal-garis:#2B8A83; --koral-muda:#FFEDE4;
+  --c21:#C25A1E; --c22:#1F6E8C; --c23:#A63E6C; --c42:#6A4C9C; --cppn:#C0392B; --cnol:#6B7F7C;
+  --display:"Satoshi","Trebuchet MS",system-ui,sans-serif;
   --teks:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,system-ui,sans-serif;
   --kode:"Atkinson Hyperlegible Mono",ui-monospace,Consolas,monospace;
   --r:14px;
@@ -60,14 +64,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ==========================================================
    2. KEPALA HALAMAN & TAB
    ========================================================== */
-.pita{background:var(--tinta);color:#DDEBE5;font-size:14px;padding:8px 0}
-.pita b{color:var(--stabilo)}
+.pita{background:var(--tinta-gelap);color:#D3E8E5;font-size:14px;padding:8px 0}
+.pita b{color:var(--koral)}
 .kepala{padding:26px 0 14px}
 .kepala h1{font-size:clamp(1.8rem,5.2vw,3.1rem);font-weight:800;max-width:24ch}
 .kepala h1 span{display:block;font-size:.5em;font-weight:500;letter-spacing:0;margin-top:.35em;color:var(--tinta-2)}
 .tab{display:flex;gap:5px;margin:8px 0 0;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none}
 .tab::-webkit-scrollbar{display:none}
-.tab button{background:#D5E3DC;border:2px solid var(--tinta);border-bottom:0;border-radius:12px 12px 0 0;padding:9px 14px;font-family:var(--display);font-weight:700;font-size:.98rem;white-space:nowrap}
+.tab button{background:#F6E3D1;border:2px solid var(--tinta);border-bottom:0;border-radius:12px 12px 0 0;padding:9px 14px;font-family:var(--display);font-weight:700;font-size:.98rem;white-space:nowrap}
 .tab button[aria-selected="true"]{background:var(--lembar);position:relative;top:2px;padding-bottom:11px}
 .panel{background:var(--lembar);border:2px solid var(--tinta);border-radius:0 var(--r) var(--r) var(--r);padding:22px;margin-bottom:36px;box-shadow:6px 6px 0 var(--tinta)}
 .panel[hidden]{display:none}
@@ -95,8 +99,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pilihan{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin:10px 0 0}
 .pilihan.rapat{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .pilihan button{display:block;text-align:left;background:var(--lembar);border:2px solid var(--tinta);border-radius:12px;padding:10px 12px;transition:transform .08s,box-shadow .08s,background .08s}
-.pilihan button:hover{background:#FFF7D1}
-.pilihan button[aria-pressed="true"]{background:var(--tinta);color:#fff;box-shadow:3px 3px 0 var(--stabilo)}
+.pilihan button:hover{background:var(--koral-muda)}
+.pilihan button[aria-pressed="true"]{background:var(--tinta);color:#fff;box-shadow:3px 3px 0 var(--koral)}
 .pilihan b{display:block;font-family:var(--display);font-size:1.03rem;line-height:1.2}
 .pilihan span{display:block;font-size:.88rem;opacity:.85;margin-top:3px;line-height:1.35}
 .rupiah{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
@@ -108,7 +112,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cari{width:100%;max-width:520px;border:2px solid var(--tinta);border-radius:12px;padding:10px 12px;font:inherit;margin-top:10px;background:#fff;color:var(--tinta)}
 .hasilcari{display:grid;gap:6px;margin-top:8px;max-width:720px}
 .hasilcari button{text-align:left;background:#fff;border:1.5px solid var(--tinta-2);border-radius:10px;padding:7px 10px;font-size:.95rem;line-height:1.35}
-.hasilcari button:hover{background:#FFF7D1}
+.hasilcari button:hover{background:var(--koral-muda)}
 details.dd-ppnk{margin-top:12px;max-width:720px;border:2px solid var(--tinta);border-radius:12px;background:#fff}
 details.dd-ppnk>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:10px 40px 10px 14px;position:relative;font-weight:700}
 details.dd-ppnk>summary::-webkit-details-marker{display:none}
@@ -123,7 +127,7 @@ details.dd-ppnk[open]>summary{border-bottom:1.5px solid var(--garis)}
 .dd-grp small{font-size:.8rem;color:var(--tinta-2)}
 .dd-grp.g-k{--gw:#2F7D5B}.dd-grp.g-b{--gw:#2C6BB3}.dd-grp.g-t{--gw:#8A6D1F}.dd-grp.g-p{--gw:#B8432F}
 .dd-hasil button{text-align:left;background:#fff;border:1.5px solid var(--garis);border-radius:10px;padding:7px 10px;line-height:1.35;display:grid;gap:2px}
-.dd-hasil button:hover{background:#FFF7D1}
+.dd-hasil button:hover{background:var(--koral-muda)}
 .dd-hasil button[aria-pressed="true"]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
 .dd-n{font-size:.95rem}.dd-d{font-size:.8rem;opacity:.75}
 .hasilcari button[aria-pressed="true"]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
@@ -157,10 +161,10 @@ details.dd-ppnk[open]>summary{border-bottom:1.5px solid var(--garis)}
 .rumus{color:var(--tinta-2);font-size:.95rem;margin-bottom:8px}
 .kodebesar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--kertas);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:.95rem}
 .kodebesar .kode{font-size:1.15rem}
-.catat{background:#FFF7D1;border-left:5px solid var(--stabilo);padding:9px 13px;border-radius:0 10px 10px 0;margin:10px 0 0;font-size:.94rem}
+.catat{background:var(--koral-muda);border-left:5px solid var(--stabilo);padding:9px 13px;border-radius:0 10px 10px 0;margin:10px 0 0;font-size:.94rem}
 .catat.awas{background:#FDECEA;border-color:var(--merah)}
-.catat.pusat{background:#EAF2FB;border-color:#2F6FB0;margin:12px 0 4px}
-.tag-pusat{margin:6px 0 8px;font-size:.86rem;color:#2F6FB0;font-style:italic}
+.catat.pusat{background:var(--teal-muda);border-color:var(--teal-garis);margin:12px 0 4px}
+.tag-pusat{margin:6px 0 8px;font-size:.86rem;color:var(--teal-garis);font-style:italic}
 .catat ul{margin:0;padding-left:1.1em}
 .catat li+li{margin-top:.3em}
 .uang{margin-top:16px;border:2px solid var(--tinta);border-radius:var(--r);padding:12px 14px;background:var(--kertas)}
@@ -174,7 +178,7 @@ details.dd-ppnk[open]>summary{border-bottom:1.5px solid var(--garis)}
 .bagian>p{color:var(--tinta-2);max-width:68ch}
 .bupot{border:2px solid var(--tinta);border-radius:var(--r);overflow:hidden;background:#fff;margin-top:10px}
 .bupot .kop{background:var(--tinta);color:#fff;padding:8px 14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-family:var(--display);font-weight:700}
-.bupot .kop span{font-family:var(--teks);font-weight:400;font-size:.88rem;color:#DDEBE5}
+.bupot .kop span{font-family:var(--teks);font-weight:400;font-size:.88rem;color:#D3E8E5}
 .bupot label{display:grid;grid-template-columns:26px minmax(110px,32%) 1fr;gap:4px 10px;padding:9px 14px;border-top:1px solid var(--garis);align-items:start;cursor:pointer;font-size:.96rem;line-height:1.4}
 .bupot label:first-of-type{border-top:0}
 .bupot label em{font-style:normal;color:var(--tinta-2)}
@@ -183,7 +187,7 @@ details.dd-ppnk[open]>summary{border-bottom:1.5px solid var(--garis)}
 .bupot input{appearance:none;width:22px;height:22px;border:2px solid var(--tinta);border-radius:5px;margin:1px 0 0;background:#fff;display:grid;place-content:center;cursor:pointer}
 .bupot input:checked{background:var(--tinta)}
 .bupot input:checked::after{content:"";width:11px;height:6px;border:3px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
-.bupot label:has(input:checked){background:#F3F8F5}
+.bupot label:has(input:checked){background:#EEF6F4}
 .bupot .minta{display:inline-block;background:var(--stabilo);border-radius:4px;padding:0 6px;font-size:.78rem;font-weight:700;margin-left:4px;white-space:nowrap}
 .bupot .kaki{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 14px;border-top:2px solid var(--tinta);background:var(--kertas);font-weight:700;font-size:.95rem}
 .bupot .kaki i{flex:1 1 90px;max-width:200px;height:10px;border:1.5px solid var(--tinta);border-radius:99px;overflow:hidden;background:#fff}
@@ -201,7 +205,7 @@ details.lipat-ck>summary{list-style:none;cursor:pointer;display:flex;align-items
 details.lipat-ck>summary::-webkit-details-marker{display:none}
 details.lipat-ck>summary::after{content:"▾";margin-left:auto;transition:transform .2s}
 details.lipat-ck[open]>summary::after{transform:rotate(180deg)}
-details.lipat-ck>summary .ck-sum{font-family:var(--teks);font-weight:400;font-size:.88rem;color:#DDEBE5}
+details.lipat-ck>summary .ck-sum{font-family:var(--teks);font-weight:400;font-size:.88rem;color:#D3E8E5}
 details.lipat-ck[open]>summary{border-radius:var(--r) var(--r) 0 0}
 details.lipat-ck .bupot{margin-top:0;border-top:0;border-radius:0 0 var(--r) var(--r)}
 .bag-pandu h5{font:700 1rem var(--display);margin:16px 0 6px;display:flex;align-items:center;gap:8px}
@@ -214,19 +218,19 @@ details.lipat-ck .bupot{margin-top:0;border-top:0;border-radius:0 0 var(--r) var
 .tagihan .nb{font:700 .8rem var(--kode);background:var(--tinta);color:#fff;border-radius:5px;padding:1px 7px}
 .tagihan .nl{font-weight:700;white-space:nowrap}
 .tagihan small{grid-column:2/4;color:var(--tinta-2);font-size:.88rem}
-.tagihan .sama{background:#FFF7D1;font-size:.9rem;display:block}
+.tagihan .sama{background:var(--koral-muda);font-size:.9rem;display:block}
 .tagihan .jml{display:flex;justify-content:space-between;gap:12px;background:var(--kertas);font-weight:700;align-items:baseline}
 .tagihan .jml b{white-space:nowrap}
 .tagihan .hit{grid-column:2/4;justify-self:start;font:600 .84rem var(--kode);color:var(--tinta);background:var(--kertas);border-radius:6px;padding:3px 8px;line-height:1.5}
 .akun-pilih{margin:12px 0 4px}
 .akun-pilih>p{margin:0 0 2px;font-weight:700}
 .akun-pilih .pilihan button span{font-size:.86rem}
-.catat.akun-a{background:#EAF2FB;border-color:#2F6FB0}
-.akun-pilih.wajib{border:2.5px solid var(--tinta);border-radius:var(--r);background:#FFF7D1;padding:12px 14px;box-shadow:4px 4px 0 var(--stabilo)}
+.catat.akun-a{background:var(--teal-muda);border-color:var(--teal-garis)}
+.akun-pilih.wajib{border:2.5px solid var(--tinta);border-radius:var(--r);background:var(--koral-muda);padding:12px 14px;box-shadow:4px 4px 0 var(--koral)}
 .akun-pilih.wajib>p{font-family:var(--display);font-size:1.08rem}
 .akun-pilih.wajib>p.akun-ket{font-family:inherit;font-weight:400;font-size:.92rem;margin:4px 0 0;color:var(--tinta-2)}
 .akun-pilih.wajib .pilihan button{background:#fff}
-.akun-pilih.wajib .pilihan button:hover{background:#FFF7D1}
+.akun-pilih.wajib .pilihan button:hover{background:var(--koral-muda)}
 .wajib-tanda{display:inline-block;font:700 .78rem var(--kode);background:var(--tinta);color:#fff;border-radius:5px;padding:2px 8px;margin-right:6px;vertical-align:2px}
 @media(max-width:560px){.akun-pilih .pilihan{grid-template-columns:1fr}}
 .akun-tunggu{margin:12px 0 0;border:2px dashed var(--tinta-2);border-radius:var(--r);padding:16px;text-align:center;color:var(--tinta-2);background:#fff}
@@ -243,8 +247,8 @@ details.lipat-ck .bupot{margin-top:0;border-top:0;border-radius:0 0 var(--r) var
 .kontak h3{font-size:1.3rem;margin:0}
 .kontak p{margin:.3em 0 0}
 .tautan{display:grid;gap:10px;max-width:720px;margin-top:14px}
-.tautan a{display:flex;align-items:center;gap:12px;border:2px solid var(--tinta);border-radius:12px;padding:12px 14px;background:var(--lembar);color:var(--tinta);text-decoration:none;font-weight:700;box-shadow:3px 3px 0 var(--stabilo)}
-.tautan a:hover{background:#FFF7D1}
+.tautan a{display:flex;align-items:center;gap:12px;border:2px solid var(--tinta);border-radius:12px;padding:12px 14px;background:var(--lembar);color:var(--tinta);text-decoration:none;font-weight:700;box-shadow:3px 3px 0 var(--koral)}
+.tautan a:hover{background:var(--koral-muda)}
 .tautan a span{font-weight:400;font-size:.9rem;color:var(--tinta-2);margin-left:auto}
 @media (max-width:560px){.kontak{grid-template-columns:1fr;text-align:center}.kontak img{margin:0 auto}.komp-baris{grid-template-columns:28px 1fr}.komp-baris b{grid-column:2}}
 .jalur{font-size:.88rem;background:var(--kertas);border-radius:8px;padding:3px 9px;display:inline-block;font-family:var(--kode)}
@@ -259,31 +263,31 @@ details.lipat-ck .bupot{margin-top:0;border-top:0;border-radius:0 0 var(--r) var
 .salindia{border:2px solid var(--w,var(--tinta));border-radius:var(--r);background:#fff;overflow:hidden;margin-top:8px}
 .salindia .atas{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 12px;background:var(--kertas);border-bottom:2px solid var(--w,var(--tinta));flex-wrap:wrap}
 .salindia .atas b{font-family:var(--display)}
-.salindia .atas .no{font:700 .8rem var(--kode);background:#FFC20E;color:#1C2A52;border-radius:6px;padding:2px 7px;margin-right:6px}
+.salindia .atas .no{font:700 .8rem var(--kode);background:#FF8A65;color:#0A4542;border-radius:6px;padding:2px 7px;margin-right:6px}
 .salindia .badan{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;padding:12px;align-items:start}
 @media(max-width:760px){.salindia .badan{grid-template-columns:1fr}}
 .salindia .gbr{display:block;width:100%;border:0;padding:0;background:#F2F4F8;border-radius:12px;cursor:zoom-in;position:relative;overflow:hidden}
 .salindia .gbr img{display:block;width:100%;height:auto;aspect-ratio:900/531}
 .salindia .gbr span{position:absolute;right:8px;top:8px;background:rgba(28,42,82,.85);color:#fff;font-size:.75rem;padding:2px 8px;border-radius:99px}
-.kjs{background:#1C2A52;color:#fff;border-radius:12px;padding:12px 14px}
-.kjs h4{color:#FFC20E;font-size:1.05rem;margin:0 0 6px}
+.kjs{background:#0A4542;color:#fff;border-radius:12px;padding:12px 14px}
+.kjs h4{color:#FF8A65;font-size:1.05rem;margin:0 0 6px}
 .kjs ul{list-style:none;margin:0;padding:0}
 .kjs li{padding:6px 8px;border-radius:8px;line-height:1.3;font-size:.93rem;border-bottom:1px solid rgba(255,255,255,.12)}
 .kjs li:last-child{border-bottom:0}
-.kjs .kode{background:transparent;color:#FFC20E;padding:0;margin-right:4px}
+.kjs .kode{background:transparent;color:#FF8A65;padding:0;margin-right:4px}
 .kjs .tr{float:right;font:700 .82rem var(--kode);color:#fff;background:rgba(255,255,255,.14);border-radius:5px;padding:1px 6px;margin-left:6px}
-.kjs small{display:block;color:#C9D2EA;font-size:.8rem;margin-top:2px}
-.kjs li.ini{background:#FFC20E;color:#1C2A52;border-bottom-color:transparent}
-.kjs li.ini .kode{color:#1C2A52}
+.kjs small{display:block;color:#BFD9D6;font-size:.8rem;margin-top:2px}
+.kjs li.ini{background:#FF8A65;color:#0A4542;border-bottom-color:transparent}
+.kjs li.ini .kode{color:#0A4542}
 .kjs li.ini small{color:#3A456A}
-.kjs li.ini .tr{background:#1C2A52;color:#FFC20E}
-.kjs .tanda{display:inline-block;font:700 .7rem var(--kode);background:#1C2A52;color:#FFC20E;border-radius:4px;padding:1px 6px;margin-left:4px;vertical-align:1px;text-transform:uppercase;letter-spacing:.03em}
+.kjs li.ini .tr{background:#0A4542;color:#FF8A65}
+.kjs .tanda{display:inline-block;font:700 .7rem var(--kode);background:#0A4542;color:#FF8A65;border-radius:4px;padding:1px 6px;margin-left:4px;vertical-align:1px;text-transform:uppercase;letter-spacing:.03em}
 .kjs details{margin-top:6px;border-top:1px solid rgba(255,255,255,.2);padding-top:6px}
-.kjs summary{cursor:pointer;color:#FFC20E;font-weight:700;font-size:.9rem}
+.kjs summary{cursor:pointer;color:#FF8A65;font-weight:700;font-size:.9rem}
 .kjs details ul{max-height:280px;overflow:auto;margin-top:6px}
-.kjs .ctt{font-size:.8rem;color:#C9D2EA;margin:8px 0 0}
-.salindia .kuning{background:#FFF2C6;color:#1C2A52;border-radius:10px;padding:9px 12px;font-weight:700;margin-top:10px;font-size:.93rem}
-.salindia .isian{margin:10px 0 0;background:#FFF7D1;border-left:5px solid var(--stabilo);border-radius:0 10px 10px 0;padding:8px 12px}
+.kjs .ctt{font-size:.8rem;color:#BFD9D6;margin:8px 0 0}
+.salindia .kuning{background:#FFE6DA;color:#0A4542;border-radius:10px;padding:9px 12px;font-weight:700;margin-top:10px;font-size:.93rem}
+.salindia .isian{margin:10px 0 0;background:var(--koral-muda);border-left:5px solid var(--stabilo);border-radius:0 10px 10px 0;padding:8px 12px}
 .salindia .isian b.j{font-family:var(--display)}
 .salindia .isian ol{margin:4px 0 0;padding-left:0;list-style:none}
 .salindia .isian li{padding:2px 0;font-size:.95rem}
@@ -298,7 +302,7 @@ details.lipat-ck .bupot{margin-top:0;border-top:0;border-radius:0 0 var(--r) var
 .pandu .gbr span{position:absolute;right:8px;bottom:8px;background:rgba(15,59,51,.85);color:#fff;font-size:.78rem;padding:2px 8px;border-radius:99px}
 .pandu figcaption{padding:10px 14px 4px;min-height:5.2em}
 .pandu figcaption .no{font:700 .85rem var(--kode);color:var(--tinta-2);display:block;margin-bottom:2px}
-.pandu figcaption .anda{display:block;margin-top:6px;background:#FFF7D1;border-left:5px solid var(--stabilo);padding:6px 10px;border-radius:0 8px 8px 0;font-size:.95rem}
+.pandu figcaption .anda{display:block;margin-top:6px;background:var(--koral-muda);border-left:5px solid var(--stabilo);padding:6px 10px;border-radius:0 8px 8px 0;font-size:.95rem}
 .pandu .kendali{display:flex;gap:8px;align-items:center;padding:8px 12px 12px;flex-wrap:wrap}
 .pandu .titik{display:flex;gap:4px;flex-wrap:wrap;flex:1;justify-content:center}
 .pandu .titik button{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--tinta-2);background:#fff;font:700 .72rem var(--kode);padding:0}
@@ -351,7 +355,7 @@ table.data td:first-child{white-space:nowrap}
 figcaption,.kodebesar,.bupot label strong,.ringkas li{overflow-wrap:anywhere}
 .pdk{display:none}
 details.lipat-hp>summary{display:none}
-.keatas{position:fixed;right:14px;bottom:16px;z-index:40;background:var(--tinta);color:#fff;border:2px solid var(--tinta);border-radius:999px;padding:9px 15px;font:700 .92rem var(--display);box-shadow:3px 3px 0 var(--stabilo)}
+.keatas{position:fixed;right:14px;bottom:16px;z-index:40;background:var(--tinta);color:#fff;border:2px solid var(--tinta);border-radius:999px;padding:9px 15px;font:700 .92rem var(--display);box-shadow:3px 3px 0 var(--koral)}
 .keatas[hidden]{display:none}
 .lompat{background:var(--stabilo)!important}
 @media(max-width:560px){
@@ -370,7 +374,7 @@ details.lipat-hp>summary{display:none}
   .lembar-judul{gap:10px}
   .lembar-judul>div:first-child{min-width:0;flex:1 1 100%;max-width:100%}
   .lembar-judul .btn{flex:1 1 auto}
-  details.lipat-hp>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;cursor:pointer;margin-top:10px;padding:9px 12px;border:1.5px solid var(--tinta-2);border-radius:10px;background:#FFF7D1;font-weight:700;font-size:.92rem}
+  details.lipat-hp>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;cursor:pointer;margin-top:10px;padding:9px 12px;border:1.5px solid var(--tinta-2);border-radius:10px;background:var(--koral-muda);font-weight:700;font-size:.92rem}
   details.lipat-hp>summary::-webkit-details-marker{display:none}
   details.lipat-hp>summary::after{content:"▾";font-size:1rem}
   details.lipat-hp[open]>summary::after{content:"▴"}
@@ -392,14 +396,14 @@ details.lipat-hp>summary{display:none}
 /* Revisi 2: keranjang belanja */
 .jml-k{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--stabilo);color:var(--tinta);font-size:.78rem;line-height:1.5;text-align:center;border:1.5px solid var(--tinta)}
 .jml-k[hidden]{display:none}
-.tanya-lain{margin:20px 0 6px;border:2.5px solid var(--tinta);border-radius:var(--r);background:#FFF7D1;padding:14px 16px;box-shadow:4px 4px 0 var(--tinta)}
+.tanya-lain{margin:20px 0 6px;border:2.5px solid var(--tinta);border-radius:var(--r);background:var(--koral-muda);padding:14px 16px;box-shadow:4px 4px 0 var(--tinta)}
 .tanya-lain h3{font-size:1.2rem;margin:0 0 4px}
 .tanya-lain p{margin:0}
 .tombol-k{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .tombol-k .btn{flex:1 1 260px}
 .tautan{display:inline;width:auto;min-height:0;margin:0;vertical-align:baseline;background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 .pesan-k{margin:10px 0;border:2px solid #2E7D4F;background:#E6F4EA;border-radius:10px;padding:9px 12px;font-size:.95rem}
-.pesan-k.ubah{border-color:#2F6FB0;background:#EAF2FB}
+.pesan-k.ubah{border-color:var(--teal-garis);background:var(--teal-muda)}
 .notif{margin:10px 0;border:2px solid #C2410C;border-left-width:7px;background:#FFF1E6;border-radius:10px;padding:10px 12px;font-size:.94rem}
 .notif .nj{display:block;font-family:var(--display);color:#9A3412;margin-bottom:2px}
 .notif .nj::before{content:"⚠ "}
@@ -426,7 +430,7 @@ details.lipat-hp>summary{display:none}
 .ulang-daftar ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:4px}
 .ulang-daftar ul li{font-size:.93rem}
 .lgk{margin-right:8px;border:1.5px solid var(--tinta);background:var(--stabilo);color:var(--tinta);border-radius:999px;padding:1px 9px;font:700 .8rem var(--display);cursor:pointer;white-space:nowrap}
-.ulangi{position:fixed;left:14px;bottom:16px;z-index:40;background:#fff;color:var(--tinta);border:2px solid var(--tinta);border-radius:999px;padding:9px 15px;font:700 .92rem var(--display);box-shadow:3px 3px 0 var(--stabilo);cursor:pointer}
+.ulangi{position:fixed;left:14px;bottom:16px;z-index:40;background:#fff;color:var(--tinta);border:2px solid var(--tinta);border-radius:999px;padding:9px 15px;font:700 .92rem var(--display);box-shadow:3px 3px 0 var(--koral);cursor:pointer}
 .ulangi[hidden]{display:none}
 @media(max-width:560px){
   .ulangi{left:10px;bottom:14px;width:46px;height:46px;padding:0;font-size:0;display:grid;place-items:center}
@@ -482,7 +486,7 @@ details.lipat-hp>summary{display:none}
   #cetak .ck-langkah img{display:block;width:100%;height:auto;max-height:118mm;object-fit:contain;background:#F4F6F5;border-bottom:1.5px solid var(--tinta)}
   #cetak .ck-langkah figcaption{padding:6px 10px;font-size:9.5pt}
   #cetak .ck-langkah .no{display:block;font-weight:700;font-family:var(--display);color:var(--tinta)}
-  #cetak .ck-langkah .anda{display:block;margin-top:4px;background:#FFF6CC;border-left:4px solid var(--stabilo);padding:3px 8px}
+  #cetak .ck-langkah .anda{display:block;margin-top:4px;background:#FFEDE4;border-left:4px solid var(--stabilo);padding:3px 8px}
   #cetak .lgk{cursor:default}
   #cetak [data-zoom-sal]>span{display:none}
   #cetak h5 .nob{display:inline-block;margin-right:6px;background:var(--stabilo);border-radius:6px;padding:0 7px;font:700 9pt var(--kode)}
@@ -499,24 +503,70 @@ table.revit-tabel td{line-height:1.45}
 .revit-lipat summary{cursor:pointer;font-weight:700}
 .revit-lipat[open] summary{margin-bottom:8px}
 .revit-pilihan-jadi{margin-top:6px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-.akun-revit{margin:4px 0 8px;font-weight:700;color:#2F6FB0}
-.tautan-tab{background:none;border:0;padding:0;font:inherit;font-weight:700;color:#2F6FB0;text-decoration:underline;cursor:pointer}
+.akun-revit{margin:4px 0 8px;font-weight:700;color:var(--teal-garis)}
+.tautan-tab{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--teal-garis);text-decoration:underline;cursor:pointer}
 @media(max-width:560px){table.revit-tabel td:first-child{min-width:130px}}
+/* Cara menggunakan (Revisi 10) */
+.baru-cara{margin:10px 0 0;font-size:.92rem}
+.cara-intro{max-width:80ch}
+.cara-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.cara-nav button{background:#fff;border:2px solid var(--tinta);border-radius:999px;padding:5px 13px;font-weight:700;font-size:.9rem}
+.cara-nav button:hover{background:var(--stabilo)}
+.cara-bag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start;padding:22px 0;border-top:1px solid var(--garis);scroll-margin-top:12px}
+.cara-bag.tanpa-gbr{grid-template-columns:minmax(0,1fr)}
+.cara-bag h3{display:flex;align-items:center;gap:10px;font-size:1.25rem;margin:0 0 8px}
+.cara-no{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--stabilo);border:2px solid var(--tinta);font-family:var(--display)}
+.cara-teks p{margin:6px 0}
+.cara-teks ul,.cara-teks ol{margin:6px 0;padding-left:1.2em}
+.cara-teks li+li{margin-top:.3em}
+.cara-gbr{display:grid;gap:10px}
+.cara-gbr img{width:100%;height:auto;border:2px solid var(--tinta);border-radius:12px;box-shadow:4px 4px 0 var(--tinta);cursor:zoom-in;background:#fff}
+.cara-mulai{margin-top:10px;padding-top:18px;border-top:1px solid var(--garis)}
+@media(max-width:760px){.cara-bag{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media(max-width:560px){.cara-nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.cara-nav button{flex:none}}
+/* Versi 2.0 (Revisi 11) */
+.kepala h1 .versi{display:inline-block;vertical-align:middle;margin-left:8px;font-family:var(--kode);font-size:.62em;font-weight:700;background:var(--stabilo);color:var(--tinta);border:2px solid var(--tinta);border-radius:999px;padding:1px 10px;letter-spacing:0}
+.kt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 30px;align-items:center;margin-top:16px}
+.kt-foto{width:200px;height:200px;border-radius:50%;border:4px solid var(--tinta);box-shadow:0 0 0 4px #fff,0 0 0 7px var(--teal-garis);background:var(--kertas)}
+.kt-isi h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:1.5rem;margin:0}
+.kt-handle{font-family:var(--kode);font-size:.95rem;background:var(--stabilo);border-radius:8px;padding:2px 8px}
+.kt-isi>p{max-width:62ch;margin:12px 0}
+.kt-tautan{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:4px 0 14px}
+.kt-tautan a{display:flex;align-items:center;gap:14px;border:2px solid var(--tinta);border-radius:12px;background:#fff;padding:12px 14px;color:var(--tinta);text-decoration:none;box-shadow:4px 4px 0 var(--tinta);transition:transform .08s,box-shadow .08s}
+.kt-tautan a:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--tinta);background:#FFF1EA}
+.kt-ikon{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:10px;background:var(--tinta);color:#fff}
+.kt-ikon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kt-tautan b{display:block;font-size:1.08rem}
+.kt-tautan small{display:block;font-family:var(--kode);color:var(--tinta-2);font-size:.88rem;overflow-wrap:anywhere}
+.kt-resmi{color:var(--tinta-2)}
+.kt-resmi a{color:var(--tinta)}
+.rv-ingat{background:#EEF6F4;border-left:5px solid var(--tinta);border-radius:0 10px 10px 0;padding:10px 14px;margin:4px 0 12px}
+.rv-ingat ul{margin:6px 0 0;padding-left:1.2em}
+.rv-ingat li+li{margin-top:.3em}
+.rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px}
+.rv-kartu{border:1.5px solid var(--garis);border-radius:12px;padding:10px 12px;background:#fff}
+.rv-kartu h4{margin:0;font-size:1.02rem;font-family:var(--display)}
+.rv-ket{margin:2px 0 8px;font-size:.86rem;color:var(--tinta-2)}
+.rv-baris{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:start;font-size:.92rem;padding:5px 0;border-top:1px dashed var(--garis)}
+.rv-lbl{display:inline-block;text-align:center;font-size:.76rem;font-weight:700;color:#fff;background:var(--w);border-radius:999px;padding:2px 6px}
+@media(max-width:640px){.kt{grid-template-columns:minmax(0,1fr);justify-items:start}.kt-foto{width:120px;height:120px}}
 </style>
 </head>
 <body>
 <div class="pita"><div class="wrap"><span class="pjg">Alat bantu belajar, <b>bukan aplikasi resmi DJP</b>. Butuh penjelasan? Hubungi <b>Kring Pajak 1500200</b> atau KPP terdekat.</span><span class="pdk"><b>Bukan aplikasi resmi DJP</b>. Kring Pajak <b>1500200</b></span></div></div>
 <header class="wrap kepala">
-  <h1>Pemandu Pajak atas Belanja oleh Instansi Pemerintah <span>by taxyapper</span></h1>
+  <h1>Pemandu Pajak atas Belanja oleh Instansi Pemerintah <span>by taxyapper <b class="versi">Versi 2.0</b></span></h1>
 </header>
 <main class="wrap">
   <ul class="tab" role="tablist">
+    <li><button role="tab" id="t-cara" aria-controls="p-cara" aria-selected="false"><span class="pjg">Cara menggunakan</span><span class="pdk">Cara pakai</span></button></li>
     <li><button role="tab" id="t-pemandu" aria-controls="p-pemandu" aria-selected="true">Pemandu</button></li>
     <li><button role="tab" id="t-keranjang" aria-controls="p-keranjang" aria-selected="false"><span class="pjg">Keranjang belanja</span><span class="pdk">Keranjang</span><span class="jml-k" id="jml-keranjang" hidden>0</span></button></li>
     <li><button role="tab" id="t-kode" aria-controls="p-kode" aria-selected="false"><span class="pjg">Kode bukti potong</span><span class="pdk">Kode</span></button></li>
     <li><button role="tab" id="t-kontak" aria-controls="p-kontak" aria-selected="false"><span class="pjg">Hubungi saya</span><span class="pdk">Kontak</span></button></li>
   </ul>
   <section class="panel" id="p-pemandu" role="tabpanel" aria-labelledby="t-pemandu"></section>
+  <section class="panel" id="p-cara" role="tabpanel" aria-labelledby="t-cara" hidden></section>
   <section class="panel" id="p-keranjang" role="tabpanel" aria-labelledby="t-keranjang" hidden></section>
   <section class="panel" id="p-kode" role="tabpanel" aria-labelledby="t-kode" hidden></section>
   <section class="panel" id="p-kontak" role="tabpanel" aria-labelledby="t-kontak" hidden></section>
@@ -664,6 +714,7 @@ const Q = {
  pkp:{t:'Apakah rekanan Pengusaha Kena Pajak (PKP)?',h:'Tanyakan ke rekanan. PKP menerbitkan Faktur Pajak; bukan PKP membuat surat pernyataan bukan PKP.',
   o:[['ya','Ya, PKP','Menerbitkan Faktur Pajak kode 02.'],['tidak','Bukan PKP','Tidak bisa menerbitkan Faktur Pajak.']]}
 };
+const QREVIT={bayar:{t:'Bagaimana belanja ini dibayar?',h:'Dana revitalisasi ada di rekening sekolah dan dibayar oleh bendahara sekolah.'},setorup:{t:'Bagaimana sekolah menyetor pajaknya?',h:'Keduanya sah. Pilihan ini mengubah langkah setor pada hasil.'}};
 const OPSI_PPNK = {
  barang:[['none','Bukan, kena PPN biasa',''],['bbm','BBM dari Pertamina dan anak usahanya',''],['pokok','Beras, gabah, kebutuhan pokok','PPN dibebaskan.'],['resto','Makanan dari restoran/rumah makan','Kena pajak daerah, bukan PPN.'],['utilitas','Listrik atau air bersih',''],['fas','Barang lain berfasilitas PPN','Dibebaskan atau tidak dipungut.']],
  jasa:[['none','Bukan, kena PPN biasa',''],['katering','Katering/jasa boga','Kena pajak daerah, bukan PPN.'],['telekom','Telekomunikasi','Dari perusahaan telekomunikasi.'],['udara','Tiket pesawat','Dari perusahaan penerbangan.'],['fas','Jasa bebas PPN','Pendidikan, kesehatan, hotel, parkir, dan sejenisnya.']],
@@ -741,7 +792,8 @@ function opsi(id,s){
   if(s.pos==='revit'){
     if(id==='jenis') return Q.jenis.o.filter(o=>['barang','jasa','sewa_lain','konstruksi'].includes(o[0])).map(o=>o[0]==='konstruksi'?['konstruksi','Konsultan perencana/pengawas (CV/PT)','Bukan pemborong: pelaksanaan fisik wajib swakelola.']:o);
     if(id==='kons') return Q.kons.o.filter(o=>o[0]==='konsultansi');
-    if(id==='bayar') return [['up','Dibayar bendahara sekolah','Dari rekening dana revitalisasi; pajak disetor dengan kode billing.'],Q.bayar.o.find(o=>o[0]==='pihaklain')];
+    if(id==='bayar') return [['up','Bendahara sekolah membayar langsung','Ke toko, tukang, atau penyedia dari rekening dana revitalisasi. Pajak dipotong atau dipungut bendahara.'],['pihaklain','Belanja lewat SIPLah','Pajak dipungut platform SIPLah.']];
+    if(id==='setorup') return [['deposit','Kode billing deposit 411618-100','Sekolah menyetor sendiri setelah membayar. Saldonya dipakai saat SPT Masa dilaporkan Dinas Pendidikan.'],['spt','Kode billing dari SPT Masa','Tanpa deposit. Kode billing terbentuk saat Dinas Pendidikan membuat SPT Masa.']];
   }
   if(id==='dok'){
     const o=[['none','Tidak ada','Rekanan wajib pajak biasa.'],['sket','SKET PPh Final UMKM','Surat Keterangan PP 55.']];
@@ -1190,7 +1242,7 @@ function htmlTahap(){
   return '<ol class="tahap">'+JUDUL.map((j,i)=>'<li><button data-tahap="'+i+'"'+(i===tahap?' aria-current="step"':'')+(bolehKe(i)?'':' disabled')+' class="'+(i<tahap?'selesai':'')+'"><b>'+(i+1)+'. '+j[0]+'</b><small>'+j[1]+'</small></button></li>').join('')+'</ol>'+bannerK();
 }
 function blokQ(id){
-  const q=Q[id]; let h='<div class="q" id="q-'+id+'"><h3>'+q.t+'</h3>'+(q.h?'<p class="bantu">'+q.h+'</p>':'');
+  const q=(s.pos==='revit'&&QREVIT[id])?Object.assign({},Q[id],QREVIT[id]):Q[id]; let h='<div class="q" id="q-'+id+'"><h3>'+q.t+'</h3>'+(q.h?'<p class="bantu">'+q.h+'</p>':'');
   if(id==='nilai'){
     h+='<div class="rupiah"><span class="kotak">Rp<input id="in-nilai" inputmode="numeric" autocomplete="off" aria-label="Nilai transaksi dalam rupiah" value="'+(s.nilai?s.nilai.toLocaleString('id-ID'):'')+'" placeholder="0"></span></div>'+
        '<div class="cepat">'+[[1500000,'Rp1,5 juta'],[2000000,'Rp2 juta'],[5000000,'Rp5 juta'],[15000000,'Rp15 juta'],[50000000,'Rp50 juta'],[250000000,'Rp250 juta']].map(c=>'<button data-nilai="'+c[0]+'">'+c[1]+'</button>').join('')+'</div>';
@@ -1277,6 +1329,7 @@ const CONTOH=[
 function renderPemandu(fokus){
   if(tahap===3){ renderHasil(); return; }
   const ids=DAFTAR[tahap](s); let h=htmlTahap(), ok=true;
+  if(tahap===0) h+='<p class="baru-cara">Baru pertama kali? <button class="tautan-tab" data-buka-tab="cara">Baca cara menggunakan pemandu ini</button></p>';
   h+='<h2 class="judul-tahap">'+['Ceritakan belanjanya','Pertanyaan PPh','Pertanyaan PPN'][tahap]+'</h2>';
   h+='<p class="kecil">'+['Beberapa hal dasar. Setelah ini pertanyaan PPh, lalu PPN, dan hasilnya digabung dalam satu lembar. Cakupan: belanja barang/jasa ke rekanan dan honorarium; <b>gaji atau penghasilan pegawai tetap tidak dibahas dalam panduan ini</b>.','Hanya yang memengaruhi pajak penghasilan rekanan.','Hanya yang memengaruhi pemungutan PPN.'][tahap]+'</p>';
   if(tahap===0) h+=htmlPos();
@@ -1286,7 +1339,6 @@ function renderPemandu(fokus){
   if(tahap===2 && ok) h+=htmlPutusan(hitungPPN(s), ids.length?'':'Tidak ada pertanyaan PPN: putusannya sudah pasti dari data belanja.');
   h+='<div class="navbawah">'+(tahap>0?'<button class="btn sekunder" data-tahap="'+(tahap-1)+'">← Kembali</button>':'')+
      '<button class="btn kanan" id="lanjut" data-tahap="'+(tahap+1)+'"'+(ok?'':' disabled')+'>'+['Lanjut ke PPh →','Lanjut ke PPN →','Lihat hasil →'][tahap]+'</button></div>';
-  if(tahap===0) h+='<p class="kecil" style="margin:16px 0 4px">Atau coba contoh'+(s.pos==='revit'?' dana revitalisasi':'')+':</p><div class="cepat">'+(s.pos==='revit'?REVIT_CONTOH.map((c,i)=>'<button data-revcontoh="'+i+'">'+c[0]+'</button>'):CONTOH.map((c,i)=>'<button data-contoh="'+i+'">'+c[0]+'</button>')).join('')+'</div>';
   elP.innerHTML=h; cekUlangi();
   if(fokus){ const el=$('#q-'+fokus)||$('.putus',elP); if(el) el.scrollIntoView({block:'nearest',behavior:'smooth'}); }
 }
@@ -1937,13 +1989,19 @@ $('#p-kode').addEventListener('click',e=>{ const b=e.target.closest('[data-sarin
 
 /* ---------- Tab Hubungi saya ---------- */
 function renderKontak(){
+  const ik={
+   web:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>',
+   ig:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>',
+   lt:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/></svg>',
+   mail:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>'
+  };
+  const L=[['web','Website','taxyapper.my.id','https://taxyapper.my.id'],['ig','Instagram','@tax.in.talk','https://instagram.com/tax.in.talk'],['lt','Linktree','linktr.ee/taxyapper','https://linktr.ee/taxyapper'],['mail','Email','taxyapper@gmail.com','mailto:taxyapper@gmail.com']];
   $('#p-kontak').innerHTML='<h2>Hubungi saya</h2>'+
-    '<div class="kontak"><img src="favicon-192.png" alt="Foto profil taxyapper" width="132" height="132"><div><h3>taxyapper</h3><p><b>Andreas Zebua</b> · Asisten Penyuluh Terampil KPP Pratama Bandung Bojonagara</p><p class="kecil">Punya pertanyaan, masukan, atau menemukan bagian yang keliru di pemandu ini? Kirim pesan lewat Instagram atau buka tautan lain di Linktree.</p></div></div>'+
-    '<div class="tautan">'+
-    '<a href="https://instagram.com/tax.in.talk" target="_blank" rel="noopener">Instagram @tax.in.talk<span>instagram.com/tax.in.talk →</span></a>'+
-    '<a href="https://linktr.ee/taxyapper" target="_blank" rel="noopener">Linktree taxyapper<span>linktr.ee/taxyapper →</span></a>'+
-    '<a href="mailto:taxyapper@gmail.com">Email<span>taxyapper@gmail.com →</span></a></div>'+
-    '<div class="catat" style="max-width:720px;margin-top:16px">Pemandu ini disusun secara pribadi sebagai alat bantu edukasi, <b>bukan aplikasi resmi DJP</b>. Untuk penjelasan resmi, hubungi <b>Kring Pajak 1500200</b> atau KPP tempat instansi terdaftar.</div>';
+    '<div class="kt"><img class="kt-foto" src="favicon-192.png" alt="Foto profil taxyapper" width="192" height="192">'+
+    '<div class="kt-isi"><h3>taxyapper <span class="kt-handle">@tax.in.talk</span></h3>'+
+    '<p>Punya pertanyaan, masukan, atau menemukan hal yang perlu diperbaiki di pemandu ini? Sapa saya lewat Instagram, kunjungi website taxyapper, atau buka semua tautan saya di Linktree.</p>'+
+    '<div class="kt-tautan">'+L.map(x=>'<a href="'+x[3]+'"'+(x[0]==='mail'?'':' target="_blank" rel="noopener"')+'><span class="kt-ikon">'+ik[x[0]]+'</span><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></a>').join('')+'</div>'+
+    '<p class="kt-resmi">Untuk penjelasan resmi, hubungi <a href="tel:1500200"><b>Kring Pajak 1500200</b></a> atau KPP tempat Wajib Pajak terdaftar.</p></div></div>';
 }
 
 /* ---------- Pos Dana revitalisasi (Revisi 9b, di langkah Ceritakan belanjanya) ---------- */
@@ -1970,20 +2028,20 @@ const REVIT_CONTOH=[
  ['Konsultan pengawas CV ber-SBU Rp20 juta (PKP)',{revit:'konsultan',jenis:'konstruksi',rekanan:'badan',bayar:'up',setorup:'deposit',nilai:20000000,kons:'konsultansi',sbu:'ada',ppnk:'none',pkp:'ya'}]
 ];
 function htmlRevitRingkas(){
-  const T=[
-   ['Bahan bangunan dari toko atau UD','PPh 22 1,5% × harga tanpa PPN bila di atas Rp2 juta dan tidak dipecah. Dana revitalisasi <b>bukan</b> dana BOS, jadi pengecualian PPh 22 untuk dana BOS tidak berlaku.','Di atas Rp2 juta dipungut bendahara (PKP: Faktur Pajak kode 02; bukan PKP: '+KODE_PPN_NONPKP+'). Sampai Rp2 juta dipungut penjual.'],
-   ['Bahan dari UMKM ber-Surat Keterangan PP 55/PP 20','PPh Final 0,5% (bukan PPh 22). Orang pribadi dengan surat pernyataan omzet belum Rp500 juta: 0%, bukti potong tetap dibuat.','Sama dengan baris di atas.'],
-   ['Upah tukang dan pekerja harian','PPh 21 pegawai tidak tetap: sampai Rp450 ribu sehari 0%; di atasnya sampai Rp2,5 juta sehari 0,5% × seluruh upah; di atas Rp2,5 juta sehari 50% × bruto × tarif Pasal 17. BP21 kode 21-100-24 tetap dibuat walau 0%.','Tidak ada PPN.'],
-   ['Honor tenaga ahli perorangan','PPh 21 bukan pegawai: 50% × bruto × tarif Pasal 17. Rp10 juta → 5% × 50% × Rp10 juta = Rp250.000 (21-100-07).','Tidak ada PPN bila dibayar sebagai honor pribadi.'],
-   ['Honor panitia (P2SP)','PNS, honor beban APBN/APBD: PPh 21 final PP 80/2010 (gol. I–II 0%, III 5%, IV 15%). PPPK/pegawai sekolah lain: digabung gaji bulan itu × TER (di luar pemandu ini). Bukan pegawai sekolah: bruto × tarif Pasal 17 (21-100-15).','Tidak ada PPN.'],
-   ['Sewa alat','PPh 23 2% × nilai sewa tanpa PPN (24-100-02), tanpa batas minimal.','Seperti bahan bangunan.'],
-   ['Jasa lain dari badan usaha','PPh 23 2% × jumlah bruto tanpa PPN.','Seperti bahan bangunan.'],
-   ['<span class="lencana-k">Catatan khusus</span> Konsultan perencana/pengawas CV atau PT','Jasa <b>konsultansi</b> konstruksi, bukan pemborong pelaksana: PPh Final 4(2) PP 9/2022, 3,5% bila punya SBU/SKK (28-409-27) atau 6% bila tidak (28-409-28).','Rekanan PKP: dipungut bendahara bila di atas Rp2 juta.']
+  const K=[
+   ['Bahan bangunan','Semen, besi, bata, kayu, cat dari toko atau UD.',[['pph22','PPh 22','<b>1,5%</b> × harga tanpa PPN, bila di atas Rp2 juta. Dana revitalisasi bukan dana BOS, jadi tetap dipungut.'],['ppn','PPN','Di atas Rp2 juta dipungut bendahara. Sampai Rp2 juta dipungut penjual.']]],
+   ['Bahan dari UMKM ber-SKET','Penjual menyerahkan Surat Keterangan PP 55/PP 20.',[['pph42','PPh Final','<b>0,5%</b>, menggantikan PPh 22. Orang pribadi dengan surat pernyataan omzet belum Rp500 juta: <b>0%</b>.'],['ppn','PPN','Sama dengan bahan bangunan.']]],
+   ['Upah tukang dan pekerja harian','Dibayar per hari langsung kepada tukang.',[['pph21','PPh 21','Sampai Rp450 ribu sehari <b>0%</b>. Di atasnya sampai Rp2,5 juta sehari <b>0,5%</b> dari seluruh upah. BP21 tetap dibuat walau 0%.'],['nol','PPN','Tidak ada.']]],
+   ['Honor tenaga ahli perorangan','Perancang, konsultan perencana atau pengawas perorangan.',[['pph21','PPh 21','<b>50% × bruto × tarif Pasal 17</b> (mulai 5%). Contoh Rp10 juta: Rp250.000.'],['nol','PPN','Tidak ada.']]],
+   ['Honor panitia (P2SP)','Panitia pembangunan sekolah.',[['pph21','PPh 21','PNS: final <b>0% / 5% / 15%</b> menurut golongan. Bukan pegawai sekolah: <b>bruto × tarif Pasal 17</b>. PPPK atau pegawai sekolah lain: digabung dengan gajinya (di luar pemandu ini).'],['nol','PPN','Tidak ada.']]],
+   ['Sewa alat','Molen, genset, perancah, alat berat.',[['pph23','PPh 23','<b>2%</b> × nilai sewa tanpa PPN, tanpa batas minimal.'],['ppn','PPN','Sama dengan bahan bangunan.']]],
+   ['Jasa lain dari badan usaha','Angkut material, uji lab, desain.',[['pph23','PPh 23','<b>2%</b> × jumlah bruto tanpa PPN.'],['ppn','PPN','Sama dengan bahan bangunan.']]],
+   ['Konsultan perencana/pengawas CV atau PT','Catatan khusus: jasa konsultansi, bukan pemborong pelaksana.',[['pph42','PPh Final','<b>3,5%</b> bila punya SBU/SKK, <b>6%</b> bila tidak (PP 9/2022).'],['ppn','PPN','Rekanan PKP: dipungut bendahara bila di atas Rp2 juta.']]]
   ];
   return '<details class="revit-lipat"><summary>Ringkasan pajak per jenis belanja revitalisasi</summary>'+
-   '<ul class="revit-ul"><li><b>Saat dana diterima</b> dari kementerian ke rekening sekolah, tidak ada pajak. Pajak muncul dari setiap belanja yang dibayar dari dana itu.</li><li>Sekolah negeri memakai <b>NPWP subunit dari Dinas Pendidikan</b>: di hasil pilih <b>Opsi A (unit kerja subunit)</b>; SPT Masa dilaporkan Dinas Pendidikan.</li><li>Batas Rp2 juta berlaku per transaksi. Belanja jenis sama, ke penjual sama, dalam bulan yang sama boleh digabung dalam satu tagihan; jangan dipecah.</li></ul>'+
-   '<div class="tabel-wrap"><table class="data revit-tabel"><thead><tr><th>Belanja</th><th>PPh</th><th>PPN</th></tr></thead><tbody>'+T.map(r=>'<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</tbody></table></div>'+
-   '<p class="kecil" style="margin-top:6px">Sumber: materi sosialisasi “Pajak Dana Revitalisasi Pembangunan Sekolah” (17 November 2026), PMK 59/PMK.03/2022, PMK 168/2023, PP 80/2010, PP 55/2022 s.t.d.d. PP 20/2026, PP 9/2022, Perpres 16/2018 s.t.d.d. Perpres 12/2021 (swakelola).</p></details>';
+   '<div class="rv-ingat"><b>Perlu diingat</b><ul><li>Dana yang diterima sekolah dari kementerian <b>tidak dipotong pajak</b>. Pajak muncul dari setiap belanja.</li><li>Sekolah negeri memakai <b>NPWP subunit Dinas Pendidikan</b>. Di hasil, pilih <b>Opsi A</b>.</li><li>Batas <b>Rp2 juta</b> berlaku per transaksi. Jangan memecah tagihan.</li></ul></div>'+
+   '<div class="rv-grid">'+K.map(k=>'<div class="rv-kartu"><h4>'+k[0]+'</h4><p class="rv-ket">'+k[1]+'</p>'+k[2].map(r=>'<div class="rv-baris"><span class="rv-lbl" style="--w:'+(WARNA[r[0]]||'#7A8A85')+'">'+r[1]+'</span><span>'+r[2]+'</span></div>').join('')+'</div>').join('')+'</div>'+
+   '<p class="kecil" style="margin-top:8px">Sumber: materi sosialisasi “Pajak Dana Revitalisasi Pembangunan Sekolah” (17 November 2026), PMK 59/PMK.03/2022, PMK 168/2023, PP 80/2010, PP 55/2022 s.t.d.d. PP 20/2026, PP 9/2022, Perpres 16/2018 s.t.d.d. Perpres 12/2021.</p></details>';
 }
 function htmlPos(){
   const revit=s.pos==='revit';
@@ -1992,13 +2050,14 @@ function htmlPos(){
     .map(x=>'<button data-pos="'+x[0]+'" aria-pressed="'+((x[0]==='revit')===revit)+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></button>').join('')+'</div></div>';
   if(!revit) return h;
   h+='<div class="catat pusat revit-swasta"><b>Sekolah swasta (yayasan)?</b> Pos ini khusus sekolah negeri. Sekolah swasta bukan instansi pemerintah: tidak memungut PPh 22, dan PPN dipungut penjual. Panduan sekolah swasta ada di <a href="'+SWASTA_URL+'" target="_blank" rel="noopener"><b>potputbadan.taxyapper.my.id</b> →</a></div>'+
-   '<div class="catat awas" style="margin-top:10px"><b>Wajib swakelola, tanpa pemborong atau kontraktor.</b> Pembangunan dikerjakan sekolah bersama Panitia Pembangunan Satuan Pendidikan (P2SP) dan masyarakat sekitar, tidak dikontrakkan ke pihak ketiga: “Pelaksanaan pekerjaan harus swakelola tidak dikontrak ke pihak ketiga lagi” (<a href="'+REVIT_ARTIKEL+'" target="_blank" rel="noopener">Kemendikdasmen via Schoolmedia, 23 Mei 2026</a>). Ada tagihan borongan dari kontraktor? Itu bukan swakelola; tanyakan dulu ke Dinas Pendidikan.</div>'+
+   '<div class="catat awas" style="margin-top:10px"><b>Wajib swakelola, tanpa pemborong atau kontraktor.</b> Pembangunan dikerjakan sekolah bersama Panitia Pembangunan Satuan Pendidikan (P2SP) dan masyarakat sekitar, tidak dikontrakkan ke pihak ketiga: “Pelaksanaan pekerjaan harus swakelola tidak dikontrak ke pihak ketiga lagi” (<a href="'+REVIT_ARTIKEL+'" target="_blank" rel="noopener">Kemendikdasmen via Schoolmedia, 23 Mei 2026</a>). Informasi lebih jelas? Hubungi Dinas Pendidikan pengampu.</div>'+
    htmlRevitRingkas();
   const j=REVIT_JENIS.find(x=>x[0]===s.revit);
   if(j) return h+'<div class="q" id="q-revit"><h3>Jenis belanja revitalisasi</h3><div class="revit-pilihan-jadi"><b>'+j[1]+'</b> <button class="tautan-tab" data-revganti>Ganti</button></div></div>';
   return h+'<div class="q" id="q-revit"><h3>Belanja revitalisasi yang mana?</h3><div class="pilihan">'+REVIT_JENIS.map(x=>'<button data-revjenis="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></button>').join('')+'</div></div>';
 }
 function aksiPos(b){
+  if(b.dataset.bukaTab){ bukaTab(b.dataset.bukaTab); keAtasTab(); return true; }
   if(b.dataset.pos){ const ke=b.dataset.pos; if((s.pos==='revit')===(ke==='revit')) return true; s=ke==='revit'?{pos:'revit'}:{}; renderPemandu(ke==='revit'?'revit':'jenis'); return true; }
   if(b.dataset.revjenis){ const j=REVIT_JENIS.find(x=>x[0]===b.dataset.revjenis); s=Object.assign({pos:'revit',revit:j[0]},j[3]); const ids=DAFTAR[0](s); renderPemandu(ids.find(id=>!terjawab(id,s))||'x'); return true; }
   if(b.dataset.revganti!==undefined){ s={pos:'revit'}; renderPemandu('revit'); return true; }
@@ -2006,8 +2065,51 @@ function aksiPos(b){
   return false;
 }
 
+/* ---------- Tab Cara menggunakan (Revisi 10) ---------- */
+const UKURAN_CM={'cm01':[900,498],'cm02':[900,590],'cm03':[900,776],'cm04':[900,544],'cm05':[900,657],'cm06':[900,804],'cm07':[900,222],'cm08':[900,732],'cm09':[900,697],'cm10':[900,195],'cm11':[900,163],'cm12':[900,804]};
+const CARA=[
+ ['pos','Pilih pos dan jenis belanja',['cm01'],
+  '<p>Mulai di tab <b>Pemandu</b>. Pertanyaan pertama: belanja ini dibiayai dari pos apa.</p><ul><li><b>Belanja instansi pada umumnya</b> untuk belanja APBN/APBD, BLUD, dan belanja rutin.</li><li><b>Dana revitalisasi sekolah negeri</b> punya alur sendiri (langkah 2).</li></ul><p>Lalu pilih jenis belanjanya: barang, jasa, sewa, jasa konstruksi, atau hadiah. Satu tagihan berisi barang dan jasa sekaligus? Jalankan pemandu untuk tiap bagian.</p><p class="kecil">Gaji dan penghasilan pegawai tetap tidak dibahas di pemandu ini.</p>'],
+ ['revit','Pos dana revitalisasi sekolah',['cm02'],
+  '<p>Untuk bendahara sekolah negeri penerima bantuan revitalisasi. Setelah memilih pos ini muncul:</p><ul><li>Kotak biru untuk <b>sekolah swasta</b>: panduannya ada di <a href="'+SWASTA_URL+'" target="_blank" rel="noopener">potputbadan.taxyapper.my.id</a>.</li><li>Kotak merah: pembangunan <b>wajib swakelola</b>, tidak dikontrakkan ke pemborong.</li><li><b>Ringkasan pajak per jenis belanja</b> (klik untuk membuka).</li><li>Pilihan jenis belanja revitalisasi: bahan bangunan, upah tukang, sewa alat, tenaga ahli, panitia P2SP, jasa badan usaha, atau konsultan CV/PT.</li></ul><p>Sebagian jawaban terisi otomatis. Cara bayar ditanyakan dengan bahasa sekolah: <b>bendahara sekolah membayar langsung</b> atau <b>lewat SIPLah</b>, lalu cara sekolah <b>menyetor pajaknya</b> (billing deposit atau billing dari SPT Masa). Di hasil, sekolah negeri memilih <b>Opsi A</b>.</p>'],
+ ['data','Lengkapi data belanja',['cm03'],
+  '<p>Jawab pertanyaan dari atas ke bawah. Pertanyaan berikutnya muncul setelah yang sebelumnya dijawab.</p><ul><li><b>Siapa yang menerima pembayaran</b>: orang pribadi atau badan.</li><li><b>Cara bayar</b>: LS (SP2D), Uang Persediaan (UP), Kartu Kredit Pemerintah, atau INAPROC/marketplace pengadaan.</li><li>Untuk UP: setor dengan <b>billing deposit</b> atau lewat <b>SPT Masa</b>.</li><li><b>Nilai sebelum PPN</b> (DPP). Ketik angkanya atau pakai tombol nilai cepat.</li></ul><p>Klik <b>Lanjut ke PPh →</b>. Kotak 1–4 di atas menunjukkan posisi Anda dan bisa diklik untuk kembali.</p>'],
+ ['pph','Jawab pertanyaan PPh',['cm04'],
+  '<p>Hanya pertanyaan yang memengaruhi PPh yang muncul, misalnya:</p><ul><li>Barang yang dikecualikan dari PPh 22 (BBM, listrik, air, dana BOS).</li><li>Dokumen rekanan: <b>SKET</b> PPh Final UMKM 0,5% atau <b>SKB</b>.</li><li>Jenis jasa dan rincian komponen tagihan untuk PPh 23.</li><li>Status penerima untuk PPh 21: pemberi jasa, pegawai tidak tetap, peserta kegiatan, atau PNS.</li></ul><p>Putusan PPh langsung tampil di bawahnya: pasal, tarif, jumlah, dan kode objek pajak.</p>'],
+ ['ppn','Jawab pertanyaan PPN',['cm05'],
+  '<p>Pilih apakah barang atau jasanya termasuk yang dikecualikan atau dibebaskan dari PPN. Tidak yakin? Buka <b>Daftar barang/jasa dikecualikan &amp; dibebaskan PPN</b> dan cari dengan kata kunci.</p><p>Lalu jawab apakah rekanan <b>PKP</b>. Putusan PPN tampil langsung: dipungut bendahara, dipungut rekanan, atau tidak ada PPN. Klik <b>Lihat hasil →</b>.</p>'],
+ ['hasil','Baca hasilnya',['cm06'],
+  '<p>Bagian <b>Aspek Perpajakan atas Belanja</b> berisi:</p><ul><li>Ringkasan jawaban, tombol <b>Ubah jawaban</b>, dan <b>Belanja baru</b>.</li><li>Kartu <b>PPh</b> dan <b>PPN</b>: tarif, jumlah, kode bukti potong, kode Faktur Pajak, dan catatan penting.</li><li><b>Hitungan uangnya</b>: berapa yang dibayarkan ke rekanan dan berapa yang disetor ke kas negara.</li><li><b>Data bukti potong</b>: isian yang dicentang satu per satu saat mengisi Coretax.</li></ul>'],
+ ['akun','Pilih akun Coretax: Opsi A atau B',['cm07'],
+  '<p>Sebelum urutan kerja muncul, pilih akun Coretax yang Anda pakai:</p><ul><li><b>Opsi A, unit kerja subunit</b>, misalnya sekolah negeri atau puskesmas: sampai bukti potong, billing, dan pemeriksaan Faktur Pajak, lalu diserahkan ke instansi induk.</li><li><b>Opsi B, instansi induk atau satker mandiri</b>: sampai lapor SPT Masa PPh dan PPN.</li></ul><p class="kecil">Pilihan ini tidak disimpan. Setiap belanja baru atau halaman dibuka ulang, Anda memilih lagi. Pilihan tetap bisa diganti kapan saja.</p>'],
+ ['urutan','Ikuti urutan kerja di Coretax',['cm08'],
+  '<p>Urutan kerja disusun khusus untuk belanja Anda:</p><ol><li>Login dan masuk sebagai wakil instansi.</li><li>Bayar dulu: rincian potongan pada SP2D (LS) atau kode billing (UP), lengkap dengan KAP-KJS dan hitungannya.</li><li>Buat dan terbitkan bukti potong.</li><li>Periksa Faktur Pajak dari rekanan.</li><li>Lapor SPT Masa (Opsi B), atau serahkan dokumen ke instansi induk (Opsi A).</li></ol><p>Di bawahnya ada kotak <b>tenggat</b> setor dan lapor.</p>'],
+ ['gambar','Buka panduan bergambar',['cm09'],
+  '<p>Klik <b>Lihat panduan bergambar</b> pada langkah yang ingin diikuti. Pindah langkah dengan <b>Berikutnya →</b>, <b>← Sebelumnya</b>, atau tombol nomor langkah. Kotak <b>Untuk transaksi ini</b> berisi isian sesuai belanja Anda.</p><p><b>Ketuk gambar</b> untuk melihat layar penuh. Perbesar dengan tombol + −, cubit di HP, atau ketuk dua kali.</p>'],
+ ['keranjang','Lebih dari satu belanja: keranjang',['cm11','cm12'],
+  '<p>Di hasil ada kotak <b>Ada belanja lain pada masa pajak ini?</b></p><ul><li><b>Masukkan ke keranjang, catat belanja lain</b>: belanja ini disimpan dan Anda mulai mengisi belanja berikutnya.</li><li><b>Sudah semua</b>: buka tab <b>Keranjang belanja</b>.</li></ul><p>Di keranjang ada daftar belanja (Ubah, Hapus, Urungkan), hitungan uang semua belanja, dan <b>urutan kerja gabungan</b> yang dikelompokkan per SPT Masa: bukti potong dibuat satu per satu lalu diterbitkan sekaligus. Ada juga tombol <b>Salin ringkasan</b> dan <b>Kosongkan</b> (klik dua kali). Isi keranjang tersimpan di browser ini.</p>'],
+ ['pdf','Simpan sebagai PDF atau cetak',['cm10'],
+  '<p>Kotak <b>Simpan sebagai PDF</b> ada di akhir urutan kerja, setelah Opsi A atau B dipilih, baik di hasil maupun di keranjang.</p><ul><li><b>PDF ringkas</b>: aspek perpajakan, hitungan uang, data bukti potong, urutan kerja, dan tenggat.</li><li><b>PDF lengkap (step by step)</b>: ditambah semua langkah panduan Coretax bergambar.</li></ul><p>Jendela cetak browser akan terbuka. Pada <b>Tujuan/Printer</b> pilih <b>Simpan sebagai PDF</b> (atau pilih printer untuk mencetak). Di iPhone/iPad: Bagikan → Simpan ke File.</p>'],
+ ['lain','Fitur lain',[],
+  '<ul><li>Tombol <b>↺ Ulangi</b> di kiri bawah mengosongkan isian. Isi keranjang tidak ikut terhapus.</li><li>Tombol <b>↑ Ke atas</b> muncul saat halaman digulir jauh.</li><li>Tab <b>Kode bukti potong</b>: cari kode objek pajak dengan kata kunci, atau saring per pasal.</li><li>Tab <b>Hubungi saya</b>: kirim pertanyaan atau masukan.</li><li>Semua fitur bisa dipakai di HP.</li></ul>']
+];
+function renderCara(){
+  $('#p-cara').innerHTML='<h2>Cara menggunakan</h2>'+
+   '<p class="cara-intro">Pemandu ini menuntun Anda dari <b>satu belanja</b> sampai <b>bukti potong, setor, dan lapor di Coretax</b>. Jawab beberapa pertanyaan, lalu pemandu menyusun aspek perpajakan, hitungan uang, urutan kerja, panduan bergambar, dan PDF. Butuh sekitar 1 sampai 3 menit per belanja.</p>'+
+   '<nav class="cara-nav" aria-label="Isi cara menggunakan">'+CARA.map((c,i)=>'<button data-cara="'+c[0]+'">'+(i+1)+'. '+c[1]+'</button>').join('')+'</nav>'+
+   CARA.map((c,i)=>'<section class="cara-bag'+(c[2].length?'':' tanpa-gbr')+'" id="cara-'+c[0]+'"><div class="cara-teks"><h3><span class="cara-no">'+(i+1)+'</span>'+c[1]+'</h3>'+c[3]+'</div>'+
+     (c[2].length?'<div class="cara-gbr">'+c[2].map(g=>'<img src="img/'+g+'.webp" width="'+UKURAN_CM[g][0]+'" height="'+UKURAN_CM[g][1]+'" loading="lazy" alt="Contoh tampilan: '+esc(c[1])+'">').join('')+'<span class="kecil">Ketuk gambar untuk memperbesar</span></div>':'')+'</section>').join('')+
+   '<div class="cara-mulai"><button class="btn" data-buka-tab="pemandu">Mulai di Pemandu →</button></div>';
+}
+$('#p-cara').addEventListener('click',e=>{
+  const im=e.target.closest('.cara-gbr img'); if(im){ bukaLayar(im); return; }
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.cara){ const el=$('#cara-'+b.dataset.cara); if(el) el.scrollIntoView({block:'start',behavior:'smooth'}); return; }
+  if(b.dataset.bukaTab){ bukaTab(b.dataset.bukaTab); keAtasTab(); }
+});
+
 /* ---------- Tab ---------- */
-const TAB=['pemandu','keranjang','kode','kontak'];
+const TAB=['cara','pemandu','keranjang','kode','kontak'];
 function bukaTab(n,catat){
   if(n==='keranjang') renderKeranjang();
   TAB.forEach(t=>{ $('#t-'+t).setAttribute('aria-selected',t===n); $('#p-'+t).hidden=t!==n; });
@@ -2016,7 +2118,7 @@ function bukaTab(n,catat){
 }
 $('.tab').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) bukaTab(b.id.slice(2)); });
 window.addEventListener('hashchange',()=>{ const h=location.hash.slice(1); if(TAB.includes(h)) bukaTab(h,false); });
-renderPemandu(); renderKode(); renderKontak();
+renderPemandu(); renderCara(); renderKode(); renderKontak();
 { const h=location.hash.slice(1); if(TAB.includes(h)) bukaTab(h,false); }
 }
 if(typeof module!=='undefined') module.exports={langkahBp21,akhirSpt,langkahBppu,ppn21,hitungPPh,hitungPPN,daftarA,daftarB,daftarC,terjawab,lengkap,PANDU,KODE_SEMUA,SALINDIA,htmlSalindia};
