@@ -12,15 +12,15 @@
 <link rel="icon" type="image/png" sizes="192x192" href="ikon-192.png">
 <link rel="apple-touch-icon" href="ikon-apple-180.png">
 <meta name="theme-color" content="#0E5E5A">
-<link rel="canonical" href="https://pemandu-pajak-belanja-instansi.netlify.app/">
+<link rel="canonical" href="https://belanjainstansi.taxyapper.my.id/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="taxyapper">
 <meta property="og:locale" content="id_ID">
-<meta property="og:url" content="https://pemandu-pajak-belanja-instansi.netlify.app/">
+<meta property="og:url" content="https://belanjainstansi.taxyapper.my.id/">
 <meta property="og:title" content="Pemandu Pajak atas Belanja oleh Instansi Pemerintah">
 <meta property="og:description" content="Alat bantu bendahara instansi pemerintah: tentukan PPh dan PPN atas belanja, kode bukti potong, dan panduan Coretax bergambar. Bukan aplikasi resmi DJP.">
-<meta property="og:image" content="https://pemandu-pajak-belanja-instansi.netlify.app/og-image.png">
-<meta property="og:image:secure_url" content="https://pemandu-pajak-belanja-instansi.netlify.app/og-image.png">
+<meta property="og:image" content="https://belanjainstansi.taxyapper.my.id/og-image.png">
+<meta property="og:image:secure_url" content="https://belanjainstansi.taxyapper.my.id/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pemandu Pajak atas Belanja oleh Instansi Pemerintah">
 <meta name="twitter:description" content="Alat bantu bendahara instansi pemerintah: tentukan PPh dan PPN atas belanja, kode bukti potong, dan panduan Coretax bergambar. Bukan aplikasi resmi DJP.">
-<meta name="twitter:image" content="https://pemandu-pajak-belanja-instansi.netlify.app/og-image.png">
+<meta name="twitter:image" content="https://belanjainstansi.taxyapper.my.id/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -798,8 +798,7 @@ const itemPpnk = id => DAFTAR_PPNK.find(x=>x[0]===id);
 
 function opsi(id,s){
   if(s.pos==='revit'){
-    if(id==='jenis') return Q.jenis.o.filter(o=>['barang','jasa','sewa_lain','konstruksi'].includes(o[0])).map(o=>o[0]==='konstruksi'?['konstruksi','Konsultan perencana/pengawas (CV/PT)','Bukan pemborong: pelaksanaan fisik wajib swakelola.']:o);
-    if(id==='kons') return Q.kons.o.filter(o=>o[0]==='konsultansi');
+    if(id==='jenis') return Q.jenis.o.filter(o=>['barang','jasa','sewa_lain'].includes(o[0]));
     if(id==='bayar') return [['up','Bendahara sekolah membayar langsung','Ke toko, tukang, atau penyedia dari rekening dana revitalisasi. Pajak dipotong atau dipungut bendahara.'],['pihaklain','Belanja lewat SIPLah','Pajak dipungut platform SIPLah.']];
     if(id==='setorup') return [['deposit','Kode billing deposit 411618-100','Sekolah menyetor sendiri setelah membayar. Saldonya dipakai saat SPT Masa dilaporkan Dinas Pendidikan.'],['spt','Kode billing dari SPT Masa','Tanpa deposit. Kode billing terbentuk saat Dinas Pendidikan membuat SPT Masa.']];
   }
@@ -1863,7 +1862,7 @@ function susunCetak(mode,panel){
   const tgl=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
   return '<div class="ck-kepala"><span><b>Pemandu Pajak atas Belanja oleh Instansi Pemerintah</b><br>'+(diK?'Keranjang belanja · ':'')+(lengkap?'PDF lengkap: hasil dan panduan Coretax langkah demi langkah':'PDF ringkas: hasil dan urutan kerja')+'</span><span>Dicetak '+tgl+'</span></div>'+
     kl.outerHTML+
-    '<div class="ck-kaki">Alat bantu belajar, <b>bukan aplikasi resmi DJP</b>. Hasilnya panduan, bukan keputusan resmi; periksa kembali dengan ketentuan terbaru. Butuh penjelasan? Kring Pajak 1500200 atau KPP terdekat. Disusun oleh taxyapper (@tax.in.talk) · pemandu-pajak-belanja-instansi.netlify.app</div>';
+    '<div class="ck-kaki">Alat bantu belajar, <b>bukan aplikasi resmi DJP</b>. Hasilnya panduan, bukan keputusan resmi; periksa kembali dengan ketentuan terbaru. Butuh penjelasan? Kring Pajak 1500200 atau KPP terdekat. Disusun oleh taxyapper (@tax.in.talk) · belanjainstansi.taxyapper.my.id</div>';
 }
 /* gambar WebP diubah ke JPEG sebelum dicetak: PDF jauh lebih kecil */
 function keJpeg(imgs){
@@ -2022,7 +2021,6 @@ const REVIT_JENIS=[
  ['ahli','Honor tenaga ahli perorangan','Perancang, konsultan perencana atau pengawas perorangan.',{jenis:'jasa',rekanan:'op',penerima:'bukan',jasa21:'07'}],
  ['panitia','Honor panitia (P2SP)','PNS, pegawai sekolah, atau bukan pegawai sekolah.',{jenis:'jasa',rekanan:'op'}],
  ['jasa','Jasa lain dari badan usaha','Angkut material, uji lab, desain.',{jenis:'jasa',rekanan:'badan'}],
- ['konsultan','Konsultan perencana/pengawas CV atau PT','Catatan khusus: PPh Final konsultansi konstruksi.',{jenis:'konstruksi',rekanan:'badan',kons:'konsultansi'}]
 ];
 const REVIT_CONTOH=[
  ['Material Rp100 juta dari UD (PKP)',{revit:'material',jenis:'barang',rekanan:'badan',bayar:'up',setorup:'deposit',nilai:100000000,kecB:'none',dok:'none',ppnk:'none',pkp:'ya'}],
@@ -2033,7 +2031,6 @@ const REVIT_CONTOH=[
  ['Honor tenaga ahli Rp10 juta',{revit:'ahli',jenis:'jasa',rekanan:'op',bayar:'up',setorup:'deposit',nilai:10000000,penerima:'bukan',jasa21:'07',hub21:'kerja'}],
  ['Panitia P2SP, PNS gol. III, Rp1 juta',{revit:'panitia',jenis:'jasa',rekanan:'op',bayar:'up',setorup:'deposit',nilai:1000000,penerima:'asn',gol:'3'}],
  ['Panitia P2SP bukan pegawai sekolah Rp1 juta',{revit:'panitia',jenis:'jasa',rekanan:'op',bayar:'up',setorup:'deposit',nilai:1000000,penerima:'peserta',peserta:'15'}],
- ['Konsultan pengawas CV ber-SBU Rp20 juta (PKP)',{revit:'konsultan',jenis:'konstruksi',rekanan:'badan',bayar:'up',setorup:'deposit',nilai:20000000,kons:'konsultansi',sbu:'ada',ppnk:'none',pkp:'ya'}]
 ];
 function htmlRevitRingkas(){
   const K=[
@@ -2044,12 +2041,11 @@ function htmlRevitRingkas(){
    ['Honor panitia (P2SP)','Panitia pembangunan sekolah.',[['pph21','PPh 21','PNS: final <b>0% / 5% / 15%</b> menurut golongan. Bukan pegawai sekolah: <b>bruto × tarif Pasal 17</b>. PPPK atau pegawai sekolah lain: digabung dengan gajinya (di luar pemandu ini).'],['nol','PPN','Tidak ada.']]],
    ['Sewa alat','Molen, genset, perancah, alat berat.',[['pph23','PPh 23','<b>2%</b> × nilai sewa tanpa PPN, tanpa batas minimal.'],['ppn','PPN','Sama dengan bahan bangunan.']]],
    ['Jasa lain dari badan usaha','Angkut material, uji lab, desain.',[['pph23','PPh 23','<b>2%</b> × jumlah bruto tanpa PPN.'],['ppn','PPN','Sama dengan bahan bangunan.']]],
-   ['Konsultan perencana/pengawas CV atau PT','Catatan khusus: jasa konsultansi, bukan pemborong pelaksana.',[['pph42','PPh Final','<b>3,5%</b> bila punya SBU/SKK, <b>6%</b> bila tidak (PP 9/2022).'],['ppn','PPN','Rekanan PKP: dipungut bendahara bila di atas Rp2 juta.']]]
   ];
   return '<details class="revit-lipat"><summary>Ringkasan pajak per jenis belanja revitalisasi</summary>'+
    '<div class="rv-ingat"><b>Perlu diingat</b><ul><li>Dana yang diterima sekolah dari kementerian <b>tidak dipotong pajak</b>. Pajak muncul dari setiap belanja.</li><li>Sekolah negeri memakai <b>NPWP subunit Dinas Pendidikan</b>. Di hasil, pilih <b>Opsi A</b>.</li><li>Batas <b>Rp2 juta</b> berlaku per transaksi. Jangan memecah tagihan.</li></ul></div>'+
    '<div class="rv-grid">'+K.map(k=>'<div class="rv-kartu"><h4>'+k[0]+'</h4><p class="rv-ket">'+k[1]+'</p>'+k[2].map(r=>'<div class="rv-baris"><span class="rv-lbl" style="--w:'+(WARNA[r[0]]||'#7A8A85')+'">'+r[1]+'</span><span>'+r[2]+'</span></div>').join('')+'</div>').join('')+'</div>'+
-   '<p class="kecil" style="margin-top:8px">Sumber: materi sosialisasi “Pajak Dana Revitalisasi Pembangunan Sekolah” (17 November 2026), PMK 59/PMK.03/2022, PMK 168/2023, PP 80/2010, PP 55/2022 s.t.d.d. PP 20/2026, PP 9/2022, Perpres 16/2018 s.t.d.d. Perpres 12/2021.</p></details>';
+   '<p class="kecil" style="margin-top:8px">Sumber: materi sosialisasi “Pajak Dana Revitalisasi Pembangunan Sekolah” (17 November 2026), PMK 59/PMK.03/2022, PMK 168/2023, PP 80/2010, PP 55/2022 s.t.d.d. PP 20/2026, Perpres 16/2018 s.t.d.d. Perpres 12/2021.</p></details>';
 }
 function htmlPos(){
   const revit=s.pos==='revit';
@@ -2074,12 +2070,12 @@ function aksiPos(b){
 }
 
 /* ---------- Tab Cara menggunakan (Revisi 10) ---------- */
-const UKURAN_CM={'cm01':[900,498],'cm02':[900,590],'cm03':[900,776],'cm04':[900,544],'cm05':[900,657],'cm06':[900,804],'cm07':[900,222],'cm08':[900,732],'cm09':[900,697],'cm10':[900,195],'cm11':[900,163],'cm12':[900,804]};
+const UKURAN_CM={'cm01':[900,498],'cm02':[900,555],'cm03':[900,776],'cm04':[900,544],'cm05':[900,657],'cm06':[900,804],'cm07':[900,222],'cm08':[900,732],'cm09':[900,697],'cm10':[900,195],'cm11':[900,163],'cm12':[900,804]};
 const CARA=[
  ['pos','Pilih pos dan jenis belanja',['cm01'],
   '<p>Mulai di tab <b>Pemandu</b>. Pertanyaan pertama: belanja ini dibiayai dari pos apa.</p><ul><li><b>Belanja instansi pada umumnya</b> untuk belanja APBN/APBD, BLUD, dan belanja rutin.</li><li><b>Dana revitalisasi sekolah negeri</b> punya alur sendiri (langkah 2).</li></ul><p>Lalu pilih jenis belanjanya: barang, jasa, sewa, jasa konstruksi, atau hadiah. Satu tagihan berisi barang dan jasa sekaligus? Jalankan pemandu untuk tiap bagian.</p><p class="kecil">Gaji dan penghasilan pegawai tetap tidak dibahas di pemandu ini.</p>'],
  ['revit','Pos dana revitalisasi sekolah',['cm02'],
-  '<p>Untuk bendahara sekolah negeri penerima bantuan revitalisasi. Setelah memilih pos ini muncul:</p><ul><li>Kotak biru untuk <b>sekolah swasta</b>: panduannya ada di <a href="'+SWASTA_URL+'" target="_blank" rel="noopener">potputbadan.taxyapper.my.id</a>.</li><li>Kotak merah: pembangunan <b>wajib swakelola</b>, tidak dikontrakkan ke pemborong.</li><li><b>Ringkasan pajak per jenis belanja</b> (klik untuk membuka).</li><li>Pilihan jenis belanja revitalisasi: bahan bangunan, upah tukang, sewa alat, tenaga ahli, panitia P2SP, jasa badan usaha, atau konsultan CV/PT.</li></ul><p>Sebagian jawaban terisi otomatis. Cara bayar ditanyakan dengan bahasa sekolah: <b>bendahara sekolah membayar langsung</b> atau <b>lewat SIPLah</b>, lalu cara sekolah <b>menyetor pajaknya</b> (billing deposit atau billing dari SPT Masa). Di hasil, sekolah negeri memilih <b>Opsi A</b>.</p>'],
+  '<p>Untuk bendahara sekolah negeri penerima bantuan revitalisasi. Setelah memilih pos ini muncul:</p><ul><li>Kotak biru untuk <b>sekolah swasta</b>: panduannya ada di <a href="'+SWASTA_URL+'" target="_blank" rel="noopener">potputbadan.taxyapper.my.id</a>.</li><li>Kotak merah: pembangunan <b>wajib swakelola</b>, tidak dikontrakkan ke pemborong.</li><li><b>Ringkasan pajak per jenis belanja</b> (klik untuk membuka).</li><li>Pilihan jenis belanja revitalisasi: bahan bangunan, upah tukang, sewa alat, tenaga ahli, panitia P2SP, atau jasa badan usaha.</li></ul><p>Sebagian jawaban terisi otomatis. Cara bayar ditanyakan dengan bahasa sekolah: <b>bendahara sekolah membayar langsung</b> atau <b>lewat SIPLah</b>, lalu cara sekolah <b>menyetor pajaknya</b> (billing deposit atau billing dari SPT Masa). Di hasil, sekolah negeri memilih <b>Opsi A</b>.</p>'],
  ['data','Lengkapi data belanja',['cm03'],
   '<p>Jawab pertanyaan dari atas ke bawah. Pertanyaan berikutnya muncul setelah yang sebelumnya dijawab.</p><ul><li><b>Siapa yang menerima pembayaran</b>: orang pribadi atau badan.</li><li><b>Cara bayar</b>: LS (SP2D), Uang Persediaan (UP), Kartu Kredit Pemerintah, atau INAPROC/marketplace pengadaan.</li><li>Untuk UP: setor dengan <b>billing deposit</b> atau lewat <b>SPT Masa</b>.</li><li><b>Nilai sebelum PPN</b> (DPP). Ketik angkanya atau pakai tombol nilai cepat.</li></ul><p>Klik <b>Lanjut ke PPh →</b>. Kotak 1–4 di atas menunjukkan posisi Anda dan bisa diklik untuk kembali.</p>'],
  ['pph','Jawab pertanyaan PPh',['cm04'],
