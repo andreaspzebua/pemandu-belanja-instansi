@@ -550,6 +550,15 @@ table.revit-tabel td{line-height:1.45}
 .rv-ket{margin:2px 0 8px;font-size:.86rem;color:var(--tinta-2)}
 .rv-baris{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:start;font-size:.92rem;padding:5px 0;border-top:1px dashed var(--garis)}
 .rv-lbl{display:inline-block;text-align:center;font-size:.76rem;font-weight:700;color:#fff;background:var(--w);border-radius:999px;padding:2px 6px}
+.kt-form{margin-top:26px;border:2px solid var(--tinta);border-radius:var(--r);background:#fff;box-shadow:6px 6px 0 var(--tinta);padding:20px 22px 14px;max-width:820px}
+.kt-form-kepala{display:flex;gap:14px;align-items:flex-start;padding-bottom:14px;border-bottom:2px dashed var(--garis)}
+.kt-form-kepala h3{font-size:1.3rem;margin:0}
+.kt-form-kepala p{margin:4px 0 0;color:var(--tinta-2)}
+.kt-form-bingkai{margin-top:12px;border-radius:10px;background:var(--kertas);padding:6px 10px}
+.kt-form-bingkai iframe{display:block;width:100%;min-height:200px;border:0}
+.kt-form-cad{margin:10px 0 0;color:var(--tinta-2)}
+.kt-form-cad a{color:var(--tinta)}
+@media(max-width:640px){.kt-form{padding:16px 14px 12px;box-shadow:4px 4px 0 var(--tinta)}.kt-form-bingkai{padding:4px 6px}}
 @media(max-width:640px){.kt{grid-template-columns:minmax(0,1fr);justify-items:start}.kt-foto{width:120px;height:120px}}
 .kepala h1 a.merek{color:var(--tinta);font-weight:700;text-decoration:underline wavy var(--koral);text-decoration-thickness:2px;text-underline-offset:6px}
 .kepala h1 a.merek:hover{text-decoration-style:solid}
@@ -1995,6 +2004,7 @@ $('#p-kode').addEventListener('input',e=>{ if(e.target.id==='in-kode') isiKode()
 $('#p-kode').addEventListener('click',e=>{ const b=e.target.closest('[data-saring]'); if(!b) return; saringKode=b.dataset.saring; $$('#saring button').forEach(x=>x.setAttribute('aria-pressed',x===b)); isiKode(); });
 
 /* ---------- Tab Hubungi saya ---------- */
+const TALLY_URL='https://tally.so/embed/q5ba1O?aplikasi=belanjainstansi&hideTitle=1&transparentBackground=1&dynamicHeight=1';
 function renderKontak(){
   const ik={
    web:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>',
@@ -2008,7 +2018,15 @@ function renderKontak(){
     '<div class="kt-isi"><h3>taxyapper <span class="kt-handle">@tax.in.talk</span></h3>'+
     '<p>Punya pertanyaan, masukan, atau menemukan hal yang perlu diperbaiki di pemandu ini? Sapa saya lewat Instagram, kunjungi website taxyapper, atau buka semua tautan saya di Linktree.</p>'+
     '<div class="kt-tautan">'+L.map(x=>'<a href="'+x[3]+'"'+(x[0]==='mail'?'':' target="_blank" rel="noopener"')+'><span class="kt-ikon">'+ik[x[0]]+'</span><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></a>').join('')+'</div>'+
-    '<p class="kt-resmi">Untuk penjelasan resmi, hubungi <a href="tel:1500200"><b>Kring Pajak 1500200</b></a> atau KPP tempat Wajib Pajak terdaftar.</p></div></div>';
+    '<p class="kt-resmi">Untuk penjelasan resmi, hubungi <a href="tel:1500200"><b>Kring Pajak 1500200</b></a> atau KPP tempat Wajib Pajak terdaftar.</p></div></div>'+
+    '<div class="kt-form"><div class="kt-form-kepala"><span class="kt-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><div><h3>Kirim pesan langsung</h3><p>Masukan, apresiasi, atau temuan yang perlu diperbaiki bisa langsung dikirim lewat formulir di bawah ini.</p></div></div>'+
+    '<div class="kt-form-bingkai"><iframe data-tally-src="'+TALLY_URL.replace(/&/g,'&amp;')+'" loading="lazy" width="100%" height="420" frameborder="0" marginheight="0" marginwidth="0" title="Formulir masukan dan apresiasi Pemandu Pajak"></iframe></div>'+
+    '<p class="kecil kt-form-cad">Formulir tidak muncul? <a href="'+TALLY_URL.replace('/embed/','/r/').split('?')[0]+'?aplikasi=belanjainstansi" target="_blank" rel="noopener">Buka formulir di tab baru</a>.</p></div>';
+  muatTally();
+}
+/* Kode embed standar resmi Tally (iframe data-tally-src + widgets/embed.js) */
+function muatTally(){
+  var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}
 }
 
 /* ---------- Pos Dana revitalisasi (Revisi 9b, di langkah Ceritakan belanjanya) ---------- */
