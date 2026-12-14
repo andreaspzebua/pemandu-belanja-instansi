@@ -460,11 +460,16 @@ details.lipat-hp>summary{display:none}
 .kotak-pdf .ck-status{font-weight:700;color:var(--stempel)}
 @media(max-width:560px){.kotak-pdf .btn{flex:1 1 100%}}
 @media print{
-  @page{size:A4;margin:14mm 12mm 16mm;
-    @top-right{content:"taxyapper · @tax.in.talk";font:8pt sans-serif;color:#0E5E5A}
-    @bottom-left{content:"Disusun oleh taxyapper · Instagram @tax.in.talk";font:8pt sans-serif;color:#0E5E5A}
-    @bottom-center{content:"taxyapper.my.id";font:700 8pt sans-serif;color:#0E5E5A}
-    @bottom-right{content:"Halaman " counter(page) " dari " counter(pages);font:8pt sans-serif;color:#555}}
+  @page{size:A4;margin:0}
+  /* Versi 2.1: margin dibuat sendiri lewat tabel berbingkai (thead/tfoot berulang di tiap halaman), jadi PDF tetap rapi
+     walau dialog cetak diatur Margins: None/Default; kredit taxyapper ikut di kepala dan kaki setiap halaman. */
+  #cetak table.ck-bingkai{width:100%;border-collapse:collapse;border:0;margin:0}
+  #cetak table.ck-bingkai>thead>tr>td,#cetak table.ck-bingkai>tfoot>tr>td,#cetak table.ck-bingkai>tbody>tr>td{padding:0 12mm;border:0;background:none;vertical-align:top}
+  #cetak .ck-atas{height:13mm;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding-bottom:2.5mm;font:8pt sans-serif;color:#0E5E5A;box-sizing:border-box}
+  #cetak .ck-bawah{height:13mm;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-top:2.5mm;border-top:1px solid #cfdcd9;font:8pt sans-serif;color:#0E5E5A;box-sizing:border-box}
+  #cetak .ck-atas b,#cetak .ck-bawah b{font-weight:700}
+  #cetak .pajak,#cetak details.lipat-ck,#cetak .bupot,#cetak .ck-kepala{break-inside:avoid;page-break-inside:avoid}
+  #cetak h2,#cetak .judul-ck{break-after:avoid;page-break-after:avoid}
   body.mode-cetak{background:#fff}
   body.mode-cetak>*:not(#cetak){display:none!important}
   body.mode-cetak #cetak{display:block}
@@ -1950,9 +1955,12 @@ function susunCetak(mode,panel){
   $$('button.lgk',kl).forEach(b=>gantiHtml(b,'<span class="lgk">'+esc(b.textContent)+'</span>'));
   $$('[id]',kl).forEach(x=>x.removeAttribute('id')); kl.removeAttribute('id'); kl.removeAttribute('hidden');
   const tgl=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
-  return '<div class="ck-kepala"><span><b>Pemandu Pajak atas Belanja oleh Instansi Pemerintah</b><br>'+(diK?'Keranjang belanja · ':'')+(lengkap?'PDF lengkap: hasil dan panduan Coretax langkah demi langkah':'PDF ringkas: hasil dan urutan kerja')+'</span><span style="text-align:right"><span class="ck-merek">taxyapper · @tax.in.talk · taxyapper.my.id</span><br>Dicetak '+tgl+'</span></div>'+
+  const merek='<b>taxyapper</b> · Instagram @tax.in.talk · <b>taxyapper.my.id</b>';
+  return '<table class="ck-bingkai"><thead><tr><td><div class="ck-atas"><span>Pemandu Pajak atas Belanja oleh Instansi Pemerintah</span><span>'+merek+'</span></div></td></tr></thead>'+
+    '<tfoot><tr><td><div class="ck-bawah"><span>Disusun oleh '+merek+'</span><span>Bukan aplikasi resmi DJP</span></div></td></tr></tfoot><tbody><tr><td>'+
+    '<div class="ck-kepala"><span><b>Pemandu Pajak atas Belanja oleh Instansi Pemerintah</b><br>'+(diK?'Keranjang belanja · ':'')+(lengkap?'PDF lengkap: hasil dan panduan Coretax langkah demi langkah':'PDF ringkas: hasil dan urutan kerja')+'</span><span style="text-align:right">Dicetak '+tgl+'</span></div>'+
     kl.outerHTML+
-    '<div class="ck-kaki">Alat bantu belajar, <b>bukan aplikasi resmi DJP</b>. Hasilnya panduan, bukan keputusan resmi; periksa kembali dengan ketentuan terbaru. Butuh penjelasan? Kring Pajak 1500200 atau KPP terdekat. Disusun oleh taxyapper (@tax.in.talk) · belanjainstansi.taxyapper.my.id</div>';
+    '<div class="ck-kaki">Alat bantu belajar, <b>bukan aplikasi resmi DJP</b>. Hasilnya panduan, bukan keputusan resmi; periksa kembali dengan ketentuan terbaru. Butuh penjelasan? Kring Pajak 1500200 atau KPP terdekat. Disusun oleh taxyapper (@tax.in.talk) · belanjainstansi.taxyapper.my.id</div></td></tr></tbody></table>';
 }
 /* gambar WebP diubah ke JPEG sebelum dicetak: PDF jauh lebih kecil */
 function keJpeg(imgs){
@@ -2229,7 +2237,7 @@ if(typeof module!=='undefined') module.exports={langkahBp21,akhirSpt,langkahBppu
 /* ---------- Catatan versi (Versi 2.1) ---------- */
 {
 const LOG_VERSI=[
- ['2.1','14 Des 2026',['Nilai belanja diisi sesuai kwitansi atau SPJ dan secara bawaan dianggap sudah termasuk PPN. DPP dan PPN dipisahkan otomatis (DPP = 100/111 × nilai kwitansi).','Centang “Kwitansi ini tanpa PPN” bila nilainya belum memuat PPN; nilai yang diketik langsung menjadi DPP.','Honor, upah, hadiah, dan transaksi yang tidak kena PPN otomatis memakai seluruh nilai kwitansi sebagai DPP.','Hitungan uang merinci nilai kwitansi, DPP, PPN, PPh, uang yang dibayarkan ke rekanan, dan yang disetor ke kas negara.','Rumus pada kartu PPh dan PPN menampilkan angka DPP yang dipakai, misalnya “11% × Rp4.504.505 (DPP)”, bukan lagi kata “harga”.','Label versi dengan catatan versi ini.','PDF (ringkas dan lengkap) memuat kredit taxyapper, @tax.in.talk, dan taxyapper.my.id di setiap halaman dan di setiap gambar langkah panduan, plus nomor halaman.']],
+ ['2.1','14 Des 2026',['Nilai belanja diisi sesuai kwitansi atau SPJ dan secara bawaan dianggap sudah termasuk PPN. DPP dan PPN dipisahkan otomatis (DPP = 100/111 × nilai kwitansi).','Centang “Kwitansi ini tanpa PPN” bila nilainya belum memuat PPN; nilai yang diketik langsung menjadi DPP.','Honor, upah, hadiah, dan transaksi yang tidak kena PPN otomatis memakai seluruh nilai kwitansi sebagai DPP.','Hitungan uang merinci nilai kwitansi, DPP, PPN, PPh, uang yang dibayarkan ke rekanan, dan yang disetor ke kas negara.','Rumus pada kartu PPh dan PPN menampilkan angka DPP yang dipakai, misalnya “11% × Rp4.504.505 (DPP)”, bukan lagi kata “harga”.','Label versi dengan catatan versi ini.','PDF (ringkas dan lengkap) memuat kredit taxyapper, @tax.in.talk, dan taxyapper.my.id di kepala dan kaki setiap halaman serta di setiap langkah panduan. Tata letak PDF dirapikan: tetap rapi walau dialog cetak diatur Margins: None, dan kotak penting (kartu pajak, data bukti potong) tidak terpotong di tengah.']],
  ['2.0','10–11 Des 2026',['Dana revitalisasi sekolah menjadi pos sendiri di langkah “Ceritakan belanjanya” (swakelola, tanpa PPh Final jasa konstruksi).','Tab “Cara menggunakan”; tab Petunjuk Coretax dan Dasar hukum dilepas.','Tampilan baru bergaya taxyapper.','Formulir “Kirim pesan langsung” di tab Hubungi saya.']],
  ['1.x','',['Keranjang belanja untuk beberapa belanja sekaligus.','Simpan hasil sebagai PDF ringkas atau lengkap.','Rincian potongan SP2D dengan KAP-KJS.']]
 ];
