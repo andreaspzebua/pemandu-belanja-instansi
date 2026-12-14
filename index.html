@@ -460,7 +460,11 @@ details.lipat-hp>summary{display:none}
 .kotak-pdf .ck-status{font-weight:700;color:var(--stempel)}
 @media(max-width:560px){.kotak-pdf .btn{flex:1 1 100%}}
 @media print{
-  @page{size:A4;margin:13mm 12mm 14mm}
+  @page{size:A4;margin:14mm 12mm 16mm;
+    @top-right{content:"taxyapper · @tax.in.talk";font:8pt sans-serif;color:#0E5E5A}
+    @bottom-left{content:"Disusun oleh taxyapper · Instagram @tax.in.talk";font:8pt sans-serif;color:#0E5E5A}
+    @bottom-center{content:"taxyapper.my.id";font:700 8pt sans-serif;color:#0E5E5A}
+    @bottom-right{content:"Halaman " counter(page) " dari " counter(pages);font:8pt sans-serif;color:#555}}
   body.mode-cetak{background:#fff}
   body.mode-cetak>*:not(#cetak){display:none!important}
   body.mode-cetak #cetak{display:block}
@@ -483,7 +487,7 @@ details.lipat-hp>summary{display:none}
   #cetak .ck-pandu{margin:10px 0 4px}
   #cetak .ck-pandu-j{font-size:9.5pt;color:var(--tinta-2);margin:0 0 6px}
   #cetak .ck-pandu-j b{font-family:var(--display);color:var(--tinta);font-size:10.5pt}
-  #cetak .ck-langkah{margin:0 0 10px;border:1.5px solid var(--tinta);border-radius:10px;overflow:hidden;break-inside:avoid;page-break-inside:avoid;background:#fff}
+  #cetak .ck-langkah{position:relative;margin:0 0 10px;border:1.5px solid var(--tinta);border-radius:10px;overflow:hidden;break-inside:avoid;page-break-inside:avoid;background:#fff}
   #cetak .ck-langkah img{display:block;width:100%;height:auto;max-height:118mm;object-fit:contain;background:#F4F6F5;border-bottom:1.5px solid var(--tinta)}
   #cetak .ck-langkah figcaption{padding:6px 10px;font-size:9.5pt}
   #cetak .ck-langkah .no{display:block;font-weight:700;font-family:var(--display);color:var(--tinta)}
@@ -492,6 +496,8 @@ details.lipat-hp>summary{display:none}
   #cetak [data-zoom-sal]>span{display:none}
   #cetak h5 .nob{display:inline-block;margin-right:6px;background:var(--stabilo);border-radius:6px;padding:0 7px;font:700 9pt var(--kode)}
   #cetak button{cursor:default}
+  #cetak .ck-kredit{float:right;margin:0 0 4px 10px;background:rgba(14,94,90,.88);color:#fff;font:700 7.5pt sans-serif;padding:2px 8px;border-radius:999px;letter-spacing:.2px}
+  #cetak .ck-kepala .ck-merek{color:#0E5E5A;font-weight:700}
 }
 /* Dana revitalisasi (Revisi 9) */
 .revit-h{margin-top:22px;font-size:1.2rem}
@@ -565,15 +571,37 @@ table.revit-tabel td{line-height:1.45}
 .kepala-ket{max-width:70ch;margin:12px 0 0;color:var(--tinta);font-size:1.02rem}
 .kepala-batas{margin-top:6px;font-size:.95rem;color:var(--tinta-2)}
 @media(max-width:560px){.kepala-ket{font-size:.92rem;margin-top:8px}.kepala-batas{font-size:.86rem}}
+/* Versi 2.1: nilai kwitansi termasuk PPN + catatan versi */
+.cek-ppn{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:10px 12px;border:2px dashed var(--garis);border-radius:12px;background:#fff;cursor:pointer;max-width:620px}
+.cek-ppn input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--teal,#0E5E5A);cursor:pointer}
+.cek-ppn small{display:block;color:var(--tinta-2);margin-top:2px;line-height:1.4}
+.info-dpp{margin:10px 0 0;font-size:.95rem;color:var(--tinta-2)}
+.info-dpp b{color:var(--tinta)}
+.info-dpp-tahap{margin:4px 0 12px;font-size:.95rem;padding:8px 12px;border-left:4px solid var(--teal,#0E5E5A);background:#fff;border-radius:0 10px 10px 0}
+.kepala h1 button.versi{cursor:pointer;line-height:1.5;font-family:var(--kode);white-space:nowrap}
+.kepala h1 button.versi span{display:inline;font-weight:700;font-family:system-ui,sans-serif;font-size:1em!important;margin-top:0!important;color:inherit;margin-left:2px}
+.kepala h1 button.versi:hover,.kepala h1 button.versi[aria-expanded="true"]{background:#fff}
+.catatan-versi{position:absolute;z-index:60;width:min(400px,calc(100vw - 24px));max-height:min(70vh,520px);overflow:auto;background:#fff;border:2px solid var(--tinta);border-radius:14px;box-shadow:6px 6px 0 var(--tinta);padding:16px 18px}
+.catatan-versi .cv-kepala{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.catatan-versi h2{font-size:1.15rem;margin:0}
+.catatan-versi .cv-tutup{border:0;background:none;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--tinta);padding:2px 6px}
+.catatan-versi section{padding:10px 0;border-top:1px dashed var(--garis)}
+.catatan-versi section:first-of-type{border-top:0}
+.catatan-versi h3{display:flex;justify-content:space-between;gap:10px;font-size:1rem;margin:0 0 4px;color:#C4502F}
+.catatan-versi h3 small{font-family:var(--kode);font-weight:400;color:var(--tinta-2);font-size:.8rem}
+.catatan-versi ul{margin:0;padding-left:1.2em}
+.catatan-versi li{margin:3px 0;line-height:1.45}
+@media print{.catatan-versi{display:none!important}}
 </style>
 </head>
 <body>
 <div class="pita"><div class="wrap"><span class="pjg">Alat bantu belajar, <b>bukan aplikasi resmi DJP</b>. Butuh penjelasan? Hubungi <b>Kring Pajak 1500200</b> atau KPP terdekat.</span><span class="pdk"><b>Bukan aplikasi resmi DJP</b>. Kring Pajak <b>1500200</b></span></div></div>
 <header class="wrap kepala">
-  <h1>Pemandu Pajak atas Belanja oleh Instansi Pemerintah <span>by <a class="merek" href="https://taxyapper.my.id" target="_blank" rel="noopener">taxyapper</a> <b class="versi">Versi 2.0</b></span></h1>
+  <h1>Pemandu Pajak atas Belanja oleh Instansi Pemerintah <span>by <a class="merek" href="https://taxyapper.my.id" target="_blank" rel="noopener">taxyapper</a> <button type="button" class="versi" id="versi-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="catatan-versi">Versi 2.1 <span aria-hidden="true">ⓘ</span></button></span></h1>
   <p class="kepala-ket">Untuk bendahara instansi pemerintah (pusat, daerah, dan desa) serta sekolah negeri: belanja apa, dibayar ke siapa, lalu pemandu menunjukkan PPh dan PPN yang dipotong atau dipungut, tarif, DPP, kode objek pajak, bukti potong, dan langkah Coretax bergambar.</p>
   <p class="kepala-ket kepala-batas"><b>Tidak termasuk:</b> gaji dan penghasilan rutin ASN (PNS dan PPPK). Pemotongannya memakai bukti potong bulanan pegawai, di luar panduan ini.</p>
 </header>
+<div id="catatan-versi" class="catatan-versi" role="dialog" aria-label="Catatan versi" hidden></div>
 <main class="wrap">
   <ul class="tab" role="tablist">
     <li><button role="tab" id="t-cara" aria-controls="p-cara" aria-selected="false"><span class="pjg">Cara menggunakan</span><span class="pdk">Cara pakai</span></button></li>
@@ -697,7 +725,7 @@ const Q = {
   o:[['deposit','Billing deposit 411618-100','Setor di muka setelah transaksi; saldonya dipakai saat Bayar dan Lapor SPT Masa.'],['spt','Pembayaran di SPT Masa','Tanpa deposit. Kode billing terbentuk otomatis saat Bayar dan Lapor SPT Masa.']]},
  inaproc:{t:'Apakah transaksinya lewat INAPROC (Katalog Elektronik V6)?',h:'Dibayar LS lewat INAPROC: PMK 58/2022 tidak berlaku, bendahara tetap memotong dan memungut seperti biasa (PMK 59/2022).',
   o:[['ya','Ya, lewat INAPROC','PPK mengunggah bukti potong dan nilai PPh di Katalog V6.'],['tidak','Tidak','Pengadaan biasa di luar sistem pengadaan.']]},
- nilai:{t:'Berapa nilainya sebelum PPN? <span class="dpp-lbl">DPP (Dasar Pengenaan Pajak)</span>',h:'<b>DPP (Dasar Pengenaan Pajak)</b> = harga barang atau imbalan jasa tanpa PPN. Pakai nilai transaksi sebenarnya, bukan nilai yang dipecah.'},
+ nilai:{t:'Berapa nilai di kwitansi atau SPJ? <span class="dpp-lbl">Termasuk PPN</span>',h:'Ketik nilai yang tertulis di kwitansi, SPJ, atau kontrak. Secara bawaan nilai ini dianggap <b>sudah termasuk PPN</b>, lalu <b>DPP (Dasar Pengenaan Pajak)</b> dan PPN dipisahkan otomatis. Pakai nilai transaksi sebenarnya, bukan nilai yang dipecah.'},
  kecB:{t:'Apakah barangnya termasuk yang berikut?',h:'Barang ini dikecualikan dari pemungutan PPh Pasal 22.',
   o:[['none','Bukan, barang biasa',''],['bbm','BBM, BBG, atau pelumas',''],['utilitas','Listrik, air, atau benda pos',''],['beras','Gabah atau beras',''],['bos','Dibeli dari dana BOS/BOP pendidikan','']]},
  dok:{t:'Dokumen pajak apa yang diserahkan rekanan?',h:'SKET = Surat Keterangan PPh Final UMKM 0,5% (PP 55/2022). SKB = Surat Keterangan Bebas pemotongan/pemungutan PPh. Minta salinannya.'},
@@ -858,6 +886,44 @@ function daftarB(s){
   return L;
 }
 function ppn21(s){ return s.jenis==='jasa' && s.rekanan==='op' && s.penerima==='bukan' && !finalUmkm(s); }
+/* ---------- Nilai kwitansi termasuk PPN (Versi 2.1) ----------
+   st.kwit = nilai yang diketik (kwitansi/SPJ), st.tanpaPpn = centang "Kwitansi ini tanpa PPN",
+   st.nilai = DPP hasil pemisahan (dipakai semua hitungan lama), st.ppnLepas = transaksi tidak kena PPN sama sekali. */
+const PPN_LEPAS=/^(TIDAK ADA PPN|DIKECUALIKAN|DIBEBASKAN)$/;
+const dppDariKwit = k => Math.round(k*100/111);
+function sinkronNilai(st){
+  if(!st) return;
+  if(st.kwit==null){ if(st.nilai>0){ st.kwit=st.nilai; st.tanpaPpn=true; } st.ppnLepas=false; return; }   // data lama/contoh: nilai = DPP
+  const kw=st.kwit;
+  if(!(kw>0)){ st.nilai=undefined; st.ppnLepas=false; return; }
+  if(st.tanpaPpn){ st.nilai=kw; st.ppnLepas=false; return; }
+  st.nilai=dppDariKwit(kw);
+  let lepas=false;
+  if(ppn21(st) && st.hub21!=='usaha') lepas=true;
+  else { const q=hitungPPN0(st); lepas=q.k==='nol' && PPN_LEPAS.test(q.cap); }
+  st.ppnLepas=lepas; if(lepas) st.nilai=kw;
+}
+const kwitTermasuk = st => !!(st.kwit>0 && !st.tanpaPpn && !st.ppnLepas);
+function uangDari(st,r,p){
+  const dpp=st.nilai||0, kw=st.kwit||dpp, incl=kwitTermasuk(st);
+  const ppnP=p.pungut?Math.round(p.jumlah):0, pph=r.potong?Math.round(r.jumlah||0):0;
+  const tagihan=incl||st.ppnLepas?kw:dpp+ppnP;
+  return {incl,lepas:!!st.ppnLepas,kw,dpp,ppnKw:incl?kw-dpp:0,ppnP,pph,tagihan,bayar:incl||st.ppnLepas?kw-ppnP-pph:dpp-pph,setor:pph+ppnP};
+}
+function teksDpp(s){
+  const kw=s.kwit||0;
+  if(!(kw>0)) return 'Bawaan: nilai termasuk PPN. DPP = 100/111 × nilai kwitansi, PPN = 11% × DPP (12% × DPP nilai lain 11/12). Honor, upah, hadiah, dan transaksi yang tidak kena PPN otomatis memakai seluruh nilai sebagai DPP.';
+  if(s.tanpaPpn) return 'DPP = <b>'+rp(kw)+'</b> (nilai yang diketik). PPN, bila ada, dihitung di atas DPP ini.';
+  if(s.ppnLepas) return 'Transaksi ini tidak kena PPN, jadi seluruh nilai <b>'+rp(kw)+'</b> menjadi DPP.';
+  const d=dppDariKwit(kw);
+  return 'DPP = 100/111 × '+rp(kw)+' = <b>'+rp(d)+'</b> · PPN di dalam kwitansi = <b>'+rp(kw-d)+'</b>';
+}
+function teksDppSingkat(s){
+  if(!(s.kwit>0)) return '';
+  if(kwitTermasuk(s)) return 'Dihitung dari DPP <b>'+rp(s.nilai)+'</b> (kwitansi '+rp(s.kwit)+' termasuk PPN '+rp(s.kwit-s.nilai)+').';
+  if(s.ppnLepas) return 'Dihitung dari DPP <b>'+rp(s.nilai)+'</b> (seluruh nilai kwitansi; transaksi ini tidak kena PPN).';
+  return 'Dihitung dari DPP <b>'+rp(s.nilai)+'</b> (kwitansi tanpa PPN).';
+}
 function daftarC(s){
   if(ppnOtomatis(s)) return [];
   if(ppn21(s)){ const L=['hub21']; if(s.hub21==='usaha'){ L.push('pkp'); if(s.pkp==='tidak') L.push('tk'); } return L; }
@@ -882,6 +948,7 @@ const pendek = (t,n=96) => t.length>n ? t.slice(0,n).replace(/[\s,;/]+\S*$/,'')+
 const pct = t => String(t).replace('.',',')+'%';
 
 function hitungPPh(s){
+  sinkronNilai(s);
   const r=hitungPPh0(s);
   if(s.bayar==='ls'&&s.inaproc==='ya'&&r.bupot) r.catatan=(r.catatan||[]).concat(['Lewat INAPROC dibayar LS (PMK 59/2022): bendahara memotong seperti biasa. PPK mengunggah bukti potong dan menginput nilai PPh pada invoice Katalog V6; penyedia menerima nilai neto setelah PPh.']);
   return r;
@@ -891,23 +958,23 @@ function hitungPPh0(s){
   const R = o => Object.assign({potong:true,bupot:true,jumlah:0,dpp:n,catatan:[],menu:'bppu',varian:'22',spt:'uni',fasilitas:'Tanpa Fasilitas'},o);
   const T = o => R(Object.assign({k:'nol',potong:false,bupot:false,menu:null,spt:null,kode:null},o));
   if(s.jenis==='undian' && s.hadiah==='lomba'){
-    if(s.rekanan==='op'){ const k=KODE_PESERTA.find(x=>x[0]==='36'); return R({k:'pph21',nama:'PPh Pasal 21',menu:'bp21',varian:'21',spt:'21',cap:'DIPOTONG PPh 21',tarif:'Bruto × tarif Pasal 17 (lapis pertama 5%)',jumlah:pasal17(n),kode:'21-100-36',objek:k[2],catatan:['Untuk pemenang lomba atau penerima penghargaan orang pribadi dari luar satker. Dihitung dari nilai hadiah bruto tiap pembayaran, tanpa pengurang. Hadiah berupa barang dinilai dengan harga pasarnya.']}); }
-    return R({k:'pph23',nama:'PPh Pasal 23',cap:'DIPOTONG 15%',tarif:'15% × nilai hadiah bruto',jumlah:n*.15,kode:'24-100-01',objek:'Hadiah, penghargaan, bonus, dan sejenisnya selain yang telah dipotong PPh Pasal 21',varian:'23',catatan:['Untuk hadiah lomba atau penghargaan yang diterima badan, misalnya sekolah swasta, yayasan, atau komunitas berbadan hukum (UU PPh Pasal 23 ayat (1) huruf a angka 4). Tanpa NPWP, tarif menjadi 30%.']});
+    if(s.rekanan==='op'){ const k=KODE_PESERTA.find(x=>x[0]==='36'); return R({k:'pph21',nama:'PPh Pasal 21',menu:'bp21',varian:'21',spt:'21',cap:'DIPOTONG PPh 21',tarif:rp(n)+' (bruto) × tarif Pasal 17 (lapis pertama 5%)',jumlah:pasal17(n),kode:'21-100-36',objek:k[2],catatan:['Untuk pemenang lomba atau penerima penghargaan orang pribadi dari luar satker. Dihitung dari nilai hadiah bruto tiap pembayaran, tanpa pengurang. Hadiah berupa barang dinilai dengan harga pasarnya.']}); }
+    return R({k:'pph23',nama:'PPh Pasal 23',cap:'DIPOTONG 15%',tarif:'15% × '+rp(n)+' (nilai hadiah bruto)',jumlah:n*.15,kode:'24-100-01',objek:'Hadiah, penghargaan, bonus, dan sejenisnya selain yang telah dipotong PPh Pasal 21',varian:'23',catatan:['Untuk hadiah lomba atau penghargaan yang diterima badan, misalnya sekolah swasta, yayasan, atau komunitas berbadan hukum (UU PPh Pasal 23 ayat (1) huruf a angka 4). Tanpa NPWP, tarif menjadi 30%.']});
   }
-  if(s.jenis==='undian') return R({k:'pph42',nama:'PPh Final Pasal 4 ayat (2)',cap:'DIPOTONG 25%',tarif:'25% × nilai hadiah',jumlah:n*.25,kode:'28-405-01',objek:'Hadiah undian',varian:'42',catatan:['Dipotong dari nilai hadiah, siapa pun pemenangnya (orang pribadi maupun badan). Hadiah berupa barang dinilai dengan harga pasarnya.']});
-  if(s.bayar==='pihaklain') return T({nama:'PPh Pasal 22',pihakLain:true,cap:'DIPUNGUT PLATFORM 0,5%',tarif:'0,5% × nilai pembayaran, dipungut pihak lain (platform), berapa pun nilainya',jumlah:n*.005,catatan:['PMK 58/PMK.03/2022: belanja UP lewat marketplace atau ritel daring pengadaan (Katalog V6, SIPLah, toko daring) dipungut PPh Pasal 22 sebesar 0,5% oleh pihak lain, untuk barang, jasa, maupun sewa harta. Berlaku juga untuk nilai sampai Rp2 juta.','Bendahara tidak memotong PPh 21, 22, 23, atau 4(2) lagi dan tidak membuat bukti potong atas transaksi ini.','Bagi penyedia, PPh 22 ini menjadi kredit pajak, atau bagian pelunasan PPh final bila penyedia UMKM.','Bila lewat INAPROC tetapi dibayar LS, PMK 58 tidak berlaku. Ulangi dengan cara bayar LS dan jawab “Ya, lewat INAPROC”.']});
+  if(s.jenis==='undian') return R({k:'pph42',nama:'PPh Final Pasal 4 ayat (2)',cap:'DIPOTONG 25%',tarif:'25% × '+rp(n)+' (nilai hadiah)',jumlah:n*.25,kode:'28-405-01',objek:'Hadiah undian',varian:'42',catatan:['Dipotong dari nilai hadiah, siapa pun pemenangnya (orang pribadi maupun badan). Hadiah berupa barang dinilai dengan harga pasarnya.']});
+  if(s.bayar==='pihaklain') return T({nama:'PPh Pasal 22',pihakLain:true,cap:'DIPUNGUT PLATFORM 0,5%',tarif:'0,5% × '+rp(n)+' (nilai pembayaran), dipungut pihak lain (platform), berapa pun nilainya',jumlah:n*.005,catatan:['PMK 58/PMK.03/2022: belanja UP lewat marketplace atau ritel daring pengadaan (Katalog V6, SIPLah, toko daring) dipungut PPh Pasal 22 sebesar 0,5% oleh pihak lain, untuk barang, jasa, maupun sewa harta. Berlaku juga untuk nilai sampai Rp2 juta.','Bendahara tidak memotong PPh 21, 22, 23, atau 4(2) lagi dan tidak membuat bukti potong atas transaksi ini.','Bagi penyedia, PPh 22 ini menjadi kredit pajak, atau bagian pelunasan PPh final bila penyedia UMKM.','Bila lewat INAPROC tetapi dibayar LS, PMK 58 tidak berlaku. Ulangi dengan cara bayar LS dan jawab “Ya, lewat INAPROC”.']});
   if(s.jenis==='konstruksi'){
     const [kode,t,objek]=KODE_KONSTRUKSI[s.kons][s.sbu];
-    return R({k:'pph42',nama:'PPh Final Pasal 4 ayat (2)',cap:'DIPOTONG '+pct(t),tarif:pct(t)+' × nilai kontrak (tanpa PPN)',jumlah:n*t/100,kode,objek,varian:'42',catatan:['Berlaku untuk penyedia orang pribadi maupun badan. Dipotong tiap pembayaran termin.']});
+    return R({k:'pph42',nama:'PPh Final Pasal 4 ayat (2)',cap:'DIPOTONG '+pct(t),tarif:pct(t)+' × '+rp(n)+' (nilai kontrak tanpa PPN)',jumlah:n*t/100,kode,objek,varian:'42',catatan:['Berlaku untuk penyedia orang pribadi maupun badan. Dipotong tiap pembayaran termin.']});
   }
-  if(s.jenis==='sewa_tb' && s.rekanan==='badan' && s.ruang==='paket') return R({k:'pph23',nama:'PPh Pasal 23',cap:'DIPOTONG 2%',tarif:'2% × seluruh nilai paket (tanpa pajak daerah)',jumlah:n*.02,kode:'24-104-65',objek:'Jasa selain jasa-jasa tersebut di atas yang pembayarannya dibebankan pada APBN atau APBD',varian:'23',catatan:['Paket meeting atau konsinyering di hotel dipotong PPh 23 dari seluruh nilai paket: ruang rapat, makan, minum, dan kamar tidak dipisah. Di Coretax pilih Nama Objek Pajak “Jasa yang dibayarkan dengan APBN/APBD”.','Bila hotel hanya menyewakan ruangannya (tanpa paket makan atau kamar), kembali ke tahap PPh dan pilih “Ruangan atau bangunannya saja”: PPh Final 10%.']});
-  if(s.jenis==='sewa_tb') return R({k:'pph42',nama:'PPh Final Pasal 4 ayat (2)',cap:'DIPOTONG 10%',tarif:'10% × nilai sewa (tanpa PPN)',jumlah:n*.10,kode:'28-403-02',objek:'Persewaan tanah dan/atau bangunan',varian:'42',catatan:['Berlaku untuk pemilik orang pribadi maupun badan, berapa pun nilainya. Termasuk biaya layanan (service charge) yang ditagihkan pemilik.']});
+  if(s.jenis==='sewa_tb' && s.rekanan==='badan' && s.ruang==='paket') return R({k:'pph23',nama:'PPh Pasal 23',cap:'DIPOTONG 2%',tarif:'2% × '+rp(n)+' (seluruh nilai paket, tanpa pajak daerah)',jumlah:n*.02,kode:'24-104-65',objek:'Jasa selain jasa-jasa tersebut di atas yang pembayarannya dibebankan pada APBN atau APBD',varian:'23',catatan:['Paket meeting atau konsinyering di hotel dipotong PPh 23 dari seluruh nilai paket: ruang rapat, makan, minum, dan kamar tidak dipisah. Di Coretax pilih Nama Objek Pajak “Jasa yang dibayarkan dengan APBN/APBD”.','Bila hotel hanya menyewakan ruangannya (tanpa paket makan atau kamar), kembali ke tahap PPh dan pilih “Ruangan atau bangunannya saja”: PPh Final 10%.']});
+  if(s.jenis==='sewa_tb') return R({k:'pph42',nama:'PPh Final Pasal 4 ayat (2)',cap:'DIPOTONG 10%',tarif:'10% × '+rp(n)+' (nilai sewa tanpa PPN)',jumlah:n*.10,kode:'28-403-02',objek:'Persewaan tanah dan/atau bangunan',varian:'42',catatan:['Berlaku untuk pemilik orang pribadi maupun badan, berapa pun nilainya. Termasuk biaya layanan (service charge) yang ditagihkan pemilik.']});
   if(finalUmkm(s)){
     const c=['PPh Final didahulukan: PPh Pasal 22, 23, atau 21 tidak dikenakan lagi atas transaksi ini.'];
     if(s.rekanan==='badan' && s.bentuk==='lain') c.unshift('PT biasa, CV, firma, dan BUMDes bukan lagi subjek PPh Final UMKM sejak PP 20/2026; hanya yang masih dalam masa peralihan. Tandanya: pilihan fasilitas SKET muncul otomatis di Coretax saat NPWP diisikan. Bila tidak muncul, ulangi dengan jawaban “Tidak ada”.');
     if(s.rekanan==='badan' && s.jenis==='jasa') c.push('PT Perorangan yang menyerahkan jasa sejenis pekerjaan bebas (misalnya konsultan, notaris) dikecualikan dari PPh Final UMKM. Untuk jasa seperti itu, pakai PPh Pasal 23.');
     if(s.rekanan==='op' && s.omzet==='ya') return R({k:'pph42',nama:'PPh Final 4 ayat (2) UMKM',potong:false,cap:'TARIF 0%',tarif:'0%: omzet rekanan belum melebihi Rp500 juta',kode:'28-423-03',objek:'Pembayaran untuk lawan transaksi orang pribadi dengan peredaran bruto tertentu, bruto tidak lebih dari Rp500 juta',fasilitas:'Fasilitas Lainnya',varian:'420',catatan:c.concat(['Tidak ada pajak yang dipotong, tetapi bukti potong tetap dibuat dengan tarif 0%. Simpan surat pernyataan omzet dari rekanan.'])});
-    return R({k:'pph42',nama:'PPh Final 4 ayat (2) UMKM',cap:'DIPOTONG 0,5%',tarif:'0,5% × nilai transaksi (tanpa PPN)',jumlah:n*.005,kode:'28-423-01',objek:'Pembayaran kepada wajib pajak dengan peredaran bruto tertentu (SKET PP 55)',fasilitas:'Surat Keterangan PP 55 (muncul otomatis bila SKET aktif)',dokFas:'Nomor dan tanggal SKET',varian:'42',catatan:c});
+    return R({k:'pph42',nama:'PPh Final 4 ayat (2) UMKM',cap:'DIPOTONG 0,5%',tarif:'0,5% × '+rp(n)+' (nilai transaksi tanpa PPN)',jumlah:n*.005,kode:'28-423-01',objek:'Pembayaran kepada wajib pajak dengan peredaran bruto tertentu (SKET PP 55)',fasilitas:'Surat Keterangan PP 55 (muncul otomatis bila SKET aktif)',dokFas:'Nomor dan tanggal SKET',varian:'42',catatan:c});
   }
   const skb = s.dok==='skb';
   if(s.jenis==='barang'){
@@ -917,12 +984,12 @@ function hitungPPh0(s){
       return T({nama:'PPh Pasal 22',cap:'TIDAK DIPUNGUT',tarif:'Dikecualikan: '+alasan,catatan:['Bendahara tidak memungut PPh dan tidak membuat bukti pungut atas pembelian ini.']});
     }
     if(skb) return R({k:'pph22',nama:'PPh Pasal 22',potong:false,cap:'BEBAS DENGAN SKB',tarif:'Tidak dipungut karena rekanan punya SKB aktif',kode:'22-910-01',objek:'Pemungutan oleh Bendaharawan',fasilitas:'Surat Keterangan Bebas (SKB)',dokFas:'Nomor dan tanggal SKB',catatan:['Bukti pungut tetap dibuat: pilih fasilitas SKB dan isi nomornya, lalu PPh tidak dipungut.']});
-    return R({k:'pph22',nama:'PPh Pasal 22',cap:'DIPUNGUT 1,5%',tarif:'1,5% × harga beli (tanpa PPN)',jumlah:n*.015,kode:'22-910-01',objek:'Pemungutan oleh Bendaharawan',catatan:s.rekanan==='badan'?['Bila rekanan badan tidak punya NPWP, tarif menjadi 3%.']:[]});
+    return R({k:'pph22',nama:'PPh Pasal 22',cap:'DIPUNGUT 1,5%',tarif:'1,5% × '+rp(n)+' (harga beli tanpa PPN)',jumlah:n*.015,kode:'22-910-01',objek:'Pemungutan oleh Bendaharawan',catatan:s.rekanan==='badan'?['Bila rekanan badan tidak punya NPWP, tarif menjadi 3%.']:[]});
   }
   if(s.jenis==='sewa_lain'){
     const o={k:'pph23',nama:'PPh Pasal 23',kode:'24-100-02',objek:'Sewa dan penghasilan lain sehubungan dengan penggunaan harta, kecuali sewa tanah dan/atau bangunan',varian:'23'};
     if(skb) return R(Object.assign(o,{potong:false,cap:'BEBAS DENGAN SKB',tarif:'Tidak dipotong karena rekanan punya SKB aktif',fasilitas:'Surat Keterangan Bebas (SKB)',dokFas:'Nomor dan tanggal SKB'}));
-    return R(Object.assign(o,{cap:'DIPOTONG 2%',tarif:'2% × nilai sewa (tanpa PPN)',jumlah:n*.02,catatan:['Berlaku untuk pemilik orang pribadi maupun badan. Tanpa NPWP, tarif menjadi 4%.']}));
+    return R(Object.assign(o,{cap:'DIPOTONG 2%',tarif:'2% × '+rp(n)+' (nilai sewa tanpa PPN)',jumlah:n*.02,catatan:['Berlaku untuk pemilik orang pribadi maupun badan. Tanpa NPWP, tarif menjadi 4%.']}));
   }
   /* jasa */
   if(s.rekanan==='badan'){
@@ -933,27 +1000,27 @@ function hitungPPh0(s){
     const c1=kat?'Jasa katering: seluruh tagihan menjadi jumlah bruto. Bahan makanan, minuman, dan sewa peralatan makan tidak dikurangkan (PMK 141/PMK.03/2015 Pasal 1 ayat (3) huruf a).'
       :kurang?'Komponen '+rp(kurang)+' dikeluarkan dari jumlah bruto (PMK 141/PMK.03/2015 Pasal 1 ayat (4)). Simpan buktinya bersama SPJ: kontrak kerja dan daftar gaji, faktur pembelian material, atau faktur tagihan dan perjanjian dengan pihak ketiga. Tanpa bukti, seluruh tagihan menjadi DPP (ayat (5)).'
       :'Dasar pemotongan adalah seluruh imbalan jasa tanpa PPN. Gaji tenaga kerja, material, atau tagihan pihak ketiga boleh dikeluarkan hanya bila dirinci dan ada bukti terpisah (PMK 141/PMK.03/2015 Pasal 1 ayat (4)–(5)).';
-    return R(Object.assign(o,{dpp,cap:'DIPOTONG 2%',tarif:kurang?'2% × jumlah bruto '+rp(dpp)+' ('+rp(n)+' − komponen dibuktikan '+rp(kurang)+')':'2% × jumlah bruto imbalan jasa (tanpa PPN)',jumlah:dpp*.02,catatan:[c1,'Jasa yang tidak ada di daftar tetap dipotong bila dibayar dari APBN/APBD (kode 24-104-65). Tanpa NPWP, tarif menjadi 4%.']}));
+    return R(Object.assign(o,{dpp,cap:'DIPOTONG 2%',tarif:kurang?'2% × jumlah bruto '+rp(dpp)+' ('+rp(n)+' − komponen dibuktikan '+rp(kurang)+')':'2% × '+rp(dpp)+' (jumlah bruto imbalan jasa tanpa PPN)',jumlah:dpp*.02,catatan:[c1,'Jasa yang tidak ada di daftar tetap dipotong bila dibayar dari APBN/APBD (kode 24-104-65). Tanpa NPWP, tarif menjadi 4%.']}));
   }
   const R21 = o => R(Object.assign({k:'pph21',nama:'PPh Pasal 21',menu:'bp21',varian:'21',spt:'21'},o));
   if(s.penerima==='bukan'){
     const k=KODE_PPH21.find(x=>x[0]===s.jasa21)||KODE_PPH21[8];
     const c=['Tarif Pasal 17 diterapkan pada 50% × bruto tiap pembayaran: 5% sampai Rp60 juta, 15% sampai Rp250 juta, 25% sampai Rp500 juta, 30% sampai Rp5 miliar, 35% di atasnya.'];
     if(s.jasa21!=='20') c.push('Jasa ini termasuk pekerjaan bebas, sehingga tidak boleh memakai PPh Final UMKM walaupun penerima punya SKET.');
-    return R21({cap:'DIPOTONG PPh 21',tarif:'50% × bruto × tarif Pasal 17 (lapis pertama 5%, efektif 2,5%)',jumlah:pasal17(n*.5),kode:'21-100-'+k[0],objek:k[2],catatan:c});
+    return R21({cap:'DIPOTONG PPh 21',tarif:'50% × '+rp(n)+' (bruto) × tarif Pasal 17 (lapis pertama 5%, efektif 2,5%)',jumlah:pasal17(n*.5),kode:'21-100-'+k[0],objek:k[2],catatan:c});
   }
   if(s.penerima==='peserta'){
     const k=KODE_PESERTA.find(x=>x[0]===s.peserta)||KODE_PESERTA[4];
-    return R21({cap:'DIPOTONG PPh 21',tarif:'Bruto × tarif Pasal 17 (lapis pertama 5%)',jumlah:pasal17(n),kode:'21-100-'+k[0],objek:k[2],catatan:['Untuk peserta dari luar satker. Dihitung per pembayaran, tanpa pengurang.']});
+    return R21({cap:'DIPOTONG PPh 21',tarif:rp(n)+' (bruto) × tarif Pasal 17 (lapis pertama 5%)',jumlah:pasal17(n),kode:'21-100-'+k[0],objek:k[2],catatan:['Untuk peserta dari luar satker. Dihitung per pembayaran, tanpa pengurang.']});
   }
   if(s.penerima==='asn'){
     const g={'12':['21-402-04',0,'PNS golongan I–II, TNI/Polri tamtama dan bintara, serta pensiunannya'],'3':['21-402-02',5,'PNS golongan III, TNI/Polri perwira pertama, serta pensiunannya'],'4':['21-402-03',15,'Pejabat negara, PNS golongan IV, TNI/Polri perwira menengah dan tinggi, serta pensiunannya']}[s.gol];
-    return R21({potong:g[1]>0,cap:g[1]?'DIPOTONG '+g[1]+'% FINAL':'TARIF 0%',tarif:g[1]+'% × honorarium bruto (final)',jumlah:n*g[1]/100,kode:g[0],objek:'Honorarium beban APBN/APBD: '+g[2],catatan:['Berlaku untuk honorarium atau imbalan lain yang dibebankan ke APBN/APBD (PP 80/2010), di luar gaji dan tunjangan tetap.','Untuk PPPK, pastikan perlakuannya ke KPP sebelum memotong.']});
+    return R21({potong:g[1]>0,cap:g[1]?'DIPOTONG '+g[1]+'% FINAL':'TARIF 0%',tarif:g[1]+'% × '+rp(n)+' (honorarium bruto, final)',jumlah:n*g[1]/100,kode:g[0],objek:'Honorarium beban APBN/APBD: '+g[2],catatan:['Berlaku untuk honorarium atau imbalan lain yang dibebankan ke APBN/APBD (PP 80/2010), di luar gaji dan tunjangan tetap.','Untuk PPPK, pastikan perlakuannya ke KPP sebelum memotong.']});
   }
   const u=s.upah;
   if(u==='h1') return R21({potong:false,cap:'TARIF 0%',tarif:'Upah harian sampai Rp450 ribu: 0%',kode:'21-100-24',objek:'Upah pegawai tidak tetap harian/mingguan/satuan/borongan, bruto sampai Rp2,5 juta sehari',catatan:['Tidak ada pajak yang dipotong. Bukti potong tetap dibuat agar penghasilannya tercatat.']});
-  if(u==='h2') return R21({cap:'DIPOTONG 0,5%',tarif:'0,5% × upah bruto harian',jumlah:n*.005,kode:'21-100-24',objek:'Upah pegawai tidak tetap harian/mingguan/satuan/borongan, bruto sampai Rp2,5 juta sehari',catatan:['Perkiraan dihitung dari total nilai yang Anda isi.']});
-  if(u==='h3') return R21({cap:'DIPOTONG PPh 21',tarif:'50% × bruto × tarif Pasal 17',jumlah:pasal17(n*.5),kode:'21-100-30',objek:'Upah pegawai tidak tetap harian/mingguan/satuan/borongan, bruto di atas Rp2,5 juta sehari'});
+  if(u==='h2') return R21({cap:'DIPOTONG 0,5%',tarif:'0,5% × '+rp(n)+' (upah bruto)',jumlah:n*.005,kode:'21-100-24',objek:'Upah pegawai tidak tetap harian/mingguan/satuan/borongan, bruto sampai Rp2,5 juta sehari',catatan:['Perkiraan dihitung dari total nilai yang Anda isi.']});
+  if(u==='h3') return R21({cap:'DIPOTONG PPh 21',tarif:'50% × '+rp(n)+' (bruto) × tarif Pasal 17',jumlah:pasal17(n*.5),kode:'21-100-30',objek:'Upah pegawai tidak tetap harian/mingguan/satuan/borongan, bruto di atas Rp2,5 juta sehari'});
   return R21({cap:'DIPOTONG TER BULANAN',tarif:'Tarif efektif bulanan (TER) × bruto sebulan',jumlah:null,kode:'21-100-35',objek:'Upah pegawai tidak tetap yang dibayarkan secara bulanan',catatan:['Tarif mengikuti status PTKP penerima. Isi PTKP di Coretax; tarif dan pajaknya dihitung otomatis.']});
 }
 
@@ -961,13 +1028,14 @@ function ppnOtomatis(s){   // putusan PPN yang tidak butuh pertanyaan
   const R=o=>Object.assign({k:'nol',nama:'PPN',pungut:false,jumlah:0,catatan:[]},o);
   if(s.jenis==='undian') return R({cap:'TIDAK ADA PPN',tarif:'Hadiah bukan pembelian barang atau jasa'});
   if(s.jenis==='sewa_tb' && s.rekanan==='badan' && s.ruang==='paket') return R({cap:'TIDAK ADA PPN',tarif:'Jasa perhotelan serta makanan dan minuman di hotel dikenai pajak daerah (PBJT), bukan PPN',catatan:['Tidak ada Faktur Pajak, surat pernyataan bukan PKP, atau billing PPN untuk paket ini. PBJT sudah termasuk dalam tagihan hotel.']});
-  if(s.bayar==='pihaklain') return R({pihakLain:true,cap:'DIPUNGUT PLATFORM',tarif:'11% × nilai (atau tarif sesuai ketentuan), dipungut pihak lain, berapa pun nilainya',jumlah:s.nilai*TARIF_PPN,catatan:['Invoice Katalog V6 dipersamakan dengan Faktur Pajak (kode 03) lewat integrasi dengan DJP. Nilai kontrak dibayar gross, termasuk pajak; bendahara tidak memungut, menyetor, atau melaporkan PPN ini.','Seluruh penyedia di INAPROC dianggap PKP. PPN hanya tidak dikenakan atas barang/jasa yang bukan objek PPN; jasa tertentu seperti pengiriman paket memakai PPN besaran tertentu (1,1%).','Simpan invoice dari platform sebagai bukti pajak sudah dipungut.']});
+  if(s.bayar==='pihaklain') return R({pihakLain:true,cap:'DIPUNGUT PLATFORM',tarif:'11% × '+rp(s.nilai)+' (DPP; atau tarif sesuai ketentuan), dipungut pihak lain, berapa pun nilainya',jumlah:s.nilai*TARIF_PPN,catatan:['Invoice Katalog V6 dipersamakan dengan Faktur Pajak (kode 03) lewat integrasi dengan DJP. Nilai kontrak dibayar gross, termasuk pajak; bendahara tidak memungut, menyetor, atau melaporkan PPN ini.','Seluruh penyedia di INAPROC dianggap PKP. PPN hanya tidak dikenakan atas barang/jasa yang bukan objek PPN; jasa tertentu seperti pengiriman paket memakai PPN besaran tertentu (1,1%).','Simpan invoice dari platform sebagai bukti pajak sudah dipungut.']});
   if(s.bayar==='kkp') return R({cap:'TIDAK DIPUNGUT',tarif:'Pembayaran dengan Kartu Kredit Pemerintah tidak dipungut PPN oleh bendahara',catatan:['Rekanan PKP memungut dan menyetor PPN-nya sendiri seperti penjualan biasa.']});
   if(s.nilai<=BATAS) return R({cap:'TIDAK DIPUNGUT',tarif:'Nilai belanja tidak lebih dari Rp2 juta dan bukan pembayaran yang dipecah',catatan:['Bila rekanan PKP, PPN dipungut dan disetor sendiri oleh rekanan (Faktur Pajak kode 04).']});
   if(s.jenis==='jasa' && s.rekanan==='op' && ['ptt','peserta','asn'].includes(s.penerima)) return R({cap:'TIDAK ADA PPN',tarif:'Upah, honorarium, dan imbalan peserta diterima dalam hubungan kerja atau kegiatan, bukan penyerahan jasa oleh pengusaha'});
   return null;
 }
 function hitungPPN(s){
+  sinkronNilai(s);
   const p=hitungPPN0(s);
   if(s.bayar==='ls'&&s.inaproc==='ya'&&p.pungut) p.catatan=(p.catatan||[]).concat([p.pkp?'Lewat INAPROC: penyedia menerbitkan dan mengunggah Faktur Pajak kode 02 di Katalog V6.':'Di INAPROC penyedia dianggap PKP. Surat pernyataan bukan PKP dan billing 411211-108 hanya untuk penyedia yang belum dikukuhkan PKP.']);
   return p;
@@ -985,12 +1053,12 @@ function hitungPPN0(s){
     if(x[1]==='b') return R({k:'nol',cap:'DIBEBASKAN',tarif:'PPN dibebaskan: '+x[2]+' ('+x[3]+')',catatan:['Bendahara tidak memungut PPN (PMK 59/2022 Pasal 18 ayat 1). Bila rekanan PKP, minta Faktur Pajak kode 08 (PPN Rp0) sebagai bukti fasilitas.'].concat(x[4]?['Pastikan memenuhi kriteria: '+x[4]]:[],['PPh tetap diperiksa.'])});
     return R({k:'nol',cap:'TIDAK DIPUNGUT',tarif:'Dikecualikan: '+ALASAN_PPNK[x[6]],catatan:x[4]?[x[4]]:[]});
   }else if(s.ppnk!=='none') return R({k:'nol',cap:'TIDAK DIPUNGUT',tarif:'Dikecualikan: '+ALASAN_PPNK[s.ppnk]});
-  if(s.pkp==='ya') return R({pungut:true,pkp:true,cap:'DIPUNGUT 11%',tarif:'12% × (11/12 × harga) = 11% × harga',jumlah:n*TARIF_PPN,
+  if(s.pkp==='ya') return R({pungut:true,pkp:true,cap:'DIPUNGUT 11%',tarif:'12% × (11/12 × '+rp(n)+') = 11% × '+rp(n)+' (DPP)',jumlah:n*TARIF_PPN,
     catatan:['Rekanan menerbitkan Faktur Pajak kode 02 saat menagih. Bendahara tidak membuat faktur; cukup memeriksanya di e-Faktur → Pajak Masukan.','Faktur yang bukan transaksi instansi Anda harus ditandai “Tidak Valid”. Bila dibiarkan, PPN-nya ikut terutang di SPT instansi.']});
   const lsN=s.bayar==='ls'; const c=['Rekanan bukan PKP tidak bisa menerbitkan Faktur Pajak. Minta surat pernyataan bukan PKP, lalu '+(lsN?'PPN ikut dipotong pada SP2D dengan KAP-KJS '+KODE_PPN_NONPKP+'; tidak perlu membuat kode billing':'bendahara menyetor PPN dengan kode billing '+KODE_PPN_NONPKP)+' (PER-11/PJ/2025 Pasal 126).','Jangan disetor ke kode deposit. Bila telanjur ke '+KODE_DEPOSIT+', ajukan pemindahbukuan ke '+KODE_PPN_NONPKP+'.','PPN ini bagian dari nilai pengadaan. Bila nilai kontrak sudah termasuk PPN, dasar pengenaannya = nilai kontrak × 100/111.'];
   if(ppn21(s)) c.push('Berlaku karena penerima menjalankan usaha dan jasanya bukan jasa tenaga kerja. Bila ternyata ia dibayar sebagai pribadi (honor), ulangi dengan jawaban “Hubungan kerja atau kegiatan”: tidak ada PPN.');
   else if(s.jenis==='jasa' && s.rekanan==='op') c.push('Untuk honor perorangan seperti narasumber atau tenaga ahli, pastikan dulu ke KPP apakah PPN ini diterapkan.');
-  return R({pungut:true,nonpkp:true,cap:'SETOR '+KODE_PPN_NONPKP,tarif:'11% × harga, '+(lsN?'dipotong pada SP2D dengan KAP-KJS ':'disetor bendahara dengan kode billing ')+KODE_PPN_NONPKP,jumlah:n*TARIF_PPN,catatan:c});
+  return R({pungut:true,nonpkp:true,cap:'SETOR '+KODE_PPN_NONPKP,tarif:'11% × '+rp(n)+' (DPP), '+(lsN?'dipotong pada SP2D dengan KAP-KJS ':'disetor bendahara dengan kode billing ')+KODE_PPN_NONPKP,jumlah:n*TARIF_PPN,catatan:c});
 }
 
 /* ==========================================================
@@ -1260,8 +1328,10 @@ function htmlTahap(){
 function blokQ(id){
   const q=(s.pos==='revit'&&QREVIT[id])?Object.assign({},Q[id],QREVIT[id]):Q[id]; let h='<div class="q" id="q-'+id+'"><h3>'+q.t+'</h3>'+(q.h?'<p class="bantu">'+q.h+'</p>':'');
   if(id==='nilai'){
-    h+='<div class="rupiah"><span class="kotak">Rp<input id="in-nilai" inputmode="numeric" autocomplete="off" aria-label="Nilai transaksi dalam rupiah" value="'+(s.nilai?s.nilai.toLocaleString('id-ID'):'')+'" placeholder="0"></span></div>'+
-       '<div class="cepat">'+[[1500000,'Rp1,5 juta'],[2000000,'Rp2 juta'],[5000000,'Rp5 juta'],[15000000,'Rp15 juta'],[50000000,'Rp50 juta'],[250000000,'Rp250 juta']].map(c=>'<button data-nilai="'+c[0]+'">'+c[1]+'</button>').join('')+'</div>';
+    h+='<div class="rupiah"><span class="kotak">Rp<input id="in-nilai" inputmode="numeric" autocomplete="off" aria-label="Nilai transaksi dalam rupiah" value="'+(s.kwit?s.kwit.toLocaleString('id-ID'):'')+'" placeholder="0"></span></div>'+
+       '<div class="cepat">'+[[1500000,'Rp1,5 juta'],[2000000,'Rp2 juta'],[5000000,'Rp5 juta'],[15000000,'Rp15 juta'],[50000000,'Rp50 juta'],[250000000,'Rp250 juta']].map(c=>'<button data-nilai="'+c[0]+'">'+c[1]+'</button>').join('')+'</div>'+
+       (s.jenis==='undian'?'':'<label class="cek-ppn"><input type="checkbox" id="cek-tanpappn"'+(s.tanpaPpn?' checked':'')+'><span><b>Kwitansi ini tanpa PPN</b><small>Centang bila nilai yang diketik belum memuat PPN, misalnya PPN ditambahkan di atasnya atau Anda mengetik DPP langsung. Nilai ini lalu dipakai sebagai DPP.</small></span></label>')+
+       '<p class="info-dpp" id="info-dpp">'+teksDpp(s)+'</p>';
   }else if(id==='ppnk'){
     const o=OPSI_PPNK[s.jenis]||[];
     h+='<div class="pilihan'+(o.length>4?' rapat':'')+'">'+o.map(x=>'<button data-q="ppnk" data-v="'+x[0]+'" aria-pressed="'+(s.ppnk===x[0])+'"><b>'+x[1]+'</b>'+(x[2]?'<span>'+x[2]+'</span>':'')+'</button>').join('')+'</div>'+htmlDdPpnk();
@@ -1343,11 +1413,13 @@ const CONTOH=[
 ];
 
 function renderPemandu(fokus){
+  sinkronNilai(s);
   if(tahap===3){ renderHasil(); return; }
   const ids=DAFTAR[tahap](s); let h=htmlTahap(), ok=true;
   if(tahap===0) h+='<p class="baru-cara">Baru pertama kali? <button class="tautan-tab" data-buka-tab="cara">Baca cara menggunakan pemandu ini</button></p>';
   h+='<h2 class="judul-tahap">'+['Ceritakan belanjanya','Pertanyaan PPh','Pertanyaan PPN'][tahap]+'</h2>';
   h+='<p class="kecil">'+['Beberapa hal dasar. Setelah ini pertanyaan PPh, lalu PPN, dan hasilnya digabung dalam satu lembar. Cakupan: belanja barang/jasa ke rekanan dan honorarium; <b>gaji atau penghasilan pegawai tetap tidak dibahas dalam panduan ini</b>.','Hanya yang memengaruhi pajak penghasilan rekanan.','Hanya yang memengaruhi pemungutan PPN.'][tahap]+'</p>';
+  if(tahap>0 && teksDppSingkat(s)) h+='<p class="info-dpp-tahap">'+teksDppSingkat(s)+'</p>';
   if(tahap===0) h+=htmlPos();
   if(tahap===0 && s.pos==='revit' && !s.revit) ok=false;
   else for(const id of ids){ h+=blokQ(id); if(!terjawab(id,s)){ ok=false; break; } }
@@ -1358,14 +1430,14 @@ function renderPemandu(fokus){
   elP.innerHTML=h; cekUlangi();
   if(fokus){ const el=$('#q-'+fokus)||$('.putus',elP); if(el) el.scrollIntoView({block:'nearest',behavior:'smooth'}); }
 }
-function setNilai(v){ s.nilai=v>0?v:undefined; const b=$('#lanjut'); if(b) b.disabled=!tahapLengkap(tahap); $$('.tahap button',elP).forEach((x,i)=>x.disabled=!bolehKe(i)); }
+function setNilai(v){ s.kwit=v>0?v:undefined; if(!s.kwit) s.nilai=undefined; sinkronNilai(s); const i=$('#info-dpp'); if(i) i.innerHTML=teksDpp(s); const b=$('#lanjut'); if(b) b.disabled=!tahapLengkap(tahap); $$('.tahap button',elP).forEach((x,i)=>x.disabled=!bolehKe(i)); }
 
 elP.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
   if(b.dataset.k){ aksiK(b.dataset.k,b); return; }
   if(b.dataset.pdf){ cetakPdf(b.dataset.pdf,elP,b); return; }
   if(b.dataset.q){ s[b.dataset.q]=b.dataset.v; if(b.dataset.q==='ppnk') delete s.ppnkP; const ids=DAFTAR[tahap](s); const i=ids.indexOf(b.dataset.q); renderPemandu(ids[i+1]||'x'); if(!ids[i+1]||terjawab(ids[i+1],s)){ const l=$('#lanjut'); if(l&&!l.disabled&&!ids.slice(i+1).some(x=>x==='nilai')) l.scrollIntoView({block:'nearest',behavior:'smooth'}); } return; }
-  if(b.dataset.nilai){ setNilai(+b.dataset.nilai); $('#in-nilai').value=s.nilai.toLocaleString('id-ID'); $('#lanjut').scrollIntoView({block:'nearest',behavior:'smooth'}); return; }
+  if(b.dataset.nilai){ setNilai(+b.dataset.nilai); $('#in-nilai').value=s.kwit.toLocaleString('id-ID'); $('#lanjut').scrollIntoView({block:'nearest',behavior:'smooth'}); return; }
   if(b.dataset.ppnkx){ const x=itemPpnk(b.dataset.ppnkx); if(x[1]==='p'){ s.ppnk='none'; s.ppnkP=x[0]; } else { s.ppnk=x[0]; delete s.ppnkP; } ddPpnk=false; const ids=DAFTAR[tahap](s); renderPemandu(ids[ids.indexOf('ppnk')+1]||'x'); return; }
   if(b.dataset.jasa23){ s.jasa23 = s.jasa23===b.dataset.jasa23?undefined:b.dataset.jasa23; renderPemandu(); return; }
   if(aksiPos(b)) return;
@@ -1378,6 +1450,9 @@ elP.addEventListener('click',e=>{
   if(b.dataset.buka){ bukaPandu(b); return; }
   if(b.dataset.lipat!=null){ const w=b.nextElementSibling, buka=b.getAttribute('aria-expanded')!=='true'; b.setAttribute('aria-expanded',buka); w.hidden=!buka; b.textContent=buka?'Tutup panduan':'Lihat panduan bergambar'; if(!buka) b.scrollIntoView({block:'nearest',behavior:'smooth'}); return; }
   panduKlik(b);
+});
+elP.addEventListener('change',e=>{
+  if(e.target.id==='cek-tanpappn'){ s.tanpaPpn=e.target.checked; setNilai(s.kwit||0); }
 });
 elP.addEventListener('input',e=>{
   if(e.target.id==='in-nilai'){ const v=parseInt(e.target.value.replace(/\D/g,''),10)||0; e.target.value=v?v.toLocaleString('id-ID'):''; setNilai(v); }
@@ -1392,7 +1467,7 @@ elP.addEventListener('keydown',e=>{ if(e.key==='Enter' && (e.target.id==='in-nil
 /* ---------- Hasil ---------- */
 function ringkasJawaban(){
   const L=[]; const lab=(id)=>{ const o=opsi(id,s).find(x=>x[0]===s[id]); return o?o[1]:null; };
-  if(s.pos==='revit') L.push('Dana revitalisasi'); L.push(lab('jenis')); if(s.jenis==='undian'&&s.hadiah) L.push(lab('hadiah')); if(s.rekanan) L.push(lab('rekanan')); L.push(rp(s.nilai)+' sebelum PPN'); if(s.bayar) L.push(lab('bayar')); if(daftarA(s).includes('setorup')&&s.setorup) L.push(lab('setorup')); if(daftarA(s).includes('inaproc')&&s.inaproc==='ya') L.push('Lewat INAPROC');
+  if(s.pos==='revit') L.push('Dana revitalisasi'); L.push(lab('jenis')); if(s.jenis==='undian'&&s.hadiah) L.push(lab('hadiah')); if(s.rekanan) L.push(lab('rekanan')); sinkronNilai(s); if(kwitTermasuk(s)){ L.push('Kwitansi '+rp(s.kwit)+' termasuk PPN'); L.push('DPP '+rp(s.nilai)); } else L.push(rp(s.nilai)+(s.ppnLepas?' (tidak kena PPN)':' tanpa PPN')); if(s.bayar) L.push(lab('bayar')); if(daftarA(s).includes('setorup')&&s.setorup) L.push(lab('setorup')); if(daftarA(s).includes('inaproc')&&s.inaproc==='ya') L.push('Lewat INAPROC');
   for(const id of daftarB(s).concat(daftarC(s))){ if(id==='jasa23'){ if(s.jasa23) L.push(s.jasa23); continue; } if(id==='nkomp'){ if(s.nkomp) L.push('komponen dibuktikan '+rp(s.nkomp)); continue; } if(id==='komp'){ if(s.komp==='ya') L.push('Tagihan dirinci'); continue; } const v=lab(id); if(v && s[id]!=='none') L.push(v); else if(id==='ppnk'&&itemPpnk(s.ppnkP)) L.push(pendekNama(itemPpnk(s.ppnkP)[2])); }
   return L.filter(Boolean);
 }
@@ -1410,7 +1485,7 @@ function barisBupot(r){
   if(bp21) B.push(['Status PTKP','Misalnya TK/0, K/1, K/3'+(s.penerima==='ptt'?'':'; tidak memengaruhi tarif transaksi ini'),1]);
   B.push(['Fasilitas',r.fasilitas+(r.dokFas?'<small>'+r.dokFas+' dari rekanan</small>':''),r.dokFas?1:0]);
   B.push(['Kode objek pajak','<span class="kode">'+r.kode+'</span><small>'+esc(pendek(r.objek,130))+'</small>',0]);
-  B.push([bp21?'Penghasilan bruto':'Dasar pengenaan pajak',rp(r.dpp)+'<small>'+(r.dpp!==s.nilai?'Tanpa PPN; '+rp(s.nilai)+' dikurangi komponen dibuktikan '+rp(s.nilai-r.dpp):'Tanpa PPN')+'</small>',0]);
+  B.push([bp21?'Penghasilan bruto':'Dasar pengenaan pajak',rp(r.dpp)+'<small>'+(kwitTermasuk(s)?'100/111 × kwitansi '+rp(s.kwit):'Tanpa PPN')+(r.dpp!==s.nilai?'; '+rp(s.nilai)+' dikurangi komponen dibuktikan '+rp(s.nilai-r.dpp):'')+'</small>',0]);
   B.push(['Tarif dan PPh',r.jumlah===null?'Dihitung Coretax dari PTKP':(r.potong?rp(r.jumlah):'Rp0')+'<small>'+r.tarif+'</small>',0]);
   B.push(['Dokumen dasar','Jenis, nomor, dan tanggal<small>'+(hasilPPN.pkp?'Faktur Pajak dari rekanan':'Kuitansi, invoice, atau kontrak')+'</small>',1]);
   B.push(['Cara pembayaran',s.bayar==='ls'?'Mekanisme Langsung<small>Nomor SP2D wajib diisi</small>':'Mekanisme Uang Persediaan<small>Kolom SP2D dikosongkan</small>',0]);
@@ -1429,12 +1504,17 @@ function renderHasil(){
     kartuPajak(p, p.pkp?'<div class="kodebesar">Faktur Pajak kode '+k('02')+'<span class="kecil">diterbitkan rekanan</span></div>':p.nonpkp?(s.bayar==='ls'?'<div class="kodebesar">KAP-KJS '+k(KODE_PPN_NONPKP)+'<span class="kecil">dipotong pada SP2D</span></div>':'<div class="kodebesar">Kode billing '+k(KODE_PPN_NONPKP)+'<span class="kecil">disetor bendahara</span></div>'):'')+'</div>';
   /* uang */
   if(!(r.pihakLain||p.pihakLain) && r.jumlah!==null){
-    const ppnRek=p.pkp?p.jumlah:0, pph=r.potong?r.jumlah:0;
-    h+='<div class="uang"><h3>Hitungan uangnya</h3><table><tr><td>Nilai belanja (tanpa PPN)</td><td>'+rp(n)+'</td></tr>'+
-      (p.pungut?'<tr><td>PPN 11%'+(p.nonpkp?(s.bayar==='ls'?' (dipotong pada SP2D, KAP-KJS '+KODE_PPN_NONPKP+')':' (disetor bendahara dengan billing '+KODE_PPN_NONPKP+')'):' (dipungut, tidak dibayarkan ke rekanan)')+'</td><td>'+rp(p.jumlah)+'</td></tr>':'')+
+    const u=uangDari(s,r,p), pph=u.pph;
+    const lsN=s.bayar==='ls';
+    h+='<div class="uang"><h3>Hitungan uangnya</h3><table>'+
+      (u.incl?'<tr><td>Nilai kwitansi/SPJ (termasuk PPN)</td><td>'+rp(u.kw)+'</td></tr><tr><td>DPP (100/111 × nilai kwitansi)</td><td>'+rp(n)+'</td></tr>'
+       :u.lepas?'<tr><td>Nilai kwitansi/SPJ</td><td>'+rp(u.kw)+'</td></tr><tr><td>DPP (seluruh nilai; transaksi ini tidak kena PPN)</td><td>'+rp(n)+'</td></tr>'
+       :'<tr><td>Nilai belanja (DPP, tanpa PPN)</td><td>'+rp(n)+'</td></tr>')+
+      (p.pungut?'<tr><td>PPN 11%'+(p.nonpkp?(lsN?' (dipotong pada SP2D, KAP-KJS '+KODE_PPN_NONPKP+')':' (disetor bendahara dengan billing '+KODE_PPN_NONPKP+')'):' (dipungut, tidak dibayarkan ke rekanan)')+'</td><td>'+(u.incl?'− ':'')+rp(p.jumlah)+'</td></tr>'
+       :u.incl&&u.ppnKw?'<tr><td>PPN di dalam kwitansi (tidak dipungut bendahara, ikut dibayar ke rekanan)</td><td>'+rp(u.ppnKw)+'</td></tr>':'')+
       (pph?'<tr><td>'+r.nama+' (dipotong dari pembayaran'+(r.dpp!==n?'; DPP '+rp(r.dpp)+' setelah komponen dibuktikan':'')+')</td><td>− '+rp(pph)+'</td></tr>':'')+
-      '<tr class="total"><td><b>Dibayarkan ke rekanan</b></td><td>'+rp(n-pph)+'</td></tr>'+
-      '<tr class="total"><td><b>Disetor ke kas negara</b></td><td>'+rp(pph+(p.pungut?p.jumlah:0))+'</td></tr></table></div>';
+      '<tr class="total"><td><b>Dibayarkan ke rekanan</b></td><td>'+rp(u.bayar)+'</td></tr>'+
+      '<tr class="total"><td><b>Disetor ke kas negara</b></td><td>'+rp(u.setor)+'</td></tr></table></div>';
   }
   /* data bukti potong */
   if(r.bupot){
@@ -1574,7 +1654,7 @@ function salin(b){
 
 /* ---------- Keranjang belanja (Revisi 2) ---------- */
 const KUNCI_K='pemandu-instansi-keranjang-v1';
-let keranjang=(()=>{ try{ const v=JSON.parse(localStorage.getItem(KUNCI_K)||'[]'); return Array.isArray(v)?v.filter(x=>x&&x.s&&x.s.jenis&&x.s.nilai):[]; }catch(e){ return []; } })();
+let keranjang=(()=>{ try{ const v=JSON.parse(localStorage.getItem(KUNCI_K)||'[]'); return Array.isArray(v)?v.filter(x=>x&&x.s&&x.s.jenis&&(x.s.nilai||x.s.kwit)):[]; }catch(e){ return []; } })();
 let editIdx=null, pesanK='', pesanKK='', yakinKosong=false, terhapus=null;
 const elK=$('#p-keranjang');
 const CTX_K={};
@@ -1595,7 +1675,7 @@ function infoK(st,i){
   });
 }
 const namaK=x=>'Belanja '+(x.i+1);
-const judulK=x=>esc(x.ringkas.slice(0,2).join(' · '))+' · '+rp(x.st.nilai);
+const judulK=x=>esc(x.ringkas.slice(0,2).join(' · '))+' · '+rp(x.st.kwit||x.st.nilai);
 function cloneS(o){ return JSON.parse(JSON.stringify(o)); }
 function masukKeranjang(){
   const st=cloneS(s), ubah=editIdx!=null&&keranjang[editIdx];
@@ -1706,12 +1786,13 @@ function renderKeranjang(){
   }).join('')+'</ol>';
   /* hitungan uang gabungan */
   const sah=I.filter(x=>!(x.r.pihakLain||x.p.pihakLain));
-  const tPPh=sah.reduce((a,x)=>a+(x.pph||0),0), tPPN=sah.reduce((a,x)=>a+(x.ppn||0),0), tNilai=sah.reduce((a,x)=>a+x.st.nilai,0), adaNull=sah.some(x=>x.r.potong&&x.r.jumlah===null);
+  const tPPh=sah.reduce((a,x)=>a+(x.pph||0),0), tPPN=sah.reduce((a,x)=>a+(x.ppn||0),0), tNilai=sah.reduce((a,x)=>a+x.st.nilai,0), U=sah.map(x=>uangDari(x.st,x.r,x.p)), tKw=U.reduce((a,u)=>a+u.tagihan,0), tBayar=U.reduce((a,u)=>a+u.bayar,0), adaKw=U.some(u=>u.incl), adaNull=sah.some(x=>x.r.potong&&x.r.jumlah===null);
   h+='<div class="uang"><h3>Hitungan uang semua belanja</h3><table>'+
-    '<tr><td>Nilai belanja (tanpa PPN), '+sah.length+' belanja</td><td>'+rp(tNilai)+'</td></tr>'+
+    (adaKw?'<tr><td>Nilai kwitansi/SPJ, '+sah.length+' belanja</td><td>'+rp(tKw)+'</td></tr>':'')+
+    '<tr><td>DPP (tanpa PPN), '+sah.length+' belanja</td><td>'+rp(tNilai)+'</td></tr>'+
     '<tr><td>PPh dipotong'+(adaNull?' (belum termasuk PPh yang dihitung Coretax)':'')+'</td><td>'+rp(tPPh)+'</td></tr>'+
     '<tr><td>PPN dipungut/disetor bendahara</td><td>'+rp(tPPN)+'</td></tr>'+
-    '<tr class="total"><td><b>Dibayarkan ke rekanan</b></td><td>'+rp(tNilai-tPPh)+'</td></tr>'+
+    '<tr class="total"><td><b>Dibayarkan ke rekanan</b></td><td>'+rp(tBayar)+'</td></tr>'+
     '<tr class="total"><td><b>Disetor ke kas negara</b></td><td>'+rp(tPPh+tPPN)+'</td></tr></table></div>';
   /* urutan kerja gabungan */
   const sub=akun==='sub', L=[];
@@ -1845,7 +1926,7 @@ function htmlCetakPandu(id,ctx){
   const g=PANDU[id]; if(!g) return '';
   const L=g.l(ctx||{});
   return '<div class="ck-pandu"><p class="ck-pandu-j"><b>'+g.j+'</b> · '+g.jalur+' · '+L.length+' langkah</p>'+
-    L.map((x,i)=>'<figure class="ck-langkah"><img src="'+srcGbr(x[0])+'" alt="Tangkapan layar Coretax, langkah '+(i+1)+'" loading="eager" width="1334" height="750"><figcaption><span class="no">Langkah '+(i+1)+' dari '+L.length+'</span>'+x[1]+(x[2]?'<span class="anda"><b>Untuk transaksi ini.</b> '+x[2]+'</span>':'')+'</figcaption></figure>').join('')+'</div>';
+    L.map((x,i)=>'<figure class="ck-langkah"><img src="'+srcGbr(x[0])+'" alt="Tangkapan layar Coretax, langkah '+(i+1)+'" loading="eager" width="1334" height="750"><figcaption><span class="ck-kredit">taxyapper · @tax.in.talk · taxyapper.my.id</span><span class="no">Langkah '+(i+1)+' dari '+L.length+'</span>'+x[1]+(x[2]?'<span class="anda"><b>Untuk transaksi ini.</b> '+x[2]+'</span>':'')+'</figcaption></figure>').join('')+'</div>';
 }
 function gantiHtml(el,html){ const d=document.createElement('div'); d.innerHTML=html; el.replaceWith(...d.childNodes); }
 function susunCetak(mode,panel){
@@ -1869,7 +1950,7 @@ function susunCetak(mode,panel){
   $$('button.lgk',kl).forEach(b=>gantiHtml(b,'<span class="lgk">'+esc(b.textContent)+'</span>'));
   $$('[id]',kl).forEach(x=>x.removeAttribute('id')); kl.removeAttribute('id'); kl.removeAttribute('hidden');
   const tgl=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
-  return '<div class="ck-kepala"><span><b>Pemandu Pajak atas Belanja oleh Instansi Pemerintah</b><br>'+(diK?'Keranjang belanja · ':'')+(lengkap?'PDF lengkap: hasil dan panduan Coretax langkah demi langkah':'PDF ringkas: hasil dan urutan kerja')+'</span><span>Dicetak '+tgl+'</span></div>'+
+  return '<div class="ck-kepala"><span><b>Pemandu Pajak atas Belanja oleh Instansi Pemerintah</b><br>'+(diK?'Keranjang belanja · ':'')+(lengkap?'PDF lengkap: hasil dan panduan Coretax langkah demi langkah':'PDF ringkas: hasil dan urutan kerja')+'</span><span style="text-align:right"><span class="ck-merek">taxyapper · @tax.in.talk · taxyapper.my.id</span><br>Dicetak '+tgl+'</span></div>'+
     kl.outerHTML+
     '<div class="ck-kaki">Alat bantu belajar, <b>bukan aplikasi resmi DJP</b>. Hasilnya panduan, bukan keputusan resmi; periksa kembali dengan ketentuan terbaru. Butuh penjelasan? Kring Pajak 1500200 atau KPP terdekat. Disusun oleh taxyapper (@tax.in.talk) · belanjainstansi.taxyapper.my.id</div>';
 }
@@ -2095,7 +2176,7 @@ const CARA=[
  ['revit','Pos dana revitalisasi sekolah',['cm02'],
   '<p>Untuk bendahara sekolah negeri penerima bantuan revitalisasi. Setelah memilih pos ini muncul:</p><ul><li>Kotak biru untuk <b>sekolah swasta</b>: panduannya ada di <a href="'+SWASTA_URL+'" target="_blank" rel="noopener">potputbadan.taxyapper.my.id</a>.</li><li>Kotak merah: pembangunan <b>wajib swakelola</b>, tidak dikontrakkan ke pemborong.</li><li><b>Ringkasan pajak per jenis belanja</b> (klik untuk membuka).</li><li>Pilihan jenis belanja revitalisasi: bahan bangunan, upah tukang, sewa alat, tenaga ahli, panitia P2SP, atau jasa badan usaha.</li></ul><p>Sebagian jawaban terisi otomatis. Cara bayar ditanyakan dengan bahasa sekolah: <b>bendahara sekolah membayar langsung</b> atau <b>lewat SIPLah</b>, lalu cara sekolah <b>menyetor pajaknya</b> (billing deposit atau billing dari SPT Masa). Di hasil, sekolah negeri memilih <b>Opsi A</b>.</p>'],
  ['data','Lengkapi data belanja',['cm03'],
-  '<p>Jawab pertanyaan dari atas ke bawah. Pertanyaan berikutnya muncul setelah yang sebelumnya dijawab.</p><ul><li><b>Siapa yang menerima pembayaran</b>: orang pribadi atau badan.</li><li><b>Cara bayar</b>: LS (SP2D), Uang Persediaan (UP), Kartu Kredit Pemerintah, atau INAPROC/marketplace pengadaan.</li><li>Untuk UP: setor dengan <b>billing deposit</b> atau lewat <b>SPT Masa</b>.</li><li><b>Nilai sebelum PPN</b> (DPP). Ketik angkanya atau pakai tombol nilai cepat.</li></ul><p>Klik <b>Lanjut ke PPh →</b>. Kotak 1–4 di atas menunjukkan posisi Anda dan bisa diklik untuk kembali.</p>'],
+  '<p>Jawab pertanyaan dari atas ke bawah. Pertanyaan berikutnya muncul setelah yang sebelumnya dijawab.</p><ul><li><b>Siapa yang menerima pembayaran</b>: orang pribadi atau badan.</li><li><b>Cara bayar</b>: LS (SP2D), Uang Persediaan (UP), Kartu Kredit Pemerintah, atau INAPROC/marketplace pengadaan.</li><li>Untuk UP: setor dengan <b>billing deposit</b> atau lewat <b>SPT Masa</b>.</li><li><b>Nilai kwitansi atau SPJ</b>. Bawaannya dianggap sudah termasuk PPN; DPP dan PPN dipisahkan otomatis. Centang <b>Kwitansi ini tanpa PPN</b> bila nilainya belum memuat PPN.</li></ul><p>Klik <b>Lanjut ke PPh →</b>. Kotak 1–4 di atas menunjukkan posisi Anda dan bisa diklik untuk kembali.</p>'],
  ['pph','Jawab pertanyaan PPh',['cm04'],
   '<p>Hanya pertanyaan yang memengaruhi PPh yang muncul, misalnya:</p><ul><li>Barang yang dikecualikan dari PPh 22 (BBM, listrik, air, dana BOS).</li><li>Dokumen rekanan: <b>SKET</b> PPh Final UMKM 0,5% atau <b>SKB</b>.</li><li>Jenis jasa dan rincian komponen tagihan untuk PPh 23.</li><li>Status penerima untuk PPh 21: pemberi jasa, pegawai tidak tetap, peserta kegiatan, atau PNS.</li></ul><p>Putusan PPh langsung tampil di bawahnya: pasal, tarif, jumlah, dan kode objek pajak.</p>'],
  ['ppn','Jawab pertanyaan PPN',['cm05'],
@@ -2144,6 +2225,27 @@ renderPemandu(); renderCara(); renderKode(); renderKontak();
 { const h=location.hash.slice(1); if(TAB.includes(h)) bukaTab(h,false); }
 }
 if(typeof module!=='undefined') module.exports={langkahBp21,akhirSpt,langkahBppu,ppn21,hitungPPh,hitungPPN,daftarA,daftarB,daftarC,terjawab,lengkap,PANDU,KODE_SEMUA,SALINDIA,htmlSalindia};
+
+/* ---------- Catatan versi (Versi 2.1) ---------- */
+{
+const LOG_VERSI=[
+ ['2.1','14 Des 2026',['Nilai belanja diisi sesuai kwitansi atau SPJ dan secara bawaan dianggap sudah termasuk PPN. DPP dan PPN dipisahkan otomatis (DPP = 100/111 × nilai kwitansi).','Centang “Kwitansi ini tanpa PPN” bila nilainya belum memuat PPN; nilai yang diketik langsung menjadi DPP.','Honor, upah, hadiah, dan transaksi yang tidak kena PPN otomatis memakai seluruh nilai kwitansi sebagai DPP.','Hitungan uang merinci nilai kwitansi, DPP, PPN, PPh, uang yang dibayarkan ke rekanan, dan yang disetor ke kas negara.','Rumus pada kartu PPh dan PPN menampilkan angka DPP yang dipakai, misalnya “11% × Rp4.504.505 (DPP)”, bukan lagi kata “harga”.','Label versi dengan catatan versi ini.','PDF (ringkas dan lengkap) memuat kredit taxyapper, @tax.in.talk, dan taxyapper.my.id di setiap halaman dan di setiap gambar langkah panduan, plus nomor halaman.']],
+ ['2.0','10–11 Des 2026',['Dana revitalisasi sekolah menjadi pos sendiri di langkah “Ceritakan belanjanya” (swakelola, tanpa PPh Final jasa konstruksi).','Tab “Cara menggunakan”; tab Petunjuk Coretax dan Dasar hukum dilepas.','Tampilan baru bergaya taxyapper.','Formulir “Kirim pesan langsung” di tab Hubungi saya.']],
+ ['1.x','',['Keranjang belanja untuk beberapa belanja sekaligus.','Simpan hasil sebagai PDF ringkas atau lengkap.','Rincian potongan SP2D dengan KAP-KJS.']]
+];
+const vb=document.getElementById('versi-btn'), cv=document.getElementById('catatan-versi');
+if(vb&&cv){
+  cv.innerHTML='<div class="cv-kepala"><h2>Catatan versi</h2><button type="button" class="cv-tutup" aria-label="Tutup catatan versi">×</button></div>'+
+    LOG_VERSI.map(v=>'<section><h3>Versi '+v[0]+(v[1]?' <small>'+v[1]+'</small>':'')+'</h3><ul>'+v[2].map(x=>'<li>'+x+'</li>').join('')+'</ul></section>').join('');
+  const letak=()=>{ const r=vb.getBoundingClientRect(), w=cv.offsetWidth; cv.style.top=(r.bottom+window.scrollY+8)+'px'; cv.style.left=(Math.max(12,Math.min(r.left,document.documentElement.clientWidth-w-12))+window.scrollX)+'px'; };
+  const buka=b=>{ cv.hidden=!b; vb.setAttribute('aria-expanded',String(b)); if(b){ letak(); cv.querySelector('.cv-tutup').focus(); } };
+  vb.addEventListener('click',e=>{ e.stopPropagation(); buka(cv.hidden); });
+  cv.addEventListener('click',e=>{ if(e.target.closest('.cv-tutup')){ buka(false); vb.focus(); } });
+  document.addEventListener('click',e=>{ if(!cv.hidden && !cv.contains(e.target) && e.target!==vb) buka(false); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !cv.hidden){ buka(false); vb.focus(); } });
+  window.addEventListener('resize',()=>{ if(!cv.hidden) letak(); });
+}
+}
 </script>
 </body>
 </html>
