@@ -663,6 +663,23 @@ table.revit-tabel td{line-height:1.45}
   .k-bar{margin-left:56px}
 }
 @media print{.mode-p,.k-bar,.k-aksi{display:none!important}}
+.k-nilai-mode{display:inline-flex;flex-wrap:wrap;border:2px solid var(--tinta);border-radius:10px;overflow:hidden;margin:0 0 8px}
+.k-nilai-mode button{border:0;background:#fff;color:var(--tinta);padding:6px 11px;font:700 .86rem var(--teks);cursor:pointer}
+.k-nilai-mode button+button{border-left:2px solid var(--tinta)}
+.k-nilai-mode button[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.k-mundur{margin:6px 0 0;font-size:.95rem}
+.k-catat-mundur{margin:8px 0 12px!important}
+.bagikan-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;margin:12px 0;padding:12px 14px;border:2px dashed var(--tinta);border-radius:12px;background:#fff}
+.bagikan-panel h3{font-size:1.08rem;margin:0}
+.bagikan-panel p{margin:4px 0 0}
+.bagikan-panel .cari{max-width:none;font:.85rem var(--kode)}
+.bg-qr{display:grid;justify-items:center;gap:4px;width:190px}
+.bg-qr svg{width:180px;height:180px;display:block}
+.k-hasil .bagikan-panel{grid-template-columns:1fr}.k-hasil .bg-qr{width:100%}
+@media(max-width:560px){.bagikan-panel{grid-template-columns:1fr}.bg-qr{width:100%}}
+.dk-ket{width:100%;margin:6px 0 2px;border:1.5px dashed var(--tinta-2);border-radius:8px;padding:6px 9px;font:inherit;font-size:.9rem;background:#fff;color:var(--tinta)}
+@media print{.bagikan-panel{display:none!important}.dk-ket{border:0;padding:0}}
+
 
 </style>
 </head>
@@ -1508,7 +1525,7 @@ function renderPemandu(fokus){
   elP.innerHTML=h; cekUlangi();
   if(fokus){ const el=$('#q-'+fokus)||$('.putus',elP); if(el) el.scrollIntoView({block:'nearest',behavior:'smooth'}); }
 }
-function setNilai(v){ s.kwit=v>0?v:undefined; if(!s.kwit) s.nilai=undefined; sinkronNilai(s); const i=$('#info-dpp'); if(i) i.innerHTML=teksDpp(s); const b=$('#lanjut'); if(b) b.disabled=!tahapLengkap(tahap); $$('.tahap button',elP).forEach((x,i)=>x.disabled=!bolehKe(i)); }
+function setNilai(v){ delete s.modeBersih; delete s.bersih; s.kwit=v>0?v:undefined; if(!s.kwit) s.nilai=undefined; sinkronNilai(s); const i=$('#info-dpp'); if(i) i.innerHTML=teksDpp(s); const b=$('#lanjut'); if(b) b.disabled=!tahapLengkap(tahap); $$('.tahap button',elP).forEach((x,i)=>x.disabled=!bolehKe(i)); }
 
 elP.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
@@ -1538,7 +1555,8 @@ elP.addEventListener('change',e=>{
 });
 elP.addEventListener('input',e=>{
   if(e.target.id==='in-nilai'){ const v=parseInt(e.target.value.replace(/\D/g,''),10)||0; e.target.value=v?v.toLocaleString('id-ID'):''; setNilai(v); }
-  if(e.target.id==='kf-nilai'){ const v=parseInt(e.target.value.replace(/\D/g,''),10)||0; s.kwit=v>0?v:undefined; if(!s.kwit) s.nilai=undefined; renderKalk('kf-nilai'); }
+  if(e.target.id==='kf-nilai'){ delete s.modeBersih; delete s.bersih; const v=parseInt(e.target.value.replace(/\D/g,''),10)||0; s.kwit=v>0?v:undefined; if(!s.kwit) s.nilai=undefined; renderKalk('kf-nilai'); }
+  if(e.target.id==='kf-bersih'){ const v=parseInt(e.target.value.replace(/\D/g,''),10)||0; s.bersih=v>0?v:undefined; renderKalk('kf-bersih'); }
   if(e.target.id==='kf-nkomp'){ const v=parseInt(e.target.value.replace(/\D/g,''),10)||0; s.nkomp=v>0?v:undefined; renderKalk('kf-nkomp'); }
   if(e.target.id==='in-nkomp'){ const v=parseInt(e.target.value.replace(/\D/g,''),10)||0; e.target.value=v?v.toLocaleString('id-ID'):''; s.nkomp=v>0?v:undefined; segarKomp(); }
   if(e.target.id==='in-ppnk'){ cariPpnk=e.target.value; $('#hasil-ppnk').innerHTML=htmlCariPpnk(cariPpnk); }
@@ -1576,7 +1594,12 @@ function fieldK(id){
   let h='<div class="k-f'+(lebar?' lebar':'')+(terjawab(id,s)?'':' kosong')+'" id="kq-'+id+'"><div class="k-lbl"><label for="kf-'+id+'">'+(LK[id]||Q[id].t)+(id==='nilai'?' <span class="dpp-lbl">'+(s.tanpaPpn?'Tanpa PPN':'Termasuk PPN')+'</span>':'')+'</label>'+
     (bt?'<details class="k-info"><summary title="Penjelasan" aria-label="Penjelasan">?</summary><div>'+bt+'</div></details>':'')+'</div>';
   if(id==='nilai'){
-    h+='<div class="rupiah"><span class="kotak">Rp<input id="kf-nilai" inputmode="numeric" autocomplete="off" value="'+(s.kwit?s.kwit.toLocaleString('id-ID'):'')+'" placeholder="0"></span></div>'+
+    const mb=!!s.modeBersih;
+    h+='<div class="k-nilai-mode" role="group" aria-label="Yang Anda ketahui"><button data-kalk="nilai-kw" aria-pressed="'+!mb+'">Nilai kwitansi</button><button data-kalk="nilai-bersih" aria-pressed="'+mb+'">Hitung mundur dari uang bersih</button></div>'+
+      (mb?'<div class="rupiah"><span class="kotak">Rp<input id="kf-bersih" inputmode="numeric" autocomplete="off" aria-label="Uang bersih yang harus diterima rekanan" value="'+(s.bersih?s.bersih.toLocaleString('id-ID'):'')+'" placeholder="0"></span></div>'+
+        '<p class="k-ket">Ketik uang bersih yang harus diterima rekanan atau penerima honor. Nilai kwitansi dicari otomatis setelah PPh dan PPN diperhitungkan.</p>'+
+        (s.kwit>0?'<p class="k-mundur">Nilai kwitansi/SPJ yang dibuat: <b>'+rp(s.kwit)+'</b></p>':'')
+       :'<div class="rupiah"><span class="kotak">Rp<input id="kf-nilai" inputmode="numeric" autocomplete="off" value="'+(s.kwit?s.kwit.toLocaleString('id-ID'):'')+'" placeholder="0"></span></div>')+
       (s.jenis==='undian'?'':'<label class="cek-ppn"><input type="checkbox" id="kf-tanpappn"'+(s.tanpaPpn?' checked':'')+'><span><b>Kwitansi ini tanpa PPN</b><small>Centang bila nilai belum memuat PPN; nilai ini dipakai sebagai DPP.</small></span></label>')+
       '<p class="info-dpp">'+teksDpp(s)+'</p>';
   }else if(id==='nkomp'){
@@ -1608,6 +1631,7 @@ function fieldPos(){
 }
 function grupK(no,judul,ket,isi){ return '<fieldset class="k-grup"><legend><span>'+no+'</span>'+judul+'</legend>'+(ket?'<p class="kecil k-grup-ket">'+ket+'</p>':'')+'<div class="k-isi">'+isi+'</div></fieldset>'; }
 function statusKalk(){
+  if(s.modeBersih){ const k=cariKwit(s); s.kwit=k; if(!k) s.nilai=undefined; }
   sinkronNilai(s);
   const okPos=!(s.pos==='revit'&&!s.revit), A=okPos?daftarA(s):[], okA=okPos&&lengkap(A,s);
   const B=okA?daftarB(s):[], okB=okA&&lengkap(B,s), C=okB?daftarC(s):[], okC=okB&&lengkap(C,s);
@@ -1620,11 +1644,13 @@ function htmlHasilKalk(st){
     return '<div class="k-kosong"><h3>Hasil</h3><p>Hasil langsung muncul di sini setelah semua kolom terisi.</p>'+(nm.length?'<p class="kecil"><b>Belum diisi:</b> '+nm.map(esc).join(', ')+(st.okB?'':'. Kolom berikutnya bisa muncul setelah ini terisi')+'.</p>':'')+'</div>';
   }
   const r=hasilPPh=hitungPPh(s), p=hasilPPN=hitungPPN(s);
-  return '<h3 class="k-judul-hasil">Hasil</h3>'+
+  let mundur='';
+  if(s.modeBersih&&s.bersih>0&&!(r.pihakLain||p.pihakLain)&&r.jumlah!==null){ const u=uangDari(s,r,p), sel=u.bayar-s.bersih; mundur='<p class="catat pusat k-catat-mundur"><b>Hitung mundur:</b> supaya rekanan menerima bersih '+rp(s.bersih)+', buat kwitansi/SPJ senilai <b>'+rp(s.kwit)+'</b>.'+(sel>0?' Yang diterima menjadi '+rp(u.bayar)+' (selisih pembulatan '+rp(sel)+').':'')+'</p>'; }
+  return '<h3 class="k-judul-hasil">Hasil</h3>'+mundur+
     htmlDuaKartu(r,p)+htmlUang(r,p)+
     '<div class="k-aksi"><button class="btn" data-kalk="pandu">Bukti potong &amp; langkah Coretax →</button>'+
     (editIdx!=null?'<button class="btn sekunder" data-k="selesai">Simpan perubahan belanja '+(editIdx+1)+'</button>':'<button class="btn sekunder" data-k="tambah">+ Masukkan ke keranjang</button>')+
-    '<button class="btn sekunder mini" data-salin>Salin ringkasan</button><button class="btn sekunder mini" data-ulang>Kosongkan</button></div>'+
+    '<button class="btn sekunder mini" data-kalk="bagikan">Bagikan kasus (tautan/QR)</button><button class="btn sekunder mini" data-salin>Salin ringkasan</button><button class="btn sekunder mini" data-ulang>Kosongkan</button></div>'+
     '<p class="kecil">Data bukti potong, urutan kerja Coretax bergambar, dan PDF ada di mode tanya jawab. Isian Anda ikut terbawa.</p>';
 }
 function htmlBarKalk(st){
@@ -1656,6 +1682,143 @@ function ubahKalk(id,v){
 function aksiKalk(a,b){
   if(a==='pandu'){ modeP='tanya'; try{ localStorage.setItem('pemandu-mode','tanya'); }catch(e){} tahap=3; renderPemandu(); keAtasTab(); return; }
   if(a==='lihat'){ const h=$('#k-hasil'); if(h) h.scrollIntoView({block:'start',behavior:'smooth'}); return; }
+  if(a==='bagikan'){ bukaBagikan(b); return; }
+  if(a==='salin-url'){ salinTeks(tautanKasus(),b,'Salin tautan'); return; }
+  if(a==='share'){ try{ navigator.share({title:'Kasus pajak belanja instansi',text:'Coba buka kasus ini di Pemandu Pajak atas Belanja Instansi Pemerintah:',url:tautanKasus()}).catch(()=>{}); }catch(e){} return; }
+  if(a==='nilai-kw'){ if(s.modeBersih){ delete s.modeBersih; delete s.bersih; } renderKalk('kf-nilai'); return; }
+  if(a==='nilai-bersih'){ if(!s.modeBersih){ s.modeBersih=true; s.bersih=undefined; s.kwit=undefined; s.nilai=undefined; } renderKalk('kf-bersih'); return; }
+}
+
+/* ---------- Bagikan kasus lewat tautan & QR (Versi 2.3) ---------- */
+const KUNCI_KASUS=['pos','revit','jenis','hadiah','ruang','rekanan','bayar','setorup','inaproc','kwit','tanpaPpn','modeBersih','bersih','kecB','dok','omzet','bentuk','komp','nkomp','jasa23','penerima','jasa21','upah','peserta','gol','kons','sbu','ppnk','ppnkP','hub21','tk','pkp'];
+const ANGKA_KASUS=['kwit','nkomp','bersih'], BOOL_KASUS=['tanpaPpn','modeBersih'];
+const URL_SITUS='https://belanjainstansi.taxyapper.my.id/';
+function kodeKasus(st,m){
+  const o={v:1,m:m==='kalk'?'k':'t'};
+  KUNCI_KASUS.forEach(k=>{ const v=st[k]; if(v!=null&&v!==''&&v!==false) o[k]=v; });
+  return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function bacaKasus(kode){
+  try{
+    let b=kode.replace(/-/g,'+').replace(/_/g,'/'); while(b.length%4) b+='=';
+    const o=JSON.parse(decodeURIComponent(escape(atob(b)))); if(!o||o.v!==1) return null;
+    const st={};
+    KUNCI_KASUS.forEach(k=>{ if(o[k]==null) return; if(ANGKA_KASUS.includes(k)){ const n=Math.round(+o[k]); if(n>0) st[k]=n; } else if(BOOL_KASUS.includes(k)) st[k]=!!o[k]; else st[k]=String(o[k]).slice(0,40); });
+    return {st,m:o.m==='k'?'kalk':'tanya'};
+  }catch(e){ return null; }
+}
+function tautanKasus(){
+  const base=/(^|\.)taxyapper\.my\.id$/.test(location.hostname)?location.origin+location.pathname:URL_SITUS;
+  return base+'#kasus-'+kodeKasus(s,modeP);
+}
+function bukaKasus(kode){
+  const x=bacaKasus(kode);
+  if(!x) pesanK='Tautan kasus tidak bisa dibaca. Silakan isi ulang belanjanya.';
+  else{
+    s=x.st; akun=null; editIdx=null; modeP=x.m; try{ localStorage.setItem('pemandu-mode',modeP); }catch(e){}
+    sinkronNilai(s); tahap=bolehKe(3)?3:[0,1,2].find(i=>!bolehKe(i+1));
+    pesanK='<b>Kasus dibuka dari tautan yang dibagikan.</b> Periksa isiannya; Anda bebas mengubahnya.';
+  }
+  bukaTab('pemandu',false); renderPemandu();
+  try{ history.replaceState(null,'','#pemandu'); }catch(e){}
+}
+let qrMuat=null;
+function muatQR(){
+  if(window.qrcode) return Promise.resolve();
+  if(!qrMuat) qrMuat=new Promise((ok,no)=>{ const sc=document.createElement('script'); sc.src='js/qrcode.js'; sc.onload=ok; sc.onerror=()=>{ qrMuat=null; no(); }; document.head.appendChild(sc); });
+  return qrMuat;
+}
+function bukaBagikan(b){
+  const ada=$('#panel-bagikan',elP); if(ada){ ada.remove(); return; }
+  const url=tautanKasus(), d=document.createElement('div');
+  d.className='bagikan-panel'; d.id='panel-bagikan';
+  d.innerHTML='<div class="bg-teks"><h3>Bagikan kasus ini</h3><p class="kecil">Siapa pun yang membuka tautan ini langsung melihat isian dan hasil yang sama. Cocok untuk menjawab pertanyaan bendahara atau ditayangkan di kelas. Tautan hanya memuat isian belanja, tanpa data pribadi.</p>'+
+    '<input class="cari" id="bg-url" readonly value="'+esc(url)+'" aria-label="Tautan kasus">'+
+    '<div class="k-aksi"><button class="btn mini" data-kalk="salin-url">Salin tautan</button>'+(navigator.share?'<button class="btn sekunder mini" data-kalk="share">Bagikan…</button>':'')+'<button class="btn sekunder mini" data-kalk="bagikan">Tutup</button></div></div>'+
+    '<div class="bg-qr" id="bg-qr"><span class="kecil">Menyiapkan QR…</span></div>';
+  const tempat=b.closest('.k-aksi')||b.closest('.lembar-judul');
+  tempat.after(d);
+  muatQR().then(()=>{ const q=qrcode(0,'L'); q.addData(url); q.make(); $('#bg-qr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})+'<span class="kecil">Pindai dengan kamera HP</span>'; })
+    .catch(()=>{ const e=$('#bg-qr'); if(e) e.innerHTML='<span class="kecil">QR tidak bisa dimuat. Tautan di samping tetap bisa disalin.</span>'; });
+}
+function salinTeks(t,b,label){
+  const ok=()=>{ b.textContent='Tersalin ✓'; setTimeout(()=>b.textContent=label,1800); };
+  try{ navigator.clipboard.writeText(t).then(ok,()=>{ b.textContent='Tidak bisa menyalin'; }); }catch(e){ b.textContent='Tidak bisa menyalin'; }
+}
+
+/* ---------- Hitung mundur dari uang bersih (Versi 2.3) ----------
+   Mencari nilai kwitansi terkecil yang membuat "Dibayarkan ke rekanan" >= target. */
+function bayarUntuk(st,kw){
+  const t=Object.assign({},st,{kwit:kw}); sinkronNilai(t);
+  try{ const r=hitungPPh(t), p=hitungPPN(t); if(r.pihakLain||p.pihakLain||r.jumlah===null) return kw; return uangDari(t,r,p).bayar; }catch(e){ return kw; }
+}
+function cariKwit(st){
+  const T=st.bersih; if(!(T>0)) return undefined;
+  let lo=T, hi=T;
+  while(bayarUntuk(st,hi)<T && hi<T*4) hi=Math.ceil(hi*1.3)+1;
+  if(bayarUntuk(st,hi)<T) return hi;
+  while(lo<hi){ const m=Math.floor((lo+hi)/2); if(bayarUntuk(st,m)>=T) hi=m; else lo=m+1; }
+  return lo;
+}
+
+/* ---------- Rekap keranjang ke Excel (Versi 2.3) ---------- */
+function crc32(u8){
+  let t=crc32.t; if(!t){ t=crc32.t=[]; for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1; t[n]=c>>>0; } }
+  let c=0xFFFFFFFF; for(let i=0;i<u8.length;i++) c=t[(c^u8[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0;
+}
+function zipStore(files){
+  const enc=new TextEncoder(), parts=[], cen=[]; let off=0;
+  for(const f of files){
+    const nm=enc.encode(f.name), d=enc.encode(f.data), crc=crc32(d);
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(12,0x21,true); h.setUint32(14,crc,true); h.setUint32(18,d.length,true); h.setUint32(22,d.length,true); h.setUint16(26,nm.length,true);
+    parts.push(new Uint8Array(h.buffer),nm,d);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(14,0x21,true); c.setUint32(16,crc,true); c.setUint32(20,d.length,true); c.setUint32(24,d.length,true); c.setUint16(28,nm.length,true); c.setUint32(42,off,true);
+    cen.push(new Uint8Array(c.buffer),nm); off+=30+nm.length+d.length;
+  }
+  const cs=cen.reduce((a,x)=>a+x.length,0), e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,cs,true); e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+const KOLOM_REKAP=[['No.',5],['Keterangan',24],['Uraian belanja',46],['Cara bayar',16],['Nilai kwitansi/SPJ',17,1],['DPP',16,1],['Jenis PPh',16],['Kode objek pajak',15],['Tarif dan rumus',40],['PPh',14,1],['KAP-KJS PPh',13],['PPN',26],['PPN dipungut',14,1],['KAP-KJS PPN',13],['Dibayarkan ke rekanan',18,1],['Disetor ke kas negara',18,1]];
+const LABEL_BAYAR={ls:'LS (SP2D)',up:'UP',kkp:'KKP',pihaklain:'Platform pengadaan'};
+const polos=t=>String(t==null?'':t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
+function barisRekap(){
+  const I=keranjang.map((x,i)=>infoK(x.s,i)); const R=[], T=[0,0,0,0,0,0];
+  I.forEach((x,i)=>{
+    const r=x.r,p=x.p,lain=r.pihakLain||p.pihakLain,u=lain||r.jumlah===null?null:uangDari(x.st,r,p);
+    const pph=r.potong?(r.jumlah==null?'dihitung Coretax':Math.round(r.jumlah)):0, ppn=p.pungut?Math.round(p.jumlah):0;
+    const row=[i+1,keranjang[i].ket||'',x.ringkas.join(', '),LABEL_BAYAR[x.st.bayar]||'',x.st.kwit||x.st.nilai,x.st.nilai,r.nama,r.kode||'',polos(r.tarif),pph,r.potong&&r.kode?kapPPh(r.kode):'',polos(p.cap),ppn,p.pkp?KODE_PPN_DN:p.nonpkp?KODE_PPN_NONPKP:'',u?u.bayar:'',u?u.setor:''];
+    [4,5,9,12,14,15].forEach((c,j)=>{ if(typeof row[c]==='number') T[j]+=row[c]; });
+    R.push(row);
+  });
+  const tot=['','Jumlah','','',T[0],T[1],'','','',T[2],'','',T[3],'',T[4],T[5]];
+  return {R,tot};
+}
+function xmlEsc(t){ return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function unduhExcel(){
+  const {R,tot}=barisRekap(), kol=n=>{ let s2=''; n++; while(n){ const m=(n-1)%26; s2=String.fromCharCode(65+m)+s2; n=Math.floor((n-1)/26); } return s2; };
+  const sel=(v,c,r,tebal)=>{ const ref=kol(c)+r; if(typeof v==='number') return '<c r="'+ref+'" s="'+(tebal?3:1)+'"><v>'+v+'</v></c>'; if(v==='') return ''; return '<c r="'+ref+'" t="inlineStr" s="'+(tebal?2:4)+'"><is><t xml:space="preserve">'+xmlEsc(v)+'</t></is></c>'; };
+  const baris=(arr,r,tebal)=>'<row r="'+r+'">'+arr.map((v,c)=>sel(v,c,r,tebal)).join('')+'</row>';
+  const judul=[['Rekap pajak keranjang belanja · Pemandu Pajak atas Belanja Instansi Pemerintah (taxyapper)'],['Dibuat '+new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+'. Alat bantu belajar, bukan aplikasi resmi DJP. Periksa kembali sebelum dipakai.']];
+  const rows=baris(judul[0],1,true)+baris(judul[1],2,false)+baris(KOLOM_REKAP.map(k=>k[0]),4,true)+R.map((x,i)=>baris(x,5+i,false)).join('')+baris(tot,5+R.length,true);
+  const sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+KOLOM_REKAP.map((k,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+k[1]+'" customWidth="1"/>').join('')+'</cols><sheetData>'+rows+'</sheetData></worksheet>';
+  const styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="3" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="3" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyNumberFormat="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs></styleSheet>';
+  const blob=zipStore([
+    {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
+    {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+    {name:'xl/workbook.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Rekap pajak" sheetId="1" r:id="rId1"/></sheets></workbook>'},
+    {name:'xl/_rels/workbook.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+    {name:'xl/worksheets/sheet1.xml',data:sheet},
+    {name:'xl/styles.xml',data:styles}]);
+  const a=document.createElement('a'), u=URL.createObjectURL(blob);
+  a.href=u; a.download='Rekap pajak keranjang belanja '+new Date().toLocaleDateString('sv')+'.xlsx'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),4000);
+}
+function salinTabel(b){
+  const {R,tot}=barisRekap(), sel=v=>String(v).replace(/[\t\n]/g,' ');
+  salinTeks([KOLOM_REKAP.map(k=>k[0])].concat(R,[tot]).map(r=>r.map(sel).join('\t')).join('\n'),b,'Salin tabel');
 }
 
 /* ---------- Hasil ---------- */
@@ -1713,7 +1876,7 @@ function renderHasil(){
   const r=hasilPPh=hitungPPh(s), p=hasilPPN=hitungPPN(s), n=s.nilai;
   let h=htmlTahap();
   h+='<div class="lembar-judul"><div><h2>Aspek Perpajakan atas Belanja</h2><ul class="ringkas ringkas-layar">'+ringkasJawaban().map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
-     '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sekunder mini" data-tahap="0">Ubah jawaban</button><button class="btn sekunder mini" data-ulang>Belanja baru</button><button class="btn sekunder mini lompat" data-lompat="urutan">Urutan kerja ↓</button></div></div>';
+     '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sekunder mini" data-tahap="0">Ubah jawaban</button><button class="btn sekunder mini" data-ulang>Belanja baru</button><button class="btn sekunder mini" data-kalk="bagikan">Bagikan kasus</button><button class="btn sekunder mini lompat" data-lompat="urutan">Urutan kerja ↓</button></div></div>';
   h+=htmlDuaKartu(r,p)+htmlUang(r,p);
   /* data bukti potong */
   if(r.bupot){
@@ -1878,7 +2041,7 @@ const judulK=x=>esc(x.ringkas.slice(0,2).join(' · '))+' · '+rp(x.st.kwit||x.st
 function cloneS(o){ return JSON.parse(JSON.stringify(o)); }
 function masukKeranjang(){
   const st=cloneS(s), ubah=editIdx!=null&&keranjang[editIdx];
-  if(ubah) keranjang[editIdx]={s:st}; else keranjang.push({s:st});
+  if(ubah) keranjang[editIdx]=Object.assign({},keranjang[editIdx],{s:st}); else keranjang.push({s:st});
   const no=ubah?editIdx+1:keranjang.length; editIdx=null; simpanK(); return {ubah:!!ubah,no};
 }
 function bannerK(){
@@ -1968,7 +2131,7 @@ function renderKeranjang(){
   for(const k0 in CTX_K) delete CTX_K[k0];
   const I=keranjang.map((x,i)=>infoK(x.s,i));
   let h='<div class="lembar-judul"><div><h2>Keranjang belanja</h2><p class="kecil" style="margin:4px 0 0">Belanja yang diproses di Coretax pada <b>masa pajak yang sama</b>. Panduannya disusun sekaligus dan dikelompokkan per SPT Masa.</p></div>'+
-    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sekunder mini" data-k="baru">+ Catat belanja lain</button>'+(I.length?'<button class="btn sekunder mini" data-k="salin">Salin ringkasan</button><button class="btn sekunder mini'+(yakinKosong?' bahaya':'')+'" data-k="kosong">'+(yakinKosong?'Yakin? Klik lagi untuk mengosongkan':'Kosongkan keranjang')+'</button>':'')+'</div></div>';
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sekunder mini" data-k="baru">+ Catat belanja lain</button>'+(I.length?'<button class="btn sekunder mini" data-k="salin">Salin ringkasan</button><button class="btn sekunder mini" data-k="excel">Unduh Excel</button><button class="btn sekunder mini" data-k="tabel">Salin tabel</button><button class="btn sekunder mini'+(yakinKosong?' bahaya':'')+'" data-k="kosong">'+(yakinKosong?'Yakin? Klik lagi untuk mengosongkan':'Kosongkan keranjang')+'</button>':'')+'</div></div>';
   if(pesanKK){ h+='<div class="pesan-k">'+pesanKK+'</div>'; pesanKK=''; }
   if(!I.length){
     h+='<section class="bagian"><h3>Keranjang masih kosong</h3><p>Isi Pemandu sampai hasil, lalu pilih <b>+ Masukkan ke keranjang</b>. Cocok bila ada beberapa belanja dalam satu masa pajak: panduan Coretax untuk semuanya disusun sekaligus, dikelompokkan per SPT Masa.</p><button class="btn" data-k="baru">Mulai catat belanja</button></section>';
@@ -1978,6 +2141,7 @@ function renderKeranjang(){
   h+='<ol class="daftar-k">'+I.map(x=>{
     const r=x.r,p=x.p;
     return '<li><div class="dk-atas"><b>'+namaK(x)+'</b><span>'+judulK(x)+'</span></div>'+
+      '<input class="dk-ket" data-ket="'+x.i+'" maxlength="120" value="'+esc(keranjang[x.i].ket||'')+'" placeholder="Keterangan, misalnya nama rekanan atau nomor kwitansi (ikut ke Excel)" aria-label="Keterangan belanja '+(x.i+1)+'">'+
       '<div class="dk-pajak"><span style="--w:'+WARNA[r.k]+'"><i>'+r.nama+'</i>'+(r.kode?'<span class="kode">'+r.kode+'</span>':'')+'<b>'+(r.jumlah===null?'dihitung Coretax':r.jumlah?rp(r.jumlah):r.cap)+'</b></span>'+
       '<span style="--w:'+WARNA[p.k]+'"><i>'+p.nama+'</i><b>'+(p.jumlah?rp(p.jumlah):p.cap)+'</b>'+(p.pkp?'<small>Faktur 02</small>':p.nonpkp?'<small>'+(x.st.bayar==='ls'?'potong SP2D ':'billing ')+KODE_PPN_NONPKP+'</small>':'')+'</span></div>'+
       (r.cariKode?'<p class="peringatan">Kode objek pajak masih 24-104-xx: klik Ubah, lalu pilih jenis jasanya.</p>':'')+
@@ -2079,6 +2243,8 @@ function aksiK(a,b){
   if(a==='urung'){ if(terhapus){ keranjang.splice(Math.min(terhapus.i,keranjang.length),0,terhapus.x); terhapus=null; simpanK(); pesanKK='Belanja dikembalikan ke keranjang.'; } renderKeranjang(); return; }
   if(a==='kosong'){ if(!yakinKosong){ yakinKosong=true; renderKeranjang(); return; } yakinKosong=false; keranjang=[]; editIdx=null; simpanK(); pesanKK='Keranjang dikosongkan.'; renderKeranjang(); return; }
   if(a==='salin'){ salinK(b); return; }
+  if(a==='excel'){ unduhExcel(); return; }
+  if(a==='tabel'){ salinTabel(b); return; }
 }
 function bukaK(b){
   const w=b.nextElementSibling, buka=b.getAttribute('aria-expanded')!=='true', c=CTX_K[b.dataset.bukak];
@@ -2096,6 +2262,7 @@ function lompatK(b){
   const isi=w.closest('.lipat-isi'); if(isi&&isi.hidden){ const bt=isi.previousElementSibling; if(bt) lipatKlik(bt); }
   tampilLangkah(el,+b.dataset.n); el.scrollIntoView({block:'start',behavior:'smooth'});
 }
+elK.addEventListener('input',e=>{ const i=e.target.dataset.ket; if(i!=null&&keranjang[+i]){ keranjang[+i].ket=e.target.value.slice(0,120); e.target.setAttribute('value',keranjang[+i].ket); simpanK(); } });
 elK.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
   if(b.dataset.k){ aksiK(b.dataset.k,b); return; }
@@ -2145,7 +2312,7 @@ function susunCetak(mode,panel){
   $$('.akun-pilih',kl).forEach(x=>{ const t=$('button[aria-pressed="true"] b',x); gantiHtml(x,'<div class="ck-akun"><b>Akun Coretax:</b> '+(t?t.textContent:'belum dipilih')+'</div>'); });
   $$('details',kl).forEach(d=>d.open=true);
   $$('img',kl).forEach(i=>i.setAttribute('loading','eager'));
-  $$('.mode-p,.tahap,.tanya-lain,.navbawah,.dk-aksi,.pesan-k,.kotak-pdf,.bupot .kaki,.akun-tunggu,[data-lompat],[data-tahap],[data-ulang],[data-salin],[data-k],[data-lipat]',kl).forEach(x=>x.remove());
+  $$('.mode-p,.bagikan-panel,[data-kalk],.tahap,.tanya-lain,.navbawah,.dk-aksi,.pesan-k,.kotak-pdf,.bupot .kaki,.akun-tunggu,[data-lompat],[data-tahap],[data-ulang],[data-salin],[data-k],[data-lipat]',kl).forEach(x=>x.remove());
   $$('button.lgk',kl).forEach(b=>gantiHtml(b,'<span class="lgk">'+esc(b.textContent)+'</span>'));
   $$('[id]',kl).forEach(x=>x.removeAttribute('id')); kl.removeAttribute('id'); kl.removeAttribute('hidden');
   const tgl=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
@@ -2376,7 +2543,7 @@ const CARA=[
  ['mode','Pilih mode: tanya jawab atau kalkulator',[],
   '<p>Di bagian paling atas tab <b>Pemandu</b> ada dua tombol. Pilih salah satu; browser mengingat pilihan terakhir Anda.</p><ul><li><b>Tanya jawab</b>: pertanyaan muncul satu per satu (Data belanja → PPh → PPN → Hasil). Cocok untuk yang baru belajar, kasus yang belum yakin, atau bila perlu <b>data bukti potong, urutan kerja Coretax bergambar, dan PDF</b>.</li><li><b>Kalkulator</b>: semua isian dalam satu lembar, hasil PPh, PPN, dan hitungan uang langsung tampil. Cocok untuk yang sudah paham alurnya dan hanya perlu angka dengan cepat, misalnya saat menyusun SPJ atau mengecek potongan SP2D.</li></ul><p>Hitungan kedua mode sama persis. Isian ikut terbawa saat berpindah mode, jadi Anda bisa menghitung di kalkulator lalu membuka panduan Coretax di mode tanya jawab. Mode kalkulator dijelaskan di langkah 2; langkah 3 dan seterusnya menjelaskan mode tanya jawab.</p>'],
  ['kalk','Mode kalkulator: satu lembar',[],
-  '<p>Sudah paham alurnya dan hanya perlu angka? Di atas tab <b>Pemandu</b>, pilih <b>Kalkulator</b>.</p><ul><li>Semua isian tampil dalam satu lembar: <b>Data belanja</b>, <b>PPh</b>, dan <b>PPN</b>. Kolom yang relevan muncul otomatis sesuai jawaban.</li><li>Isi dari atas ke bawah. Kolom yang belum diisi ditandai garis putus-putus. Tanda <b>?</b> membuka penjelasan.</li><li>Hasil langsung tampil: kartu PPh dan PPN, kode bukti potong, dan <b>hitungan uangnya</b>. Di HP, bilah ringkas di bawah layar menunjukkan PPh, PPN, dan jumlah disetor.</li><li>Dari hasil: <b>Masukkan ke keranjang</b>, <b>Salin ringkasan</b>, atau <b>Bukti potong &amp; langkah Coretax →</b> untuk membuka hasil lengkap di mode tanya jawab.</li></ul><p class="kecil">Hitungan kalkulator dan tanya jawab sama persis. Isian ikut terbawa saat berpindah mode.</p>'],
+  '<p>Sudah paham alurnya dan hanya perlu angka? Di atas tab <b>Pemandu</b>, pilih <b>Kalkulator</b>.</p><ul><li>Semua isian tampil dalam satu lembar: <b>Data belanja</b>, <b>PPh</b>, dan <b>PPN</b>. Kolom yang relevan muncul otomatis sesuai jawaban.</li><li>Isi dari atas ke bawah. Kolom yang belum diisi ditandai garis putus-putus. Tanda <b>?</b> membuka penjelasan.</li><li>Hasil langsung tampil: kartu PPh dan PPN, kode bukti potong, dan <b>hitungan uangnya</b>. Di HP, bilah ringkas di bawah layar menunjukkan PPh, PPN, dan jumlah disetor.</li><li><b>Hitung mundur</b>: pada kolom nilai, pilih <b>Hitung mundur dari uang bersih</b>, lalu ketik uang bersih yang harus diterima rekanan (misalnya honor narasumber bersih Rp1 juta). Nilai kwitansi/SPJ yang harus dibuat dicari otomatis.</li><li>Dari hasil: <b>Masukkan ke keranjang</b>, <b>Bagikan kasus</b> (tautan atau QR, isian dan hasil ikut terbuka di HP orang lain), <b>Salin ringkasan</b>, atau <b>Bukti potong &amp; langkah Coretax →</b> untuk membuka hasil lengkap di mode tanya jawab.</li></ul><p class="kecil">Hitungan kalkulator dan tanya jawab sama persis. Isian ikut terbawa saat berpindah mode.</p>'],
  ['pos','Pilih pos dan jenis belanja',['cm01'],
   '<p>Mulai di tab <b>Pemandu</b>. Pertanyaan pertama: belanja ini dibiayai dari pos apa.</p><ul><li><b>Belanja instansi pada umumnya</b> untuk belanja APBN/APBD, BLUD, dan belanja rutin.</li><li><b>Dana revitalisasi sekolah negeri</b> punya alur sendiri (langkah 2).</li></ul><p>Lalu pilih jenis belanjanya: barang, jasa, sewa, jasa konstruksi, atau hadiah. Satu tagihan berisi barang dan jasa sekaligus? Jalankan pemandu untuk tiap bagian.</p><p class="kecil">Gaji dan penghasilan pegawai tetap tidak dibahas di pemandu ini.</p>'],
  ['revit','Pos dana revitalisasi sekolah',['cm02'],
@@ -2396,7 +2563,7 @@ const CARA=[
  ['gambar','Buka panduan bergambar',['cm09'],
   '<p>Klik <b>Lihat panduan bergambar</b> pada langkah yang ingin diikuti. Pindah langkah dengan <b>Berikutnya →</b>, <b>← Sebelumnya</b>, atau tombol nomor langkah. Kotak <b>Untuk transaksi ini</b> berisi isian sesuai belanja Anda.</p><p><b>Ketuk gambar</b> untuk melihat layar penuh. Perbesar dengan tombol + −, cubit di HP, atau ketuk dua kali.</p>'],
  ['keranjang','Lebih dari satu belanja: keranjang',['cm11','cm12'],
-  '<p>Di hasil ada kotak <b>Ada belanja lain pada masa pajak ini?</b></p><ul><li><b>Masukkan ke keranjang, catat belanja lain</b>: belanja ini disimpan dan Anda mulai mengisi belanja berikutnya.</li><li><b>Sudah semua</b>: buka tab <b>Keranjang belanja</b>.</li></ul><p>Di keranjang ada daftar belanja (Ubah, Hapus, Urungkan), hitungan uang semua belanja, dan <b>urutan kerja gabungan</b> yang dikelompokkan per SPT Masa: bukti potong dibuat satu per satu lalu diterbitkan sekaligus. Ada juga tombol <b>Salin ringkasan</b> dan <b>Kosongkan</b> (klik dua kali). Isi keranjang tersimpan di browser ini.</p>'],
+  '<p>Di hasil ada kotak <b>Ada belanja lain pada masa pajak ini?</b></p><ul><li><b>Masukkan ke keranjang, catat belanja lain</b>: belanja ini disimpan dan Anda mulai mengisi belanja berikutnya.</li><li><b>Sudah semua</b>: buka tab <b>Keranjang belanja</b>.</li></ul><p>Di keranjang ada daftar belanja (Ubah, Hapus, Urungkan), hitungan uang semua belanja, dan <b>urutan kerja gabungan</b> yang dikelompokkan per SPT Masa: bukti potong dibuat satu per satu lalu diterbitkan sekaligus. Ada juga tombol <b>Salin ringkasan</b>, <b>Unduh Excel</b> (rekap .xlsx: nilai kwitansi, DPP, PPh, kode objek pajak, KAP-KJS, PPN, dibayar ke rekanan, disetor), <b>Salin tabel</b> (untuk ditempel di Excel atau Google Sheets), dan <b>Kosongkan</b> (klik dua kali). Setiap belanja punya kolom <b>keterangan</b>, misalnya nama rekanan atau nomor kwitansi, yang ikut ke Excel. Isi keranjang tersimpan di browser ini.</p>'],
  ['pdf','Simpan sebagai PDF atau cetak',['cm10'],
   '<p>Kotak <b>Simpan sebagai PDF</b> ada di akhir urutan kerja, setelah Opsi A atau B dipilih, baik di hasil maupun di keranjang.</p><ul><li><b>PDF ringkas</b>: aspek perpajakan, hitungan uang, data bukti potong, urutan kerja, dan tenggat.</li><li><b>PDF lengkap (step by step)</b>: ditambah semua langkah panduan Coretax bergambar.</li></ul><p>Jendela cetak browser akan terbuka. Pada <b>Tujuan/Printer</b> pilih <b>Simpan sebagai PDF</b> (atau pilih printer untuk mencetak). Di iPhone/iPad: Bagikan → Simpan ke File.</p>'],
  ['lain','Fitur lain',[],
@@ -2429,16 +2596,16 @@ function bukaTab(n,catat){
   if(catat!==false){ try{ history.replaceState(null,'','#'+n); }catch(e){} }
 }
 $('.tab').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) bukaTab(b.id.slice(2)); });
-window.addEventListener('hashchange',()=>{ const h=location.hash.slice(1); if(TAB.includes(h)) bukaTab(h,false); });
+window.addEventListener('hashchange',()=>{ const h=location.hash.slice(1); if(h.startsWith('kasus-')) bukaKasus(h.slice(6)); else if(TAB.includes(h)) bukaTab(h,false); });
 renderPemandu(); renderCara(); renderKode(); renderKontak();
-{ const h=location.hash.slice(1); if(TAB.includes(h)) bukaTab(h,false); }
+{ const h=location.hash.slice(1); if(h.startsWith('kasus-')) bukaKasus(h.slice(6)); else if(TAB.includes(h)) bukaTab(h,false); }
 }
 if(typeof module!=='undefined') module.exports={langkahBp21,akhirSpt,langkahBppu,ppn21,hitungPPh,hitungPPN,daftarA,daftarB,daftarC,terjawab,lengkap,PANDU,KODE_SEMUA,SALINDIA,htmlSalindia};
 
 /* ---------- Catatan versi (Versi 2.2) ---------- */
 {
 const LOG_VERSI=[
- ['2.3','17 Des 2026',['Mode baru <b>Kalkulator</b> di tab Pemandu: semua isian dalam satu lembar, hasil PPh, PPN, dan hitungan uang langsung tampil tanpa tanya jawab. Logika hitungnya sama dengan mode tanya jawab.','Tombol <b>Tanya jawab | Kalkulator</b> di atas Pemandu. Isian ikut terbawa saat berpindah mode; pilihan mode diingat browser.','Dari kalkulator, hasil bisa langsung dimasukkan ke keranjang, disalin, atau dibuka di mode tanya jawab untuk data bukti potong, urutan kerja Coretax, dan PDF.','Label ringkasan jawaban di atas hasil disembunyikan dari layar (tetap tercetak di PDF).','Tab Cara menggunakan: daftar bagian menjadi dropdown “Lompat ke bagian”, ditambah panduan memilih mode tanya jawab atau kalkulator.']],
+ ['2.3','17 Des 2026',['Mode baru <b>Kalkulator</b> di tab Pemandu: semua isian dalam satu lembar, hasil PPh, PPN, dan hitungan uang langsung tampil tanpa tanya jawab. Logika hitungnya sama dengan mode tanya jawab.','Tombol <b>Tanya jawab | Kalkulator</b> di atas Pemandu. Isian ikut terbawa saat berpindah mode; pilihan mode diingat browser.','Dari kalkulator, hasil bisa langsung dimasukkan ke keranjang, disalin, atau dibuka di mode tanya jawab untuk data bukti potong, urutan kerja Coretax, dan PDF.','<b>Hitung mundur</b> di kalkulator: ketik uang bersih yang harus diterima rekanan atau penerima honor, nilai kwitansi/SPJ dicari otomatis setelah PPh dan PPN diperhitungkan.','<b>Bagikan kasus</b> lewat tautan atau QR: siapa pun yang membuka tautannya langsung melihat isian dan hasil yang sama. Cocok untuk helpdesk dan kelas.','<b>Rekap keranjang ke Excel</b>: tombol Unduh Excel (.xlsx) dan Salin tabel di tab Keranjang belanja, plus kolom keterangan per belanja (nama rekanan, nomor kwitansi).','Label ringkasan jawaban di atas hasil disembunyikan dari layar (tetap tercetak di PDF).','Tab Cara menggunakan: daftar bagian menjadi dropdown “Lompat ke bagian”, ditambah panduan memilih mode tanya jawab atau kalkulator.']],
  ['2.2','15 Des 2026',['Catatan hak cipta dan lisensi di kaki halaman: materi berlisensi CC BY-NC-ND 4.0 (boleh dibagikan untuk belajar dengan menyebut taxyapper, tidak untuk komersial dan tanpa diubah); kode dan tampilan hak cipta dilindungi.','Semua gambar panduan diberi watermark “@tax.in.talk by taxyapper”.','PDF memuat catatan hak cipta dan lisensi di bagian akhir.','Penanda bagi mesin pencari dan perayap AI: penulis, hak cipta, lisensi, serta larangan dipakai untuk melatih AI.']],
  ['2.1','14 Des 2026',['Nilai belanja diisi sesuai kwitansi atau SPJ dan secara bawaan dianggap sudah termasuk PPN. DPP dan PPN dipisahkan otomatis (DPP = 100/111 × nilai kwitansi).','Centang “Kwitansi ini tanpa PPN” bila nilainya belum memuat PPN; nilai yang diketik langsung menjadi DPP.','Honor, upah, hadiah, dan transaksi yang tidak kena PPN otomatis memakai seluruh nilai kwitansi sebagai DPP.','Hitungan uang merinci nilai kwitansi, DPP, PPN, PPh, uang yang dibayarkan ke rekanan, dan yang disetor ke kas negara.','Rumus pada kartu PPh dan PPN menampilkan angka DPP yang dipakai, misalnya “11% × Rp4.504.505 (DPP)”, bukan lagi kata “harga”.','Label versi dengan catatan versi ini.','PDF (ringkas dan lengkap) memuat kredit taxyapper, @tax.in.talk, dan taxyapper.my.id di kepala dan kaki setiap halaman serta di setiap langkah panduan. Tata letak PDF dirapikan: tetap rapi walau dialog cetak diatur Margins: None, dan kotak penting (kartu pajak, data bukti potong) tidak terpotong di tengah.']],
  ['2.0','10–11 Des 2026',['Dana revitalisasi sekolah menjadi pos sendiri di langkah “Ceritakan belanjanya” (swakelola, tanpa PPh Final jasa konstruksi).','Tab “Cara menggunakan”; tab Petunjuk Coretax dan Dasar hukum dilepas.','Tampilan baru bergaya taxyapper.','Formulir “Kirim pesan langsung” di tab Hubungi saya.']],
