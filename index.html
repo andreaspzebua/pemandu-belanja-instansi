@@ -531,9 +531,9 @@ table.revit-tabel td{line-height:1.45}
 /* Cara menggunakan (Revisi 10) */
 .baru-cara{margin:10px 0 0;font-size:.92rem}
 .cara-intro{max-width:80ch}
-.cara-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
-.cara-nav button{background:#fff;border:2px solid var(--tinta);border-radius:999px;padding:5px 13px;font-weight:700;font-size:.9rem}
-.cara-nav button:hover{background:var(--stabilo)}
+.cara-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 6px}
+.cara-nav label{font-weight:700}
+.cara-nav select{flex:1 1 260px;max-width:460px;border:2px solid var(--tinta);border-radius:12px;padding:9px 12px;font:inherit;font-weight:700;background:#fff;color:var(--tinta);cursor:pointer}
 .cara-bag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start;padding:22px 0;border-top:1px solid var(--garis);scroll-margin-top:12px}
 .cara-bag.tanpa-gbr{grid-template-columns:minmax(0,1fr)}
 .cara-bag h3{display:flex;align-items:center;gap:10px;font-size:1.25rem;margin:0 0 8px}
@@ -545,7 +545,7 @@ table.revit-tabel td{line-height:1.45}
 .cara-gbr img{width:100%;height:auto;border:2px solid var(--tinta);border-radius:12px;box-shadow:4px 4px 0 var(--tinta);cursor:zoom-in;background:#fff}
 .cara-mulai{margin-top:10px;padding-top:18px;border-top:1px solid var(--garis)}
 @media(max-width:760px){.cara-bag{grid-template-columns:minmax(0,1fr);gap:12px}}
-@media(max-width:560px){.cara-nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.cara-nav button{flex:none}}
+
 /* Versi 2.0 (Revisi 11) */
 .kepala h1 .versi{display:inline-block;vertical-align:middle;margin-left:8px;font-family:var(--kode);font-size:.62em;font-weight:700;background:var(--stabilo);color:var(--tinta);border:2px solid var(--tinta);border-radius:999px;padding:1px 10px;letter-spacing:0}
 .kt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 30px;align-items:center;margin-top:16px}
@@ -642,7 +642,9 @@ table.revit-tabel td{line-height:1.45}
 .k-ket{margin:4px 0 0;font-size:.84rem;color:var(--tinta-2);line-height:1.35}
 .k-hasil{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;border:2px solid var(--tinta);border-radius:12px;padding:12px 14px;background:var(--kertas)}
 .k-hasil .dua{grid-template-columns:1fr}
-.k-hasil .ringkas{margin:4px 0 12px}
+.k-judul-hasil{margin-bottom:10px!important}
+.ringkas-layar{display:none}
+#cetak .ringkas-layar{display:flex}
 .k-judul-hasil,.k-kosong h3{font-size:1.25rem;margin:0}
 .k-kosong p{margin:.5em 0 0}
 .k-aksi{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
@@ -1618,7 +1620,7 @@ function htmlHasilKalk(st){
     return '<div class="k-kosong"><h3>Hasil</h3><p>Hasil langsung muncul di sini setelah semua kolom terisi.</p>'+(nm.length?'<p class="kecil"><b>Belum diisi:</b> '+nm.map(esc).join(', ')+(st.okB?'':'. Kolom berikutnya bisa muncul setelah ini terisi')+'.</p>':'')+'</div>';
   }
   const r=hasilPPh=hitungPPh(s), p=hasilPPN=hitungPPN(s);
-  return '<h3 class="k-judul-hasil">Hasil</h3><ul class="ringkas">'+ringkasJawaban().map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+
+  return '<h3 class="k-judul-hasil">Hasil</h3>'+
     htmlDuaKartu(r,p)+htmlUang(r,p)+
     '<div class="k-aksi"><button class="btn" data-kalk="pandu">Bukti potong &amp; langkah Coretax →</button>'+
     (editIdx!=null?'<button class="btn sekunder" data-k="selesai">Simpan perubahan belanja '+(editIdx+1)+'</button>':'<button class="btn sekunder" data-k="tambah">+ Masukkan ke keranjang</button>')+
@@ -1710,7 +1712,7 @@ function htmlUang(r,p){
 function renderHasil(){
   const r=hasilPPh=hitungPPh(s), p=hasilPPN=hitungPPN(s), n=s.nilai;
   let h=htmlTahap();
-  h+='<div class="lembar-judul"><div><h2>Aspek Perpajakan atas Belanja</h2><ul class="ringkas">'+ringkasJawaban().map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
+  h+='<div class="lembar-judul"><div><h2>Aspek Perpajakan atas Belanja</h2><ul class="ringkas ringkas-layar">'+ringkasJawaban().map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sekunder mini" data-tahap="0">Ubah jawaban</button><button class="btn sekunder mini" data-ulang>Belanja baru</button><button class="btn sekunder mini lompat" data-lompat="urutan">Urutan kerja ↓</button></div></div>';
   h+=htmlDuaKartu(r,p)+htmlUang(r,p);
   /* data bukti potong */
@@ -2371,6 +2373,10 @@ function aksiPos(b){
 /* ---------- Tab Cara menggunakan (Revisi 10) ---------- */
 const UKURAN_CM={'cm01':[900,498],'cm02':[900,555],'cm03':[900,776],'cm04':[900,544],'cm05':[900,657],'cm06':[900,804],'cm07':[900,222],'cm08':[900,732],'cm09':[900,697],'cm10':[900,195],'cm11':[900,163],'cm12':[900,804]};
 const CARA=[
+ ['mode','Pilih mode: tanya jawab atau kalkulator',[],
+  '<p>Di bagian paling atas tab <b>Pemandu</b> ada dua tombol. Pilih salah satu; browser mengingat pilihan terakhir Anda.</p><ul><li><b>Tanya jawab</b>: pertanyaan muncul satu per satu (Data belanja → PPh → PPN → Hasil). Cocok untuk yang baru belajar, kasus yang belum yakin, atau bila perlu <b>data bukti potong, urutan kerja Coretax bergambar, dan PDF</b>.</li><li><b>Kalkulator</b>: semua isian dalam satu lembar, hasil PPh, PPN, dan hitungan uang langsung tampil. Cocok untuk yang sudah paham alurnya dan hanya perlu angka dengan cepat, misalnya saat menyusun SPJ atau mengecek potongan SP2D.</li></ul><p>Hitungan kedua mode sama persis. Isian ikut terbawa saat berpindah mode, jadi Anda bisa menghitung di kalkulator lalu membuka panduan Coretax di mode tanya jawab. Mode kalkulator dijelaskan di langkah 2; langkah 3 dan seterusnya menjelaskan mode tanya jawab.</p>'],
+ ['kalk','Mode kalkulator: satu lembar',[],
+  '<p>Sudah paham alurnya dan hanya perlu angka? Di atas tab <b>Pemandu</b>, pilih <b>Kalkulator</b>.</p><ul><li>Semua isian tampil dalam satu lembar: <b>Data belanja</b>, <b>PPh</b>, dan <b>PPN</b>. Kolom yang relevan muncul otomatis sesuai jawaban.</li><li>Isi dari atas ke bawah. Kolom yang belum diisi ditandai garis putus-putus. Tanda <b>?</b> membuka penjelasan.</li><li>Hasil langsung tampil: kartu PPh dan PPN, kode bukti potong, dan <b>hitungan uangnya</b>. Di HP, bilah ringkas di bawah layar menunjukkan PPh, PPN, dan jumlah disetor.</li><li>Dari hasil: <b>Masukkan ke keranjang</b>, <b>Salin ringkasan</b>, atau <b>Bukti potong &amp; langkah Coretax →</b> untuk membuka hasil lengkap di mode tanya jawab.</li></ul><p class="kecil">Hitungan kalkulator dan tanya jawab sama persis. Isian ikut terbawa saat berpindah mode.</p>'],
  ['pos','Pilih pos dan jenis belanja',['cm01'],
   '<p>Mulai di tab <b>Pemandu</b>. Pertanyaan pertama: belanja ini dibiayai dari pos apa.</p><ul><li><b>Belanja instansi pada umumnya</b> untuk belanja APBN/APBD, BLUD, dan belanja rutin.</li><li><b>Dana revitalisasi sekolah negeri</b> punya alur sendiri (langkah 2).</li></ul><p>Lalu pilih jenis belanjanya: barang, jasa, sewa, jasa konstruksi, atau hadiah. Satu tagihan berisi barang dan jasa sekaligus? Jalankan pemandu untuk tiap bagian.</p><p class="kecil">Gaji dan penghasilan pegawai tetap tidak dibahas di pemandu ini.</p>'],
  ['revit','Pos dana revitalisasi sekolah',['cm02'],
@@ -2382,7 +2388,7 @@ const CARA=[
  ['ppn','Jawab pertanyaan PPN',['cm05'],
   '<p>Pilih apakah barang atau jasanya termasuk yang dikecualikan atau dibebaskan dari PPN. Tidak yakin? Buka <b>Daftar barang/jasa dikecualikan &amp; dibebaskan PPN</b> dan cari dengan kata kunci.</p><p>Lalu jawab apakah rekanan <b>PKP</b>. Putusan PPN tampil langsung: dipungut bendahara, dipungut rekanan, atau tidak ada PPN. Klik <b>Lihat hasil →</b>.</p>'],
  ['hasil','Baca hasilnya',['cm06'],
-  '<p>Bagian <b>Aspek Perpajakan atas Belanja</b> berisi:</p><ul><li>Ringkasan jawaban, tombol <b>Ubah jawaban</b>, dan <b>Belanja baru</b>.</li><li>Kartu <b>PPh</b> dan <b>PPN</b>: tarif, jumlah, kode bukti potong, kode Faktur Pajak, dan catatan penting.</li><li><b>Hitungan uangnya</b>: berapa yang dibayarkan ke rekanan dan berapa yang disetor ke kas negara.</li><li><b>Data bukti potong</b>: isian yang dicentang satu per satu saat mengisi Coretax.</li></ul>'],
+  '<p>Bagian <b>Aspek Perpajakan atas Belanja</b> berisi:</p><ul><li>Tombol <b>Ubah jawaban</b> dan <b>Belanja baru</b>. Ringkasan jawaban Anda ikut tercetak di PDF.</li><li>Kartu <b>PPh</b> dan <b>PPN</b>: tarif, jumlah, kode bukti potong, kode Faktur Pajak, dan catatan penting.</li><li><b>Hitungan uangnya</b>: berapa yang dibayarkan ke rekanan dan berapa yang disetor ke kas negara.</li><li><b>Data bukti potong</b>: isian yang dicentang satu per satu saat mengisi Coretax.</li></ul>'],
  ['akun','Pilih akun Coretax: Opsi A atau B',['cm07'],
   '<p>Sebelum urutan kerja muncul, pilih akun Coretax yang Anda pakai:</p><ul><li><b>Opsi A, unit kerja subunit</b>, misalnya sekolah negeri atau puskesmas: sampai bukti potong, billing, dan pemeriksaan Faktur Pajak, lalu diserahkan ke instansi induk.</li><li><b>Opsi B, instansi induk atau satker mandiri</b>: sampai lapor SPT Masa PPh dan PPN.</li></ul><p class="kecil">Pilihan ini tidak disimpan. Setiap belanja baru atau halaman dibuka ulang, Anda memilih lagi. Pilihan tetap bisa diganti kapan saja.</p>'],
  ['urutan','Ikuti urutan kerja di Coretax',['cm08'],
@@ -2393,19 +2399,20 @@ const CARA=[
   '<p>Di hasil ada kotak <b>Ada belanja lain pada masa pajak ini?</b></p><ul><li><b>Masukkan ke keranjang, catat belanja lain</b>: belanja ini disimpan dan Anda mulai mengisi belanja berikutnya.</li><li><b>Sudah semua</b>: buka tab <b>Keranjang belanja</b>.</li></ul><p>Di keranjang ada daftar belanja (Ubah, Hapus, Urungkan), hitungan uang semua belanja, dan <b>urutan kerja gabungan</b> yang dikelompokkan per SPT Masa: bukti potong dibuat satu per satu lalu diterbitkan sekaligus. Ada juga tombol <b>Salin ringkasan</b> dan <b>Kosongkan</b> (klik dua kali). Isi keranjang tersimpan di browser ini.</p>'],
  ['pdf','Simpan sebagai PDF atau cetak',['cm10'],
   '<p>Kotak <b>Simpan sebagai PDF</b> ada di akhir urutan kerja, setelah Opsi A atau B dipilih, baik di hasil maupun di keranjang.</p><ul><li><b>PDF ringkas</b>: aspek perpajakan, hitungan uang, data bukti potong, urutan kerja, dan tenggat.</li><li><b>PDF lengkap (step by step)</b>: ditambah semua langkah panduan Coretax bergambar.</li></ul><p>Jendela cetak browser akan terbuka. Pada <b>Tujuan/Printer</b> pilih <b>Simpan sebagai PDF</b> (atau pilih printer untuk mencetak). Di iPhone/iPad: Bagikan → Simpan ke File.</p>'],
- ['kalk','Mode kalkulator: satu lembar',[],
-  '<p>Sudah paham alurnya dan hanya perlu angka? Di atas tab <b>Pemandu</b>, pilih <b>Kalkulator</b>.</p><ul><li>Semua isian tampil dalam satu lembar: <b>Data belanja</b>, <b>PPh</b>, dan <b>PPN</b>. Kolom yang relevan muncul otomatis sesuai jawaban.</li><li>Kolom yang belum diisi ditandai garis putus-putus. Tanda <b>?</b> membuka penjelasan.</li><li>Hasil langsung tampil: kartu PPh dan PPN, kode bukti potong, dan <b>hitungan uangnya</b>. Di HP, bilah ringkas di bawah layar menunjukkan PPh, PPN, dan jumlah disetor.</li><li>Dari hasil: <b>Masukkan ke keranjang</b>, <b>Salin ringkasan</b>, atau <b>Bukti potong &amp; langkah Coretax →</b> untuk membuka hasil lengkap di mode tanya jawab.</li></ul><p class="kecil">Hitungan kalkulator dan tanya jawab sama persis. Isian ikut terbawa saat berpindah mode.</p>'],
  ['lain','Fitur lain',[],
   '<ul><li>Tombol <b>↺ Ulangi</b> di kiri bawah mengosongkan isian. Isi keranjang tidak ikut terhapus.</li><li>Tombol <b>↑ Ke atas</b> muncul saat halaman digulir jauh.</li><li>Tab <b>Kode bukti potong</b>: cari kode objek pajak dengan kata kunci, atau saring per pasal.</li><li>Tab <b>Hubungi saya</b>: kirim pertanyaan atau masukan.</li><li>Semua fitur bisa dipakai di HP.</li></ul>']
 ];
 function renderCara(){
   $('#p-cara').innerHTML='<h2>Cara menggunakan</h2>'+
    '<p class="cara-intro">Pemandu ini menuntun Anda dari <b>satu belanja</b> sampai <b>bukti potong, setor, dan lapor di Coretax</b>. Jawab beberapa pertanyaan, lalu pemandu menyusun aspek perpajakan, hitungan uang, urutan kerja, panduan bergambar, dan PDF. Butuh sekitar 1 sampai 3 menit per belanja.</p>'+
-   '<nav class="cara-nav" aria-label="Isi cara menggunakan">'+CARA.map((c,i)=>'<button data-cara="'+c[0]+'">'+(i+1)+'. '+c[1]+'</button>').join('')+'</nav>'+
+   '<div class="cara-nav"><label for="cara-lompat">Lompat ke bagian</label><select id="cara-lompat"><option value="" selected disabled>Pilih nomor bagian…</option>'+CARA.map((c,i)=>'<option value="'+c[0]+'">'+(i+1)+'. '+c[1]+'</option>').join('')+'</select></div>'+
    CARA.map((c,i)=>'<section class="cara-bag'+(c[2].length?'':' tanpa-gbr')+'" id="cara-'+c[0]+'"><div class="cara-teks"><h3><span class="cara-no">'+(i+1)+'</span>'+c[1]+'</h3>'+c[3]+'</div>'+
      (c[2].length?'<div class="cara-gbr">'+c[2].map(g=>'<img src="img/'+g+'.webp" width="'+UKURAN_CM[g][0]+'" height="'+UKURAN_CM[g][1]+'" loading="lazy" alt="Contoh tampilan: '+esc(c[1])+'">').join('')+'<span class="kecil">Ketuk gambar untuk memperbesar</span></div>':'')+'</section>').join('')+
    '<div class="cara-mulai"><button class="btn" data-buka-tab="pemandu">Mulai di Pemandu →</button></div>';
 }
+$('#p-cara').addEventListener('change',e=>{
+  if(e.target.id==='cara-lompat'){ const el=$('#cara-'+e.target.value); if(el) el.scrollIntoView({block:'start',behavior:'smooth'}); }
+});
 $('#p-cara').addEventListener('click',e=>{
   const im=e.target.closest('.cara-gbr img'); if(im){ bukaLayar(im); return; }
   const b=e.target.closest('button'); if(!b) return;
@@ -2431,7 +2438,7 @@ if(typeof module!=='undefined') module.exports={langkahBp21,akhirSpt,langkahBppu
 /* ---------- Catatan versi (Versi 2.2) ---------- */
 {
 const LOG_VERSI=[
- ['2.3','17 Des 2026',['Mode baru <b>Kalkulator</b> di tab Pemandu: semua isian dalam satu lembar, hasil PPh, PPN, dan hitungan uang langsung tampil tanpa tanya jawab. Logika hitungnya sama dengan mode tanya jawab.','Tombol <b>Tanya jawab | Kalkulator</b> di atas Pemandu. Isian ikut terbawa saat berpindah mode; pilihan mode diingat browser.','Dari kalkulator, hasil bisa langsung dimasukkan ke keranjang, disalin, atau dibuka di mode tanya jawab untuk data bukti potong, urutan kerja Coretax, dan PDF.']],
+ ['2.3','17 Des 2026',['Mode baru <b>Kalkulator</b> di tab Pemandu: semua isian dalam satu lembar, hasil PPh, PPN, dan hitungan uang langsung tampil tanpa tanya jawab. Logika hitungnya sama dengan mode tanya jawab.','Tombol <b>Tanya jawab | Kalkulator</b> di atas Pemandu. Isian ikut terbawa saat berpindah mode; pilihan mode diingat browser.','Dari kalkulator, hasil bisa langsung dimasukkan ke keranjang, disalin, atau dibuka di mode tanya jawab untuk data bukti potong, urutan kerja Coretax, dan PDF.','Label ringkasan jawaban di atas hasil disembunyikan dari layar (tetap tercetak di PDF).','Tab Cara menggunakan: daftar bagian menjadi dropdown “Lompat ke bagian”, ditambah panduan memilih mode tanya jawab atau kalkulator.']],
  ['2.2','15 Des 2026',['Catatan hak cipta dan lisensi di kaki halaman: materi berlisensi CC BY-NC-ND 4.0 (boleh dibagikan untuk belajar dengan menyebut taxyapper, tidak untuk komersial dan tanpa diubah); kode dan tampilan hak cipta dilindungi.','Semua gambar panduan diberi watermark “@tax.in.talk by taxyapper”.','PDF memuat catatan hak cipta dan lisensi di bagian akhir.','Penanda bagi mesin pencari dan perayap AI: penulis, hak cipta, lisensi, serta larangan dipakai untuk melatih AI.']],
  ['2.1','14 Des 2026',['Nilai belanja diisi sesuai kwitansi atau SPJ dan secara bawaan dianggap sudah termasuk PPN. DPP dan PPN dipisahkan otomatis (DPP = 100/111 × nilai kwitansi).','Centang “Kwitansi ini tanpa PPN” bila nilainya belum memuat PPN; nilai yang diketik langsung menjadi DPP.','Honor, upah, hadiah, dan transaksi yang tidak kena PPN otomatis memakai seluruh nilai kwitansi sebagai DPP.','Hitungan uang merinci nilai kwitansi, DPP, PPN, PPh, uang yang dibayarkan ke rekanan, dan yang disetor ke kas negara.','Rumus pada kartu PPh dan PPN menampilkan angka DPP yang dipakai, misalnya “11% × Rp4.504.505 (DPP)”, bukan lagi kata “harga”.','Label versi dengan catatan versi ini.','PDF (ringkas dan lengkap) memuat kredit taxyapper, @tax.in.talk, dan taxyapper.my.id di kepala dan kaki setiap halaman serta di setiap langkah panduan. Tata letak PDF dirapikan: tetap rapi walau dialog cetak diatur Margins: None, dan kotak penting (kartu pajak, data bukti potong) tidak terpotong di tengah.']],
  ['2.0','10–11 Des 2026',['Dana revitalisasi sekolah menjadi pos sendiri di langkah “Ceritakan belanjanya” (swakelola, tanpa PPh Final jasa konstruksi).','Tab “Cara menggunakan”; tab Petunjuk Coretax dan Dasar hukum dilepas.','Tampilan baru bergaya taxyapper.','Formulir “Kirim pesan langsung” di tab Hubungi saya.']],
