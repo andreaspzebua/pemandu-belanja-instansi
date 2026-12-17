@@ -1796,7 +1796,8 @@ function zipStore(files){
   e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,cs,true); e.setUint32(16,off,true);
   return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
 }
-const KOLOM_REKAP=[['No.',5],['Keterangan',24],['Uraian belanja',46],['Cara bayar',16],['Nilai kwitansi/SPJ',17,1],['DPP',16,1],['Jenis PPh',16],['Kode objek pajak',15],['Tarif dan rumus',40],['PPh',14,1],['KAP-KJS PPh',13],['PPN',26],['PPN dipungut',14,1],['KAP-KJS PPN',13],['Dibayarkan ke rekanan',18,1],['Disetor ke kas negara',18,1]];
+const KOLOM_REKAP=[['No.',5],['Keterangan',22],['Uraian belanja',38],['Cara bayar',11],['Nilai kwitansi/SPJ',15,1],['DPP',15,1],['Jenis PPh',13],['Kode objek pajak',12],['Tarif dan rumus',30],['PPh',13,1],['KAP-KJS PPh',12],['PPN',16],['PPN dipungut',13,1],['KAP-KJS PPN',12],['Dibayarkan ke rekanan',15,1],['Disetor ke kas negara',15,1]];
+const QREVIT_OPSI=[['up','Bendahara sekolah membayar langsung'],['pihaklain','Belanja lewat SIPLah'],['deposit','Kode billing deposit 411618-100'],['spt','Kode billing dari SPT Masa']];
 const LABEL_BAYAR={ls:'LS (SP2D)',up:'UP',kkp:'KKP',pihaklain:'Platform pengadaan'};
 const polos=t=>String(t==null?'':t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
 function barisRekap(){
@@ -1804,7 +1805,9 @@ function barisRekap(){
   I.forEach((x,i)=>{
     const r=x.r,p=x.p,lain=r.pihakLain||p.pihakLain,u=lain||r.jumlah===null?null:uangDari(x.st,r,p);
     const pph=r.potong?(r.jumlah==null?'dihitung Coretax':Math.round(r.jumlah)):0, ppn=p.pungut?Math.round(p.jumlah):0;
-    const row=[i+1,keranjang[i].ket||'',x.ringkas.join(', '),LABEL_BAYAR[x.st.bayar]||'',x.st.kwit||x.st.nilai,x.st.nilai,r.nama,r.kode||'',polos(r.tarif),pph,r.potong&&r.kode?kapPPh(r.kode):'',polos(p.cap),ppn,p.pkp?KODE_PPN_DN:p.nonpkp?KODE_PPN_NONPKP:'',u?u.bayar:'',u?u.setor:''];
+    const buang=new Set(['bayar','setorup'].flatMap(id=>Q[id].o.concat(QREVIT_OPSI).map(o=>o[1])));
+    const uraian=x.ringkas.filter(v=>!/^(Rp|Kwitansi |DPP )/.test(v)&&!buang.has(v)).join(', ');
+    const row=[i+1,keranjang[i].ket||'',uraian,LABEL_BAYAR[x.st.bayar]||'',x.st.kwit||x.st.nilai,x.st.nilai,r.nama,r.kode||'',polos(r.tarif),pph,r.potong&&r.kode?kapPPh(r.kode):'',polos(p.cap),ppn,p.pkp?KODE_PPN_DN:p.nonpkp?KODE_PPN_NONPKP:'',u?u.bayar:'',u?u.setor:''];
     [4,5,9,12,14,15].forEach((c,j)=>{ if(typeof row[c]==='number') T[j]+=row[c]; });
     R.push(row);
   });
@@ -1814,12 +1817,29 @@ function barisRekap(){
 function xmlEsc(t){ return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function unduhExcel(){
   const {R,tot}=barisRekap(), kol=n=>{ let s2=''; n++; while(n){ const m=(n-1)%26; s2=String.fromCharCode(65+m)+s2; n=Math.floor((n-1)/26); } return s2; };
-  const sel=(v,c,r,tebal)=>{ const ref=kol(c)+r; if(typeof v==='number') return '<c r="'+ref+'" s="'+(tebal?3:1)+'"><v>'+v+'</v></c>'; if(v==='') return ''; return '<c r="'+ref+'" t="inlineStr" s="'+(tebal?2:4)+'"><is><t xml:space="preserve">'+xmlEsc(v)+'</t></is></c>'; };
-  const baris=(arr,r,tebal)=>'<row r="'+r+'">'+arr.map((v,c)=>sel(v,c,r,tebal)).join('')+'</row>';
+  const KODE_KOL=[0,3,6,7,10,11,13];
+  const sel=(v,c,r,jenis)=>{ const ref=kol(c)+r;
+    if(jenis==='judul'||jenis==='catat') return v===''||v==null?'':'<c r="'+ref+'" t="inlineStr" s="'+(jenis==='judul'?2:5)+'"><is><t xml:space="preserve">'+xmlEsc(v)+'</t></is></c>';
+    const st=jenis==='kepala'?6:jenis==='total'?(typeof v==='number'?3:7):typeof v==='number'?(c===0?9:1):KODE_KOL.includes(c)?8:4;
+    if(typeof v==='number') return '<c r="'+ref+'" s="'+st+'"><v>'+v+'</v></c>';
+    return v===''||v==null?'<c r="'+ref+'" s="'+st+'"/>':'<c r="'+ref+'" t="inlineStr" s="'+st+'"><is><t xml:space="preserve">'+xmlEsc(v)+'</t></is></c>'; };
+  const baris=(arr,r,jenis,tinggi)=>'<row r="'+r+'"'+(tinggi?' ht="'+tinggi+'" customHeight="1"':'')+'>'+arr.map((v,c)=>sel(v,c,r,jenis)).join('')+'</row>';
   const judul=[['Rekap pajak keranjang belanja · Pemandu Pajak atas Belanja Instansi Pemerintah (taxyapper)'],['Dibuat '+new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+'. Alat bantu belajar, bukan aplikasi resmi DJP. Periksa kembali sebelum dipakai.']];
-  const rows=baris(judul[0],1,true)+baris(judul[1],2,false)+baris(KOLOM_REKAP.map(k=>k[0]),4,true)+R.map((x,i)=>baris(x,5+i,false)).join('')+baris(tot,5+R.length,true);
-  const sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+KOLOM_REKAP.map((k,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+k[1]+'" customWidth="1"/>').join('')+'</cols><sheetData>'+rows+'</sheetData></worksheet>';
-  const styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="3" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="3" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyNumberFormat="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs></styleSheet>';
+  const akhir=5+R.length, n=KOLOM_REKAP.length;
+  const rows=baris(judul[0],1,'judul',22)+baris(judul[1],2,'catat')+baris(KOLOM_REKAP.map(k=>k[0]),4,'kepala',32)+R.map((x,i)=>baris(x,5+i,'isi')).join('')+baris(tot,akhir,'total');
+  const sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" zoomScale="90"><pane xSplit="3" ySplit="4" topLeftCell="D5" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols>'+KOLOM_REKAP.map((k,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+k[1]+'" customWidth="1"/>').join('')+'</cols><sheetData>'+rows+'</sheetData>'+
+    (R.length?'<autoFilter ref="A4:'+kol(n-1)+(akhir-1)+'"/>':'')+'<mergeCells count="2"><mergeCell ref="A1:'+kol(n-1)+'1"/><mergeCell ref="A2:'+kol(n-1)+'2"/></mergeCells>'+
+    '<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
+  const bd='<border><left style="thin"><color rgb="FFB9CFCC"/></left><right style="thin"><color rgb="FFB9CFCC"/></right><top style="thin"><color rgb="FFB9CFCC"/></top><bottom style="thin"><color rgb="FFB9CFCC"/></bottom><diagonal/></border>';
+  const xf=(num,font,fill,border,al)=>'<xf numFmtId="'+num+'" fontId="'+font+'" fillId="'+fill+'" borderId="'+border+'" xfId="0"'+(num?' applyNumberFormat="1"':'')+' applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment '+al+'/></xf>';
+  const styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+
+    '<fonts count="5"><font><sz val="10"/><name val="Calibri"/></font><font><b/><sz val="10"/><name val="Calibri"/></font><font><b/><sz val="13"/><color rgb="FF0E5E5A"/><name val="Calibri"/></font><font><i/><sz val="9"/><color rgb="FF4F6E6B"/><name val="Calibri"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts>'+
+    '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0E5E5A"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFEDE4"/><bgColor indexed="64"/></patternFill></fill></fills>'+
+    '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>'+bd+'</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'+
+    '<cellXfs count="10"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+
+     xf(3,0,0,1,'vertical="top"')+xf(0,2,0,0,'vertical="center"')+xf(3,1,3,1,'vertical="center"')+xf(0,0,0,1,'vertical="top" wrapText="1"')+
+     xf(0,3,0,0,'vertical="center"')+xf(0,4,2,1,'horizontal="center" vertical="center" wrapText="1"')+xf(0,1,3,1,'vertical="center"')+xf(0,0,0,1,'vertical="top"')+xf(0,0,0,1,'horizontal="center" vertical="top"')+
+    '</cellXfs></styleSheet>';
   const blob=zipStore([
     {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
     {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
