@@ -678,6 +678,15 @@ table.revit-tabel td{line-height:1.45}
 .k-hasil .bagikan-panel{grid-template-columns:1fr}.k-hasil .bg-qr{width:100%}
 @media(max-width:560px){.bagikan-panel{grid-template-columns:1fr}.bg-qr{width:100%}}
 .dk-ket{width:100%;margin:6px 0 2px;border:1.5px dashed var(--tinta-2);border-radius:8px;padding:6px 9px;font:inherit;font-size:.9rem;background:#fff;color:var(--tinta)}
+
+.uang-lipat summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.uang-lipat summary::-webkit-details-marker{display:none}
+.uang-lipat summary>b{font:700 1.1rem var(--display)}
+.uang-lipat summary>b::after{content:" ▾";font-size:.9rem}
+.uang-lipat[open] summary>b::after{content:" ▴"}
+.uang-lipat summary span{font-size:.9rem;color:var(--tinta-2)}
+.uang-lipat summary span b{font-family:var(--kode);color:var(--tinta)}
+.uang-lipat[open] summary{margin-bottom:6px}
 @media print{.bagikan-panel{display:none!important}.dk-ket{border:0;padding:0}}
 
 
@@ -1563,7 +1572,7 @@ elP.addEventListener('input',e=>{
   if(e.target.id==='in-jasa23'){ $('#hasil-jasa23').innerHTML=htmlCari23(e.target.value); }
   if(e.target.matches('.bupot input')) hitungCeklis();
 });
-elP.addEventListener('toggle',e=>{ if(e.target.id==='dd-komp') ddKomp=e.target.open; if(e.target.id==='dd-ppnk'){ ddPpnk=e.target.open; if(ddPpnk){ const i=$('#in-ppnk'); if(i&&matchMedia('(pointer:fine)').matches) i.focus(); } } },true);
+elP.addEventListener('toggle',e=>{ if(e.target.classList&&e.target.classList.contains('uang-lipat')) uangBuka=e.target.open; if(e.target.id==='dd-komp') ddKomp=e.target.open; if(e.target.id==='dd-ppnk'){ ddPpnk=e.target.open; if(ddPpnk){ const i=$('#in-ppnk'); if(i&&matchMedia('(pointer:fine)').matches) i.focus(); } } },true);
 elP.addEventListener('keydown',e=>{ if(e.key==='Enter' && (e.target.id==='in-nilai'||e.target.id==='in-nkomp')){ const l=$('#lanjut'); if(l&&!l.disabled) l.click(); } });
 
 /* ---------- Mode kalkulator satu lembar (Versi 2.3) ----------
@@ -1647,12 +1656,18 @@ function htmlHasilKalk(st){
   let mundur='';
   if(s.modeBersih&&s.bersih>0&&!(r.pihakLain||p.pihakLain)&&r.jumlah!==null){ const u=uangDari(s,r,p), sel=u.bayar-s.bersih; mundur='<p class="catat pusat k-catat-mundur"><b>Hitung mundur:</b> supaya rekanan menerima bersih '+rp(s.bersih)+', buat kwitansi/SPJ senilai <b>'+rp(s.kwit)+'</b>.'+(sel>0?' Yang diterima menjadi '+rp(u.bayar)+' (selisih pembulatan '+rp(sel)+').':'')+'</p>'; }
   return '<h3 class="k-judul-hasil">Hasil</h3>'+mundur+
-    htmlDuaKartu(r,p)+htmlUang(r,p)+
+    htmlDuaKartu(r,p)+uangLipat(r,p)+
     '<div class="k-aksi"><button class="btn" data-kalk="pandu">Bukti potong &amp; langkah Coretax →</button>'+
     (editIdx!=null?'<button class="btn sekunder" data-k="selesai">Simpan perubahan belanja '+(editIdx+1)+'</button>':'<button class="btn sekunder" data-k="tambah">+ Masukkan ke keranjang</button>')+
     '<button class="btn sekunder mini" data-kalk="bagikan">Bagikan kasus (tautan/QR)</button><button class="btn sekunder mini" data-salin>Salin ringkasan</button><button class="btn sekunder mini" data-ulang>Kosongkan</button></div>'+
     '<p class="kecil">Data bukti potong, urutan kerja Coretax bergambar, dan PDF ada di mode tanya jawab. Isian Anda ikut terbawa.</p>';
 }
+function uangLipat(r,p){   // hitungan uang versi lipat untuk kalkulator (Versi 2.3)
+  const h=htmlUang(r,p); if(!h) return '';
+  const u=uangDari(s,r,p);
+  return h.replace('<div class="uang"><h3>Hitungan uangnya</h3>','<details class="uang uang-lipat"'+(uangBuka?' open':'')+'><summary><b>Hitungan uangnya</b><span>Ke rekanan <b>'+rp(u.bayar)+'</b> · Disetor <b>'+rp(u.setor)+'</b></span></summary>').replace(/<\/div>$/,'</details>');
+}
+let uangBuka=false;
 function htmlBarKalk(st){
   if(!st.okC) return '<div class="k-bar"><span>'+(st.kurang.length?st.kurang.length+' kolom belum diisi':'Lengkapi isian')+'</span></div>';
   const r=hasilPPh, p=hasilPPN, u=uangDari(s,r,p);
